@@ -341,8 +341,18 @@ export async function main() {
       method: "POST",
       body: JSON.stringify({ mediaIds }),
     });
-    console.log(`Taban alındı; geçmiş ${seeded.seeded} medya işaretlendi, yükleme yok.`);
-    return { baseline: true, seeded: seeded.seeded };
+    console.log(`Taban alındı; geçmiş ${seeded.seeded} medya işaretlendi.`);
+    // Manuel kuyruk aynı çalışmada da işlensin diye job bilgisini yenile.
+    job.baselineSeeded = true;
+    const refreshed = await adminJson("/api/youtube-automation/job");
+    if (refreshed.ready) {
+      job.knownMediaIds = refreshed.knownMediaIds || [];
+      job.knownStatuses = refreshed.knownStatuses || {};
+      job.retry = refreshed.retry || [];
+      job.instagramAccessToken = refreshed.instagramAccessToken || job.instagramAccessToken;
+      job.youtubeAccessToken = refreshed.youtubeAccessToken || job.youtubeAccessToken;
+      job.privacyStatus = refreshed.privacyStatus || job.privacyStatus;
+    }
   }
 
   const known = new Set(job.knownMediaIds || []);
