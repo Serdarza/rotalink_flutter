@@ -90,9 +90,21 @@ async function adminJson(path, init = {}) {
     throw new Error(`Admin yanıtı JSON değil (${response.status}).`);
   }
   if (!response.ok) {
-    throw new Error(
-      data.error || data.message || `Admin HTTP ${response.status}`,
-    );
+    const message =
+      data.error || data.message || `Admin HTTP ${response.status}`;
+    const lower = String(message).toLowerCase();
+    if (
+      lower.includes("expired") ||
+      lower.includes("revoked") ||
+      lower.includes("invalid_grant") ||
+      lower.includes("süresi dolmuş") ||
+      lower.includes("yeniden bağlayın")
+    ) {
+      throw new Error(
+        `${message} → https://admin.rotalink.tr/?view=youtube-automation üzerinden YouTube/Instagram’ı yeniden bağlayın.`,
+      );
+    }
+    throw new Error(message);
   }
   return data;
 }
@@ -377,7 +389,7 @@ export async function main() {
   const results = [];
   const tempDir = await mkdtemp(join(tmpdir(), "rotalink-shorts-"));
   try {
-    for (const media of fresh.slice(0, 3)) {
+    for (const media of fresh.slice(0, 5)) {
       console.log(`İşleniyor: ${media.id}`);
       try {
         const result = await processMedia({ media, job, tempDir });

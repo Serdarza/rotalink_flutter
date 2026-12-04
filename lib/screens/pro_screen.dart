@@ -81,21 +81,36 @@ class _ProScreenState extends State<ProScreen> {
             ? 'Hesabı silmek için yeniden giriş yapıp tekrar deneyin.'
             : 'Hesap işlemi tamamlanamadı.',
       );
+    } on PlatformException catch (error) {
+      final detail = error.message?.trim();
+      _showMessage(
+        (detail != null && detail.isNotEmpty)
+            ? detail
+            : 'İşlem tamamlanamadı. Lütfen tekrar deneyin.',
+      );
     } catch (_) {
       _showMessage('İşlem tamamlanamadı. Lütfen tekrar deneyin.');
     }
   }
 
+  Future<void> _ensureStoreAccount() async {
+    if (widget.controller != null) return;
+    await PremiumAuthService.instance.ensureAccountForPurchase();
+    await _controller.refresh();
+    if (_controller.state.account == null) {
+      await _controller.refresh();
+    }
+  }
+
   Future<void> _buy(PremiumPlan plan) async {
     if (widget.closeWhenPurchased) _returnAfterPurchase = true;
-    if (widget.controller == null) {
-      await PremiumAuthService.instance.ensureAccountForPurchase();
-      await _controller.refresh();
-      if (_controller.state.account == null) {
-        await _controller.refresh();
-      }
-    }
+    await _ensureStoreAccount();
     await _controller.purchase(plan);
+  }
+
+  Future<void> _restorePurchases() async {
+    await _ensureStoreAccount();
+    await _controller.restore();
   }
 
   void _maybeReturnToKonum() {
@@ -230,7 +245,7 @@ class _ProScreenState extends State<ProScreen> {
                         key: const ValueKey('premium-restore'),
                         onPressed: state.restoring || state.purchasePending
                             ? null
-                            : () => unawaited(_run(_controller.restore)),
+                            : () => unawaited(_run(_restorePurchases)),
                         icon: const Icon(Icons.restore_rounded, size: 18),
                         label: Text(
                           state.restoring
@@ -465,6 +480,15 @@ class _PlanCard extends StatelessWidget {
                         height: 1.3,
                       ),
                     ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Hazır Başvuru & Rezervasyon Asistanı dahil',
+                      style: TextStyle(
+                        color: accent,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                     if (active)
                       Padding(
                         padding: const EdgeInsets.only(top: 4),
@@ -502,12 +526,17 @@ class _PlanCard extends StatelessWidget {
               ),
               if (offer != null) ...[
                 const SizedBox(width: 8),
-                Text(
-                  offer.product.price,
-                  style: TextStyle(
-                    color: accent,
-                    fontSize: featured ? 18 : 15,
-                    fontWeight: FontWeight.w800,
+                Flexible(
+                  child: Text(
+                    '${offer.product.price}/${plan.yearly ? 'yıl' : 'ay'}',
+                    textAlign: TextAlign.end,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: accent,
+                      fontSize: featured ? 18 : 15,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ],

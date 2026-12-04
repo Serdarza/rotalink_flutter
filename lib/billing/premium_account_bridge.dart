@@ -38,6 +38,9 @@ class ServerPremiumAccountBridge extends PremiumAccountBridge {
   PremiumAccountSnapshot? _account;
   Set<PremiumPlan> _purchasablePlans = const {};
   Future<void>? _refreshTask;
+  String? _lastVerifyError;
+  int _verifyInFlight = 0;
+  Completer<void>? _verifyIdle;
 
   @override
   PremiumAccountSnapshot? get account => _account;
@@ -208,10 +211,45 @@ class ServerPremiumAccountBridge extends PremiumAccountBridge {
             defaultTargetPlatform != TargetPlatform.android)) {
       throw StateError('Mağaza geri yükleme bu cihazda kullanılamıyor.');
     }
+    _lastVerifyError = null;
     final accountToken = defaultTargetPlatform == TargetPlatform.iOS
         ? await _appleAccountToken()
         : _auth.obfuscatedAccountId();
     await _store.restorePurchases(applicationUserName: accountToken);
+    // StoreKit restored transactions arrive on the purchase stream after this.
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    await _waitForVerifications();
+    await refresh();
+    if (_account?.plan == null) {
+      throw StateError(
+        _lastVerifyError ??
+            'Etkin abonelik bulunamadı. App Store aboneliğinizin açık olduğundan emin olup tekrar deneyin.',
+      );
+    }
+  }
+
+  Future<void> _waitForVerifications() async {
+    if (_verifyInFlight <= 0) return;
+    final idle = _verifyIdle ??= Completer<void>();
+    await idle.future.timeout(
+      const Duration(seconds: 25),
+      onTimeout: () {},
+    );
+  }
+
+  void _beginVerify() {
+    _verifyInFlight += 1;
+    _verifyIdle ??= Completer<void>();
+  }
+
+  void _endVerify() {
+    if (_verifyInFlight > 0) _verifyInFlight -= 1;
+    if (_verifyInFlight <= 0) {
+      _verifyInFlight = 0;
+      final idle = _verifyIdle;
+      _verifyIdle = null;
+      if (idle != null && !idle.isCompleted) idle.complete();
+    }
   }
 
   void _handlePurchases(List<PurchaseDetails> purchases) {
@@ -249,6 +287,7 @@ class ServerPremiumAccountBridge extends PremiumAccountBridge {
         purchase.status != PurchaseStatus.restored) {
       return;
     }
+    _beginVerify();
     try {
       if (defaultTargetPlatform == TargetPlatform.android) {
         if (purchase is! GooglePlayPurchaseDetails) {
@@ -268,6 +307,7 @@ class ServerPremiumAccountBridge extends PremiumAccountBridge {
       } else {
         final transactionId = purchase.purchaseID;
         if (transactionId == null || transactionId.isEmpty) {
+          _lastVerifyError = 'App Store işlem kimliği eksik.';
           debugPrint('[Premium] App Store işlem kimliği eksik.');
           return;
         }
@@ -277,13 +317,19 @@ class ServerPremiumAccountBridge extends PremiumAccountBridge {
           body: {'transactionId': transactionId},
         );
       }
+      _lastVerifyError = null;
       await refresh();
       if (purchase.pendingCompletePurchase) {
         await _store.completePurchase(purchase);
       }
     } catch (error) {
       // Do not finish an unverified transaction; the store will redeliver it.
+      _lastVerifyError = error is StateError
+          ? error.message
+          : 'Abonelik doğrulanamadı. Lütfen tekrar deneyin.';
       debugPrint('[Premium] sunucu doğrulaması başarısız: $error');
+    } finally {
+      _endVerify();
     }
   }
 

@@ -20,6 +20,7 @@ import 'view_count_label.dart';
 import 'facility_compare_widgets.dart';
 import 'facility_info_error_report.dart';
 import 'facility_overnight_price_box.dart';
+import 'facility_reservation_card.dart';
 import 'facility_stay_eligibility_card.dart';
 
 /// Tesis listesinden açılan profesyonel detay kartı (Geri ile listeye dönüş).
@@ -276,6 +277,11 @@ class FacilityDetailCard extends StatelessWidget {
                     FacilityOvernightPriceBox(
                       facility: m,
                       detailPresentation: true,
+                    ),
+                    const SizedBox(height: 10),
+                    FacilityReservationCard(
+                      facility: m,
+                      onCall: onCall,
                     ),
                     const SizedBox(height: 10),
                     FacilityStayEligibilityCard(facility: m, compact: true),

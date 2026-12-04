@@ -24,6 +24,8 @@ class Misafirhane {
     this.fiyatKurumDefined = false,
     this.imageUrls = const [],
     this.fiyatKaydi,
+    this.eposta = '',
+    this.rezervasyonUrl = '',
   });
 
   final String isim;
@@ -74,6 +76,15 @@ class Misafirhane {
   /// `tesisler_gorseller.json` — en fazla 3 URL.
   final List<String> imageUrls;
 
+  /// `tesisler_rezervasyon.json` veya master — tesise ait kurumsal e-posta.
+  final String eposta;
+
+  /// `tesisler_rezervasyon.json` veya master — resmi online rezervasyon URL'si.
+  final String rezervasyonUrl;
+
+  bool get hasOnlineReservation => rezervasyonUrl.trim().isNotEmpty;
+  bool get hasContactEmail => eposta.trim().isNotEmpty;
+
   String get stableFacilityId => '$il\u0001$isim';
 
   /// Kotlin `MisafirhaneAdapter` eşlemesi: `isim` + `il`.
@@ -91,6 +102,8 @@ class Misafirhane {
         longitude: longitude,
         tip: tip,
         imageUrls: imageUrls,
+        eposta: eposta,
+        rezervasyonUrl: rezervasyonUrl,
       );
 
   Misafirhane copyWithPriceEntry(FacilityPriceEntry e) => Misafirhane(
@@ -112,6 +125,8 @@ class Misafirhane {
         fiyatKurumDefined: e.fiyatKurumDefined,
         imageUrls: imageUrls,
         fiyatKaydi: e,
+        eposta: eposta,
+        rezervasyonUrl: rezervasyonUrl,
       );
 
   Misafirhane copyWithImageUrls(List<String> urls) => Misafirhane(
@@ -133,6 +148,8 @@ class Misafirhane {
         fiyatKurumDefined: fiyatKurumDefined,
         imageUrls: List<String>.unmodifiable(urls.take(3)),
         fiyatKaydi: fiyatKaydi,
+        eposta: eposta,
+        rezervasyonUrl: rezervasyonUrl,
       );
 
   Misafirhane copyWithAddress({String? adres, String? ilce}) => Misafirhane(
@@ -154,6 +171,35 @@ class Misafirhane {
         fiyatKurumDefined: fiyatKurumDefined,
         imageUrls: imageUrls,
         fiyatKaydi: fiyatKaydi,
+        eposta: eposta,
+        rezervasyonUrl: rezervasyonUrl,
+      );
+
+  Misafirhane copyWithReservation({
+    String? eposta,
+    String? rezervasyonUrl,
+  }) =>
+      Misafirhane(
+        isim: isim,
+        il: il,
+        ilce: ilce,
+        adres: adres,
+        telefon: telefon,
+        telefon2: telefon2,
+        latitude: latitude,
+        longitude: longitude,
+        tip: tip,
+        hasFiyatBilgisi: hasFiyatBilgisi,
+        fiyatSivil: fiyatSivil,
+        fiyatKamuPersoneli: fiyatKamuPersoneli,
+        fiyatKurumPersoneli: fiyatKurumPersoneli,
+        fiyatSivilDefined: fiyatSivilDefined,
+        fiyatKamuDefined: fiyatKamuDefined,
+        fiyatKurumDefined: fiyatKurumDefined,
+        imageUrls: imageUrls,
+        fiyatKaydi: fiyatKaydi,
+        eposta: (eposta ?? this.eposta).trim(),
+        rezervasyonUrl: (rezervasyonUrl ?? this.rezervasyonUrl).trim(),
       );
 
   /// Yerel depolama (`favorites` prefs) için düz JSON.
@@ -167,6 +213,8 @@ class Misafirhane {
         'latitude': latitude,
         'longitude': longitude,
         'tip': tip,
+        if (eposta.isNotEmpty) 'eposta': eposta,
+        if (rezervasyonUrl.isNotEmpty) 'rezervasyonUrl': rezervasyonUrl,
       };
 
   static Misafirhane? tryParse(dynamic raw) {
@@ -193,6 +241,13 @@ class Misafirhane {
     final lon = _dbl(m, const ['longitude', 'boylam', 'lng', 'lon']);
     final tip = _str(m, const ['tip', 'tesis_tipi', 'type', 'facility_type']);
     final ilce = _str(m, const ['ilce', 'ilce_adi', 'district', 'ilçe']);
+    final eposta = _str(m, const ['eposta', 'e_posta', 'email', 'mail']);
+    final rezervasyonUrl = _str(m, const [
+      'rezervasyonUrl',
+      'rezervasyon_url',
+      'reservation_url',
+      'online_rezervasyon',
+    ]);
     if (isim.isEmpty && il.isEmpty) return null;
 
     return Misafirhane(
@@ -205,6 +260,8 @@ class Misafirhane {
       latitude: lat,
       longitude: lon,
       tip: tip,
+      eposta: eposta,
+      rezervasyonUrl: rezervasyonUrl,
     );
   }
 
