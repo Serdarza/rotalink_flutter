@@ -525,17 +525,62 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
   }
 
   Widget _buildStatusSelector() {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 6,
-      children: ApplicantStatus.values.map((s) {
-        final selected = _status == s;
-        return ChoiceChip(
-          label: Text(s.label),
-          selected: selected,
-          onSelected: (_) => setState(() => _status = s),
-        );
-      }).toList(),
+    String shortLabel(ApplicantStatus s) => switch (s) {
+      ApplicantStatus.kurumPersoneli => 'Kurum',
+      ApplicantStatus.kamuPersoneli => 'Kamu',
+      ApplicantStatus.sivil => 'Sivil',
+    };
+
+    return Row(
+      children: [
+        for (var i = 0; i < ApplicantStatus.values.length; i++) ...[
+          if (i > 0) const SizedBox(width: 6),
+          Expanded(
+            child: Builder(
+              builder: (context) {
+                final s = ApplicantStatus.values[i];
+                final selected = _status == s;
+                return InkWell(
+                  borderRadius: BorderRadius.circular(10),
+                  onTap: () => setState(() => _status = s),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 140),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: selected
+                          ? AppColors.primary
+                          : AppColors.surfaceOf(context),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: selected
+                            ? AppColors.primary
+                            : AppColors.borderOf(context),
+                      ),
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      shortLabel(s),
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: selected
+                            ? Colors.white
+                            : AppColors.textStrongOf(context),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ],
     );
   }
 
