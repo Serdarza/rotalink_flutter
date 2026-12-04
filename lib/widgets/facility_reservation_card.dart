@@ -102,7 +102,7 @@ class FacilityReservationCard extends StatelessWidget {
           ReservationFlowKind.phoneOnly => (
             'Telefonla Başvuru Asistanı',
             const Color(0xFFB45309),
-            'Hazır WhatsApp/dilekçe metni, telefonda sorulacaklar listesi ve 15 gün kala arama hatırlatıcısı.',
+            'Hazır WhatsApp/dilekçe metni, telefonda sorulacaklar listesi ve istediğin tarih/saate arama hatırlatıcısı.',
             'Başvuru Asistanını Aç',
             Icons.support_agent_rounded,
           ),
@@ -444,9 +444,50 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
   }
 
   Future<void> _scheduleReminder() async {
+    final now = DateTime.now();
+    final suggested = ReservationReminderService.computeReminderDate(_checkIn);
+    final firstDate = DateTime(now.year, now.month, now.day);
+    final lastDate = DateTime(now.year + 2, 12, 31);
+    final initialDate = suggested.isBefore(firstDate)
+        ? firstDate
+        : (suggested.isAfter(lastDate) ? lastDate : suggested);
+
+    final pickedDate = await showDatePicker(
+      context: context,
+      initialDate: initialDate,
+      firstDate: firstDate,
+      lastDate: lastDate,
+      helpText: 'Hatırlatma tarihini seçin',
+    );
+    if (pickedDate == null || !mounted) return;
+
+    final pickedTime = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: suggested.hour, minute: suggested.minute),
+      helpText: 'Hatırlatma saatini seçin',
+    );
+    if (pickedTime == null || !mounted) return;
+
+    final chosen = DateTime(
+      pickedDate.year,
+      pickedDate.month,
+      pickedDate.day,
+      pickedTime.hour,
+      pickedTime.minute,
+    );
+    if (!chosen.isAfter(DateTime.now())) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Lütfen şu andan ileri bir tarih ve saat seçin.'),
+        ),
+      );
+      return;
+    }
+
     final planned = await ReservationReminderService.scheduleCallReminder(
       facility: widget.facility,
       checkIn: _checkIn,
+      scheduledAt: chosen,
     );
     if (!mounted) return;
     if (planned == null) {

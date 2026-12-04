@@ -56,16 +56,19 @@ abstract final class ReservationReminderService {
     return current.add(const Duration(hours: 1));
   }
 
-  /// Hatırlatıcıyı planlar; başarılıysa planlanan [DateTime] döner.
+  /// Hatırlatıcıyı planlar; [scheduledAt] verilmişse o tarih/saate, verilmemişse
+  /// girişten [daysBefore] gün önce 09:00'a kurar. Başarılıysa planlanan [DateTime] döner.
   static Future<DateTime?> scheduleCallReminder({
     required Misafirhane facility,
     required DateTime checkIn,
+    DateTime? scheduledAt,
     int daysBefore = 15,
   }) async {
     if (kIsWeb) return null;
     try {
       _ensureTimezone();
-      final scheduled = computeReminderDate(checkIn, daysBefore: daysBefore);
+      final scheduled =
+          scheduledAt ?? computeReminderDate(checkIn, daysBefore: daysBefore);
       final tzDate = tz.TZDateTime.from(scheduled, tz.local);
       final id =
           _idBase + (facility.stableFacilityId.hashCode.abs() % 30_000);
