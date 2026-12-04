@@ -1396,7 +1396,8 @@ class _MainMapScreenState extends ConsumerState<MainMapScreen>
       return;
     }
 
-    await _handleDoubleBackExit();
+    // Harita veya misafirhane kartından sistem geri tuşu asla uygulamadan çıkmaz;
+    // çıkış yalnızca Ana Ekranda (RotalinkMainShell) çift geri ile yapılır.
   }
 
   void _closeAttachedBottomSheetOnly() {

@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../billing/pro_service.dart';
+import '../data/app_rating_prefs.dart';
 import '../data/firebase_rota_repository.dart';
 import '../data/recent_search_store.dart';
 import '../data/pro_support_banner_prefs.dart';
@@ -16,6 +18,7 @@ import '../navigation/rotalink_shell_scope.dart';
 import '../navigator_keys.dart';
 import '../services/campaign_push_service.dart';
 import '../theme/system_ui.dart';
+import '../widgets/app_rating_dialog.dart';
 import '../widgets/pro_support_banner.dart';
 import '../widgets/rotalink_glass_bottom_nav.dart';
 import '../widgets/feedback_report_button.dart';
@@ -58,6 +61,7 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   bool _showProSupportBanner = false;
   bool _proSupportScheduled = false;
   bool _proSupportDelayElapsed = false;
+  DateTime? _lastExitBackAt;
 
   @override
   void initState() {
@@ -412,9 +416,18 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   Future<void> _handleShellBack() async {
     if (!mounted) return;
 
-    // Üst sayfa (yorum, karşılaştırma, keşfet vb.) → bir adım geri.
+    // 0. Root navigator üzerinde açık modal / bottom sheet / dialog varsa önce onu kapat.
+    final rootNav = rotalinkNavigatorKey.currentState;
+    if (rootNav != null && rootNav.canPop()) {
+      _lastExitBackAt = null;
+      await rootNav.maybePop();
+      return;
+    }
+
+    // 1. Üst sayfa (misafirhane detay, yorum, karşılaştırma, keşfet, Pro vb.) → bir adım geri.
     final nav = _bodyNav;
     if (nav != null && nav.canPop()) {
+      _lastExitBackAt = null;
       final onMap = _currentRouteName(nav) == RotalinkShellRoutes.locationDiscovery;
       if (onMap && LocationDiscoveryScreen.tryConsumeBack?.call() == true) {
         return;
@@ -441,12 +454,14 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
     }
 
     if (_showSearchHub || _showFavoritesHub) {
+      _lastExitBackAt = null;
       _goHome();
       return;
     }
 
-    // Haritada kart / arama listesi / rota varsa önce onları kapat.
+    // Haritada kart / arama listesi / rota varsa önce onları bir adım geri kapat.
     if (!_showDashboard) {
+      _lastExitBackAt = null;
       final overlay = _navBridge.hasActiveOverlay?.call() ?? false;
       if (overlay) {
         final handler = _navBridge.handleSystemBack;
@@ -471,14 +486,42 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
     }
 
     if (_selected != RotalinkBottomNavItem.home) {
+      _lastExitBackAt = null;
       _goHome();
       return;
     }
 
-    final handler = _navBridge.handleSystemBack;
-    if (handler != null) {
-      await handler();
+    // Yalnızca ana ekrandayken 2 kez geri tuşuna basınca uygulamadan çık.
+    await _handleDashboardDoubleBackExit();
+  }
+
+  Future<void> _handleDashboardDoubleBackExit() async {
+    if (!mounted) return;
+    final now = DateTime.now();
+    if (_lastExitBackAt != null &&
+        now.difference(_lastExitBackAt!) < const Duration(seconds: 2)) {
+      _lastExitBackAt = null;
+      if (await AppRatingPrefs.getHasRated()) {
+        if (mounted) SystemNavigator.pop();
+        return;
+      }
+      if (await AppRatingPrefs.shouldPromptRatingBeforeExit()) {
+        if (mounted) {
+          await showAppRatingDialog(context);
+        }
+      }
+      if (mounted) SystemNavigator.pop();
+      return;
     }
+    _lastExitBackAt = now;
+    ScaffoldMessenger.maybeOf(context)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(
+          content: Text('Çıkmak için tekrar geri tuşuna basın'),
+          duration: Duration(seconds: 2),
+        ),
+      );
   }
 
   void _openCategory(int tabIndex) {

@@ -200,9 +200,17 @@ class _NationwidePriceSheetState extends State<_NationwidePriceSheet> {
     final height = MediaQuery.sizeOf(context).height * 0.92;
     final detail = _detail;
 
-    return SizedBox(
-      height: height,
-      child: Material(
+    return PopScope(
+      canPop: detail == null,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (_detail != null) {
+          setState(() => _detail = null);
+        }
+      },
+      child: SizedBox(
+        height: height,
+        child: Material(
         color: AppColors.canvasOf(context),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
         clipBehavior: Clip.antiAlias,
@@ -331,6 +339,7 @@ class _NationwidePriceSheetState extends State<_NationwidePriceSheet> {
                     ),
                   ],
                 ),
+        ),
       ),
     );
   }
