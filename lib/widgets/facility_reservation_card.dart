@@ -13,7 +13,6 @@ import '../data/applicant_profile_store.dart';
 import '../data/facility_reservation_repository.dart';
 import '../models/misafirhane.dart';
 import '../screens/pro_screen.dart';
-import '../services/feedback_service.dart';
 import '../services/reservation_message_builder.dart';
 import '../services/reservation_reminder_service.dart';
 import '../theme/app_colors.dart';
@@ -67,12 +66,19 @@ class FacilityReservationCard extends StatelessWidget {
 
   Widget _buildCard(BuildContext context, Misafirhane f) {
     final flow = flowOf(f);
-    final unlocked =
-        overrideUnlocked ?? ReservationAccess.unlockedFor(f.stableFacilityId);
+    final isPhoneOnly = flow == ReservationFlowKind.phoneOnly;
+    final unlocked = isPhoneOnly
+        ? true
+        : (overrideUnlocked ??
+              ReservationAccess.unlockedFor(f.stableFacilityId));
     final paidAccount = ReservationAccess.hasActivePaidPlan;
-    final remaining = overrideUnlocked == null
-        ? ReservationAccess.remainingCount
-        : (overrideUnlocked! ? null : FreeReservationQuota.instance.remaining);
+    final remaining = isPhoneOnly
+        ? null
+        : (overrideUnlocked == null
+              ? ReservationAccess.remainingCount
+              : (overrideUnlocked!
+                    ? null
+                    : FreeReservationQuota.instance.remaining));
     final canConsumeQuota = !unlocked && (remaining ?? 0) > 0;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final border = AppColors.borderOf(context);
@@ -244,29 +250,6 @@ class FacilityReservationCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 11),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(11),
-                ),
-              ),
-            ),
-            const SizedBox(height: 4),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton.icon(
-                key: const ValueKey('facility-reservation-report-btn'),
-                onPressed: () => unawaited(
-                  _showReservationDataReportSheet(context, f),
-                ),
-                style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 4,
-                  ),
-                  minimumSize: Size.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
-                icon: const Icon(Icons.add_link_rounded, size: 15),
-                label: const Text(
-                  'Rezervasyon linki / e-posta bildir',
-                  style: TextStyle(fontSize: 12),
                 ),
               ),
             ),
@@ -889,115 +872,4 @@ class _StepperChip extends StatelessWidget {
       ),
     );
   }
-}
-
-Future<void> _showReservationDataReportSheet(
-  BuildContext context,
-  Misafirhane facility,
-) {
-  final urlCtrl = TextEditingController(text: facility.rezervasyonUrl);
-  final mailCtrl = TextEditingController(text: facility.eposta);
-  var sending = false;
-
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-    ),
-    builder: (ctx) => StatefulBuilder(
-      builder: (ctx, setModalState) => Padding(
-        padding: EdgeInsets.fromLTRB(
-          16,
-          16,
-          16,
-          16 + MediaQuery.of(ctx).viewInsets.bottom,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              'Rezervasyon Linki / E-posta Bildir',
-              style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              '${facility.il} · ${facility.isim}',
-              style: TextStyle(
-                fontSize: 12.5,
-                color: AppColors.textMutedOf(ctx),
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: urlCtrl,
-              keyboardType: TextInputType.url,
-              decoration: const InputDecoration(
-                labelText: 'Resmi Online Rezervasyon Linki (https://...)',
-                border: OutlineInputBorder(),
-                isDense: true,
-              ),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: mailCtrl,
-              keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(
-                labelText: 'Tesis Kurumsal E-posta Adresi',
-                border: OutlineInputBorder(),
-                isDense: true,
-              ),
-            ),
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: sending
-                  ? null
-                  : () async {
-                      final u = urlCtrl.text.trim();
-                      final m = mailCtrl.text.trim();
-                      if (u.isEmpty && m.isEmpty) return;
-                      setModalState(() => sending = true);
-                      try {
-                        await FeedbackService.instance.submit(
-                          kind: FeedbackKind.suggestion,
-                          sourcePage: 'facility_reservation_report',
-                          facilityId: facility.stableFacilityId,
-                          facilityName: '${facility.il} - ${facility.isim}',
-                          description:
-                              'Rezervasyon bilgisi bildirimi\n'
-                              'İl: ${facility.il}\n'
-                              'Tesis: ${facility.isim}\n'
-                              'Rezervasyon URL: $u\n'
-                              'E-posta: $m',
-                        );
-                        if (ctx.mounted) Navigator.of(ctx).pop();
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Teşekkürler! Rezervasyon bilgisi incelemeye gönderildi.',
-                              ),
-                            ),
-                          );
-                        }
-                      } catch (e) {
-                        setModalState(() => sending = false);
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Gönderilemedi: $e')),
-                          );
-                        }
-                      }
-                    },
-              child: Text(sending ? 'Gönderiliyor...' : 'Gönder'),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
 }

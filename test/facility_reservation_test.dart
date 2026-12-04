@@ -201,9 +201,10 @@ void main() {
       expect(find.text('Hazır E-posta Oluştur'), findsOneWidget);
     });
 
-    testWidgets('ikisi de yoksa telefonla basvuru asistani acilir', (
+    testWidgets('ikisi de yoksa Pro olmadan dogrudan acilir ve bildir butonu yoktur', (
       tester,
     ) async {
+      FreeReservationQuota.instance.applyServerLimit(0);
       const f = Misafirhane(
         isim: 'Sadece Telefon Tesisi',
         il: 'Konya',
@@ -218,11 +219,13 @@ void main() {
           FacilityReservationCard(
             facility: f,
             onCall: () {},
-            overrideUnlocked: true,
+            overrideUnlocked: false,
           ),
         ),
       );
       expect(find.text('Telefonla Başvuru Asistanı'), findsOneWidget);
+      expect(find.text('Başvuru Asistanını Aç'), findsOneWidget);
+      expect(find.text('Rezervasyon linki / e-posta bildir'), findsNothing);
       await tester.tap(find.byKey(const ValueKey('facility-reservation-cta')));
       await tester.pumpAndSettle();
       expect(find.text('Telefonda Soracakların'), findsOneWidget);
