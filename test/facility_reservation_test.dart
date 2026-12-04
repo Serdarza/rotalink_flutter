@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:rotalink_flutter/billing/free_reservation_quota.dart';
+import 'package:rotalink_flutter/billing/premium_presentation.dart';
 import 'package:rotalink_flutter/data/applicant_profile_store.dart';
 import 'package:rotalink_flutter/data/facility_reservation_repository.dart';
 import 'package:rotalink_flutter/models/misafirhane.dart';
@@ -138,10 +139,40 @@ void main() {
       FreeReservationQuota.instance.applyServerLimit(0);
       await tester.pump();
       expect(
-        find.text('Gümüş, Altın ve Platin paketlerde sınırsız olarak dahildir.'),
+        find.text(
+          'Gümüş, Altın ve Platin paketlerde fiyat hakkınız kadar başvuru / rezervasyon dahildir.',
+        ),
         findsOneWidget,
       );
       expect(find.text('Pro ile Rezervasyonu Aç'), findsOneWidget);
+    });
+
+    test('Gumus paketi admin fiyat hakkini ceker ve donemde duser', () async {
+      final silverAccount = PremiumAccountSnapshot(
+        plan: PremiumPlan.silver,
+        status: PremiumSubscriptionStatus.active,
+        periodEndsAt: DateTime.utc(2026, 8, 1),
+        priceUsage: const PremiumQuotaSnapshot(total: 7, used: 2, remaining: 5),
+      );
+      final before = FreeReservationQuota.instance.snapshotFor(silverAccount);
+      expect(before.total, 7);
+      expect(before.remaining, 7);
+
+      final ok = await FreeReservationQuota.instance.unlockForAccount(
+        silverAccount,
+        'Ankara\u0001Başkent Öğretmenevi',
+      );
+      expect(ok, isTrue);
+      final after = FreeReservationQuota.instance.snapshotFor(silverAccount);
+      expect(after.used, 1);
+      expect(after.remaining, 6);
+
+      // Ayni tesis tekrar hak dusmez.
+      await FreeReservationQuota.instance.unlockForAccount(
+        silverAccount,
+        'Ankara\u0001Başkent Öğretmenevi',
+      );
+      expect(FreeReservationQuota.instance.snapshotFor(silverAccount).remaining, 6);
     });
 
     testWidgets('sadece e-posta varsa hazir e-posta rozetini gosterir', (

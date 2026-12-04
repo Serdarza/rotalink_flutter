@@ -7,30 +7,65 @@ import 'pro_service.dart';
 
 /// Hazır Başvuru & Rezervasyon Asistanı erişim kontrolü.
 ///
-/// - Mevcut Gümüş, Altın ve Platin paketlerde (ve eski/hediye Pro'da) sınırsızdır.
-/// - Ücretsiz kullanıcılar admin panelinde tanımlanan ücretsiz hak kadar tesiste
-///   ([FreeReservationQuota]) deneyebilir.
+/// - Eski/hediye Pro ve Platin (sınırsız fiyat) abonelerinde sınırsızdır.
+/// - Gümüş ve Altın abonelerinde hak sayısı admin panelindeki fiyat
+///   görüntüleme hakkından (`account.priceUsage` / `PremiumRightsCatalog`) alınır.
+/// - Ücretsiz kullanıcılar admin panelindeki ücretsiz hak kadar tesiste deneyebilir.
 abstract final class ReservationAccess {
   static const _forcePreview = bool.fromEnvironment('PRICE_PREVIEW');
 
-  static bool get hasActivePaidPlan {
+  static PremiumAccountSnapshot? get _activePaidAccount {
     final account = ServerPremiumAccountBridge.instance.account;
-    if (account == null || account.plan == null) return false;
-    return account.status == PremiumSubscriptionStatus.active ||
-        account.status == PremiumSubscriptionStatus.renewalOff;
+    if (account == null || account.plan == null) return null;
+    if (account.status != PremiumSubscriptionStatus.active &&
+        account.status != PremiumSubscriptionStatus.renewalOff) {
+      return null;
+    }
+    return account;
   }
 
-  /// Sınırsız Pro / Premium erişimi var mı?
-  static bool get unlocked =>
-      (kDebugMode && !_forcePreview) ||
-      ProService.instance.hasProAccess ||
-      hasActivePaidPlan;
+  static bool get hasActivePaidPlan => _activePaidAccount != null;
 
-  /// Tek tesis: Pro/Premium veya ücretsiz hakla daha önce açılmışsa açık.
-  static bool unlockedFor(String facilityId) =>
-      unlocked || FreeReservationQuota.instance.contains(facilityId);
+  /// Sınırsız erişim (debug, eski/hediye Pro veya sınırsız Platin).
+  static bool get isUnlimited {
+    if ((kDebugMode && !_forcePreview) || ProService.instance.hasProAccess) {
+      return true;
+    }
+    final paid = _activePaidAccount;
+    if (paid == null) return false;
+    return FreeReservationQuota.instance.snapshotFor(paid).unlimited;
+  }
 
-  /// Bu tesis için ücretsiz deneme hakkı kullanılabilir mi?
-  static bool canTryFree(String facilityId) =>
-      !unlockedFor(facilityId) && FreeReservationQuota.instance.remaining > 0;
+  /// Geriye dönük uyumluluk: sınırsız erişim varsa true.
+  static bool get unlocked => isUnlimited;
+
+  /// Tek tesis daha önce açılmış mı (veya sınırsız erişim var mı)?
+  static bool unlockedFor(String facilityId) {
+    if (isUnlimited) return true;
+    final paid = _activePaidAccount;
+    if (paid != null) {
+      return FreeReservationQuota.instance.containsInPeriod(paid, facilityId);
+    }
+    return FreeReservationQuota.instance.contains(facilityId);
+  }
+
+  /// Kalan başvuru/rezervasyon hakkı (sınırsızsa `null`).
+  static int? get remainingCount {
+    if (isUnlimited) return null;
+    final paid = _activePaidAccount;
+    if (paid != null) {
+      return FreeReservationQuota.instance.snapshotFor(paid).remaining;
+    }
+    return FreeReservationQuota.instance.remaining;
+  }
+
+  /// Tesisi mevcut hakla (paket veya ücretsiz) açar.
+  static Future<bool> unlockWithQuota(String facilityId) {
+    if (isUnlimited) return Future<bool>.value(true);
+    final paid = _activePaidAccount;
+    if (paid != null) {
+      return FreeReservationQuota.instance.unlockForAccount(paid, facilityId);
+    }
+    return FreeReservationQuota.instance.unlock(facilityId);
+  }
 }

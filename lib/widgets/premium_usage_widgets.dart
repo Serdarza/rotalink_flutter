@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../billing/free_reservation_quota.dart';
 import '../billing/premium_presentation.dart';
 import '../theme/app_colors.dart';
 
@@ -77,6 +78,14 @@ class PremiumUsageSummary extends StatelessWidget {
           _UsageMeter(label: 'Fiyat görüntüleme', quota: account.priceUsage),
           const SizedBox(height: 16),
           _UsageMeter(label: 'Yakın tesis araması', quota: account.nearbyUsage),
+          const SizedBox(height: 16),
+          ValueListenableBuilder<List<String>>(
+            valueListenable: FreeReservationQuota.instance.unlockedIds,
+            builder: (context, _, _) => _UsageMeter(
+              label: 'Başvuru / Rezervasyon',
+              quota: FreeReservationQuota.instance.snapshotFor(account),
+            ),
+          ),
           const SizedBox(height: 14),
           Wrap(
             spacing: 8,

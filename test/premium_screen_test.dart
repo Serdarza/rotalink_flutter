@@ -323,8 +323,9 @@ void main() {
       find.text('Yakın tesis araması: 7 hakkınız var. 3 kullandınız, 4 kaldı.'),
       findsOneWidget,
     );
+    expect(find.text('Başvuru / Rezervasyon'), findsOneWidget);
     expect(find.textContaining('10.12.2026'), findsOneWidget);
-    expect(find.byType(LinearProgressIndicator), findsNWidgets(2));
+    expect(find.byType(LinearProgressIndicator), findsNWidgets(3));
     expect(
       tester
           .widget<FilledButton>(find.byKey(const ValueKey('premium-buy-gold')))

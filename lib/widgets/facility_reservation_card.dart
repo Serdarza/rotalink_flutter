@@ -69,8 +69,11 @@ class FacilityReservationCard extends StatelessWidget {
     final flow = flowOf(f);
     final unlocked =
         overrideUnlocked ?? ReservationAccess.unlockedFor(f.stableFacilityId);
-    final freeRemaining = FreeReservationQuota.instance.remaining;
-    final canTryFree = !unlocked && freeRemaining > 0;
+    final paidAccount = ReservationAccess.hasActivePaidPlan;
+    final remaining = overrideUnlocked == null
+        ? ReservationAccess.remainingCount
+        : (overrideUnlocked! ? null : FreeReservationQuota.instance.remaining);
+    final canConsumeQuota = !unlocked && (remaining ?? 0) > 0;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final border = AppColors.borderOf(context);
 
@@ -100,9 +103,11 @@ class FacilityReservationCard extends StatelessWidget {
         };
     final buttonLabel = unlocked
         ? unlockedLabel
-        : canTryFree
-        ? 'Ücretsiz Dene ($freeRemaining hak)'
-        : 'Pro ile Rezervasyonu Aç';
+        : canConsumeQuota
+        ? (paidAccount
+            ? '$unlockedLabel ($remaining hak kaldı)'
+            : 'Ücretsiz Dene ($remaining hak)')
+        : (paidAccount ? 'Paketi Yükselt' : 'Pro ile Rezervasyonu Aç');
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -175,9 +180,13 @@ class FacilityReservationCard extends StatelessWidget {
             if (!unlocked) ...[
               const SizedBox(height: 6),
               Text(
-                canTryFree
-                    ? 'Ücretsiz $freeRemaining tesis deneme hakkınız var; Gümüş, Altın ve Platin paketlerde sınırsızdır.'
-                    : 'Gümüş, Altın ve Platin paketlerde sınırsız olarak dahildir.',
+                canConsumeQuota
+                    ? (paidAccount
+                        ? 'Paketinizde bu dönem $remaining başvuru / rezervasyon hakkınız kaldı.'
+                        : 'Ücretsiz $remaining tesis deneme hakkınız var; Gümüş, Altın ve Platin paketlere dahildir.')
+                    : (paidAccount
+                        ? 'Bu dönemki başvuru / rezervasyon hakkınız doldu. Paketinizi yükseltebilirsiniz.'
+                        : 'Gümüş, Altın ve Platin paketlerde fiyat hakkınız kadar başvuru / rezervasyon dahildir.'),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -190,8 +199,8 @@ class FacilityReservationCard extends StatelessWidget {
               key: const ValueKey('facility-reservation-cta'),
               onPressed: () async {
                 if (!unlocked) {
-                  if (canTryFree) {
-                    final granted = await FreeReservationQuota.instance.unlock(
+                  if (canConsumeQuota) {
+                    final granted = await ReservationAccess.unlockWithQuota(
                       f.stableFacilityId,
                     );
                     if (!context.mounted) return;
@@ -223,7 +232,9 @@ class FacilityReservationCard extends StatelessWidget {
                 );
               },
               icon: Icon(
-                unlocked || canTryFree ? buttonIcon : Icons.lock_open_rounded,
+                unlocked || canConsumeQuota
+                    ? buttonIcon
+                    : Icons.lock_open_rounded,
                 size: 18,
               ),
               label: Text(buttonLabel),

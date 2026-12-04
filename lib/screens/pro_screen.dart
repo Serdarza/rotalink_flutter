@@ -482,7 +482,9 @@ class _PlanCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Hazır Başvuru & Rezervasyon Asistanı dahil',
+                      PremiumRightsCatalog.instance.of(plan).priceViews == null
+                          ? 'Sınırsız başvuru / rezervasyon asistanı'
+                          : 'Ayda ${PremiumRightsCatalog.instance.of(plan).priceViews} başvuru / rezervasyon asistanı',
                       style: TextStyle(
                         color: accent,
                         fontSize: 12,
