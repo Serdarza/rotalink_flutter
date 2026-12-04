@@ -253,6 +253,29 @@ class FacilityReservationCard extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 8),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.info_outline_rounded,
+                  size: 14,
+                  color: AppColors.textMutedOf(context),
+                ),
+                const SizedBox(width: 5),
+                Expanded(
+                  child: Text(
+                    'Rotalink doğrudan rezervasyon yapmaz ve yer garantisi vermez; '
+                    'yalnızca tesisin resmi başvuru kanalına yönlendirir. Kesin onay tesis tarafından verilir.',
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      height: 1.35,
+                      color: AppColors.textMutedOf(context),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),
@@ -534,9 +557,11 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
             ),
             const SizedBox(height: 4),
             Text(
-              'Rotalink doğrudan rezervasyon almaz; başvurunuzu resmi kanala en hızlı şekilde hazırlamanıza yardımcı olur.',
+              'Rotalink doğrudan rezervasyon almaz ve yer garantisi vermez. '
+              'Başvurunuz tesisin resmi kanalına iletilir; müsaitlik ve kesin onay yalnızca tesis tarafından verilir.',
               style: TextStyle(
                 fontSize: 12,
+                height: 1.35,
                 color: AppColors.textMutedOf(context),
               ),
             ),
