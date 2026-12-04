@@ -230,7 +230,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Telefonda Soracakların'), findsOneWidget);
       expect(find.text('Hemen Ara'), findsOneWidget);
-      expect(find.text('Hatırlatıcı Kur'), findsOneWidget);
+      expect(find.text('Takvime Ekle'), findsOneWidget);
     });
   });
 }

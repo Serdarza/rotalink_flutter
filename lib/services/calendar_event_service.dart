@@ -21,11 +21,15 @@ abstract final class CalendarEventService {
     required String title,
     required DateTime begin,
     Duration duration = const Duration(hours: 1),
+    String? notes,
   }) async {
     try {
+      final finalNotes = (notes != null && notes.trim().isNotEmpty)
+          ? '${notes.trim()}\n\n${notesFor()}'
+          : notesFor();
       final ok = await _channel.invokeMethod<bool>('addEvent', <String, Object>{
         'title': title,
-        'notes': notesFor(),
+        'notes': finalNotes,
         'beginMillis': begin.millisecondsSinceEpoch,
         'endMillis': begin.add(duration).millisecondsSinceEpoch,
       });

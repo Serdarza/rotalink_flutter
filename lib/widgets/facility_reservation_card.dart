@@ -13,6 +13,7 @@ import '../data/applicant_profile_store.dart';
 import '../data/facility_reservation_repository.dart';
 import '../models/misafirhane.dart';
 import '../screens/pro_screen.dart';
+import '../services/calendar_event_service.dart';
 import '../services/reservation_message_builder.dart';
 import '../services/reservation_reminder_service.dart';
 import '../theme/app_colors.dart';
@@ -507,6 +508,27 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
       return;
     }
 
+    final df = DateFormat('dd.MM.yyyy');
+    final facilityName = widget.facility.isim.trim().isEmpty
+        ? 'Misafirhane'
+        : widget.facility.isim.trim();
+    final phoneText = widget.facility.telefonNumaralari.isNotEmpty
+        ? '\nTelefon: ${widget.facility.telefonNumaralari.join(' / ')}'
+        : '';
+    final calendarOpened = await CalendarEventService.openEditor(
+      title: 'Rezervasyon Araması: $facilityName',
+      begin: chosen,
+      duration: const Duration(minutes: 30),
+      notes:
+          'Konaklama tarihi: ${df.format(_checkIn)} – ${df.format(_checkOut)} '
+          '(${_draft.nights} gece)$phoneText',
+    );
+    if (!mounted) return;
+    if (calendarOpened) {
+      return;
+    }
+
+    // Takvim uygulaması açılamazsa yerel bildirim yedeğine düş.
     final planned = await ReservationReminderService.scheduleCallReminder(
       facility: widget.facility,
       checkIn: _checkIn,
@@ -516,7 +538,7 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
     if (planned == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Hatırlatıcı kurulamadı. Bildirim izinlerini kontrol edin.'),
+          content: Text('Takvim veya hatırlatıcı açılamadı.'),
         ),
       );
       return;
@@ -833,8 +855,8 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
               child: OutlinedButton.icon(
                 key: const ValueKey('reservation-reminder-btn'),
                 onPressed: _scheduleReminder,
-                icon: const Icon(Icons.notifications_active_outlined, size: 18),
-                label: const Text('Hatırlatıcı Kur'),
+                icon: const Icon(Icons.event_available_outlined, size: 18),
+                label: const Text('Takvime Ekle'),
               ),
             ),
           ],
