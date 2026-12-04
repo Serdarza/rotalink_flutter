@@ -781,11 +781,67 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
     final df = DateFormat('dd.MM.yyyy');
     return Column(
       children: [
-        OutlinedButton.icon(
-          onPressed: _pickDates,
-          icon: const Icon(Icons.date_range_rounded, size: 18),
-          label: Text(
-            '${df.format(_checkIn)} – ${df.format(_checkOut)} (${_draft.nights} gece)',
+        InkWell(
+          key: const ValueKey('reservation-date-picker-btn'),
+          borderRadius: BorderRadius.circular(12),
+          onTap: _pickDates,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.06),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: AppColors.primary.withValues(alpha: 0.35),
+              ),
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.calendar_month_rounded,
+                  size: 21,
+                  color: AppColors.primary,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Giriş – Çıkış Tarihi',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textMutedOf(context),
+                        ),
+                      ),
+                      const SizedBox(height: 1),
+                      Text(
+                        '${df.format(_checkIn)} – ${df.format(_checkOut)} · ${_draft.nights} gece',
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textStrongOf(context),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 6),
+                const Text(
+                  'Tarih Seç',
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                  ),
+                ),
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  size: 18,
+                  color: AppColors.primary,
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 8),
