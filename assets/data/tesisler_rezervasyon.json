@@ -80,7 +80,7 @@
     {
         "il":  "Afyonkarahisar",
         "isim":  "Afyon Kocatepe Üniversitesi Konuk Evi",
-        "rezervasyonUrl":  "https://sosyaltesis.aku.edu.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "sosyaltesis@aku.edu.tr"
     },
     {
@@ -284,7 +284,7 @@
     {
         "il":  "Ankara",
         "isim":  "ODTU Misafirhanesi",
-        "rezervasyonUrl":  "https://misafirhane.metu.edu.tr/rezervasyon",
+        "rezervasyonUrl":  "",
         "eposta":  "misafir@metu.edu.tr"
     },
     {
@@ -404,7 +404,7 @@
     {
         "il":  "Antalya",
         "isim":  "ATGV Antalya Eğitim ve Sosyal Tesisi",
-        "rezervasyonUrl":  "https://atgvantalya.com",
+        "rezervasyonUrl":  "",
         "eposta":  "info@atgvantalya.com"
     },
     {
@@ -475,14 +475,8 @@
     },
     {
         "il":  "Aydın",
-        "isim":  "Aydın Merkez Efeler Öğretmenevi",
-        "rezervasyonUrl":  "http://aydinogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Aydın",
         "isim":  "Aydın Polisevi Didim Ek Tesisi",
-        "rezervasyonUrl":  "https://didimpmem.pol.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "didimpmemkonaklama@egm.gov.tr"
     },
     {
@@ -493,44 +487,14 @@
     },
     {
         "il":  "Aydın",
-        "isim":  "Aydın TKİ Didim Eğitim ve Dinlenme Tesisi",
-        "rezervasyonUrl":  "https://kampbasvuru.tki.gov.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Aydın",
-        "isim":  "Kuşadası Öğretmenevi",
-        "rezervasyonUrl":  "https://kusadasiogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Aydın",
         "isim":  "Nazilli Öğretmenevi",
-        "rezervasyonUrl":  "http://nazilliogretmenevi.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "nazilliogretmenevi@gmail.com"
-    },
-    {
-        "il":  "Aydın",
-        "isim":  "Selçuk Şehit Er Mehmet Yüce İMKB Mesleki ve Teknik Anadolu Lisesi Uygulama Oteli",
-        "rezervasyonUrl":  "http://selcukotelcilik.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Aydın",
-        "isim":  "Söke Öğretmenevi",
-        "rezervasyonUrl":  "http://sokeogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Balıkesir",
-        "isim":  "Ayvalık Öğretmenevi",
-        "rezervasyonUrl":  "https://ayvalikogretmenevi.meb.k12.tr",
-        "eposta":  ""
     },
     {
         "il":  "Balıkesir",
         "isim":  "Ayvalık Polisevi",
-        "rezervasyonUrl":  "https://ayvalikpmem.pol.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "ayvalikpmem@egm.gov.tr"
     },
     {
@@ -542,13 +506,13 @@
     {
         "il":  "Balıkesir",
         "isim":  "Balıkesir Cunda Uygulama Oteli",
-        "rezervasyonUrl":  "https://ayvalikotml.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "cundauygulamaoteli@gmail.com"
     },
     {
         "il":  "Balıkesir",
         "isim":  "Balıkesir Gazi Mustafa Kemal Turizm Mesleki ve Teknik Anadolu Lisesi Uygulama Oteli",
-        "rezervasyonUrl":  "https://gmkmtal.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "uygulamaotelibalikesir@gmail.com"
     },
     {
@@ -565,44 +529,14 @@
     },
     {
         "il":  "Balıkesir",
-        "isim":  "Balıkesir Merkez Öğretmenevi",
-        "rezervasyonUrl":  "https://balikesirogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Balıkesir",
-        "isim":  "Bandırma Öğretmenevi",
-        "rezervasyonUrl":  "https://bandirmaogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Balıkesir",
         "isim":  "BUBYO Uygulama Oteli",
         "rezervasyonUrl":  "https://bubyouygulamaoteli.com",
         "eposta":  "otel@balikesir.edu.tr"
     },
     {
         "il":  "Balıkesir",
-        "isim":  "Burhaniye Öğretmenevi Ve Akşam Sanat Okulu",
-        "rezervasyonUrl":  "http://brhogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Balıkesir",
-        "isim":  "Edremit Altınoluk Öğretmenevi",
-        "rezervasyonUrl":  "https://altinolukogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Balıkesir",
-        "isim":  "Erdek Öğretmenevi",
-        "rezervasyonUrl":  "https://erdekogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Balıkesir",
         "isim":  "Gönen Öğretmenevi",
-        "rezervasyonUrl":  "https://gonenogretmenevi.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "971056@meb.k12.tr"
     },
     {
@@ -632,7 +566,7 @@
     {
         "il":  "Bayburt",
         "isim":  "Bayburt Baksı Müzesi Konukevi",
-        "rezervasyonUrl":  "https://baksi.org",
+        "rezervasyonUrl":  "",
         "eposta":  "koordinasyonbaksi@gmail.com"
     },
     {
@@ -646,12 +580,6 @@
         "isim":  "Bayburt İl Tarım ve Orman Müdürlüğü",
         "rezervasyonUrl":  "",
         "eposta":  "bayburt@tarimorman.gov.tr"
-    },
-    {
-        "il":  "Bayburt",
-        "isim":  "Bayburt Loru Han (Kenan Yavuz Etnografya Müzesi Konukevi)",
-        "rezervasyonUrl":  "https://loruhan.com",
-        "eposta":  ""
     },
     {
         "il":  "Bayburt",
@@ -728,13 +656,13 @@
     {
         "il":  "Bolu",
         "isim":  "Bolu Abant İzzet Baysal Uygulama Oteli Bolu",
-        "rezervasyonUrl":  "https://sosyaltesis.ibu.edu.tr/",
+        "rezervasyonUrl":  "",
         "eposta":  "sosyaltesis@ibu.edu.tr"
     },
     {
         "il":  "Bolu",
         "isim":  "Bolu Abant İzzet Baysal Üniversistesi Sosyal Tesisleri",
-        "rezervasyonUrl":  "https://sosyaltesis.ibu.edu.tr/",
+        "rezervasyonUrl":  "",
         "eposta":  "sosyaltesis@ibu.edu.tr"
     },
     {
@@ -758,7 +686,7 @@
     {
         "il":  "Burdur",
         "isim":  "Burdur Merkez Öğretmenevi",
-        "rezervasyonUrl":  "https://burdurogretmenevi.hmshotel.net",
+        "rezervasyonUrl":  "",
         "eposta":  "burdurogretmenevi@meb.k12.tr"
     },
     {
@@ -770,7 +698,7 @@
     {
         "il":  "Bursa",
         "isim":  "Bursa Çekirge Polis Eğitim ve Dinlenme Tesisi",
-        "rezervasyonUrl":  "https://www.bursa.pol.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "bursapolisevi@gmail.com"
     },
     {
@@ -778,12 +706,6 @@
         "isim":  "Bursa Dini İhtisas Merkezi Md.lüğü Misafirhanesi ve TDV Sosyal Tesisleri",
         "rezervasyonUrl":  "",
         "eposta":  "bursa.diniihtisas@diyanet.gov.tr"
-    },
-    {
-        "il":  "Bursa",
-        "isim":  "Bursa Gemlik Daniş Ekim Öğretmenevi",
-        "rezervasyonUrl":  "https://gemlikdanisekimogretmenevi.meb.k12.tr",
-        "eposta":  ""
     },
     {
         "il":  "Bursa",
@@ -800,14 +722,8 @@
     {
         "il":  "Bursa",
         "isim":  "Bursa İnegöl Öğretmenevi",
-        "rezervasyonUrl":  "https://inegologretmenevi.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "971085@meb.k12.tr"
-    },
-    {
-        "il":  "Bursa",
-        "isim":  "Bursa Karacabey Öğretmenevi",
-        "rezervasyonUrl":  "https://karacabeyogretmenevi.meb.k12.tr",
-        "eposta":  ""
     },
     {
         "il":  "Bursa",
@@ -829,20 +745,14 @@
     },
     {
         "il":  "Bursa",
-        "isim":  "Bursa Mudanya Öğretmenevi",
-        "rezervasyonUrl":  "https://mudanyaogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Bursa",
         "isim":  "Bursa Muradiye Uygulama Oteli",
-        "rezervasyonUrl":  "https://bursauygulamaoteli.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "info@bursauygulamaoteli.com.tr"
     },
     {
         "il":  "Bursa",
         "isim":  "Bursa Mustafa Kemal Paşa Öğretmenevi",
-        "rezervasyonUrl":  "https://mkpaso.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "971087@meb.k12.tr"
     },
     {
@@ -866,20 +776,8 @@
     {
         "il":  "Bursa",
         "isim":  "İstanbul Teknik Üniversitesi Bursa Konukevi",
-        "rezervasyonUrl":  "https://www.ituevi.com",
+        "rezervasyonUrl":  "",
         "eposta":  "info@ituevi.com"
-    },
-    {
-        "il":  "Bursa",
-        "isim":  "İznik Öğretmen Evi Ve Akşam Sanat Okulu",
-        "rezervasyonUrl":  "https://iznikogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Çanakkale",
-        "isim":  "Ayvacık Öğretmenevi",
-        "rezervasyonUrl":  "https://ayvacikogretmenevi.meb.k12.tr",
-        "eposta":  ""
     },
     {
         "il":  "Çanakkale",
@@ -901,26 +799,20 @@
     },
     {
         "il":  "Çanakkale",
-        "isim":  "Çanakkale Gökçeada Öğretmenevi",
-        "rezervasyonUrl":  "https://gokceadaogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Çanakkale",
         "isim":  "Çanakkale Merkez Öğretmenevi",
-        "rezervasyonUrl":  "https://canakkaleogretmenevi.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "971090@meb.k12.tr"
     },
     {
         "il":  "Çanakkale",
         "isim":  "Çanakkale Polisevi",
-        "rezervasyonUrl":  "https://canakkale.pol.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "canakkalepolisevi@egm.gov.tr"
     },
     {
         "il":  "Çanakkale",
         "isim":  "Eceabat Öğretmenevi",
-        "rezervasyonUrl":  "https://eceabatogretmenevi.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "esabancioe@hotmail.com"
     },
     {
@@ -956,13 +848,13 @@
     {
         "il":  "Çorum",
         "isim":  "Çorum Merkez Öğretmenevi",
-        "rezervasyonUrl":  "https://corumogretmenevi.hmshotel.net",
+        "rezervasyonUrl":  "",
         "eposta":  "ogretmenevi19@gmail.com"
     },
     {
         "il":  "Çorum",
         "isim":  "İskilip Öğretmenevi",
-        "rezervasyonUrl":  "https://iskilipogretmenevi.hmshotel.net",
+        "rezervasyonUrl":  "",
         "eposta":  "971107@meb.k12.tr"
     },
     {
@@ -974,7 +866,7 @@
     {
         "il":  "Çorum",
         "isim":  "Osmancık Öğretmenevi",
-        "rezervasyonUrl":  "https://osmancikogretmenevi.hmshotel.net",
+        "rezervasyonUrl":  "",
         "eposta":  "971109@meb.k12.tr"
     },
     {
@@ -1004,19 +896,19 @@
     {
         "il":  "Denizli",
         "isim":  "Denizli Pamukkale Üniversitesi Sosyal Tesisleri ve Konukevi",
-        "rezervasyonUrl":  "https://www.pau.edu.tr/sosyaltesisler",
+        "rezervasyonUrl":  "",
         "eposta":  "iktisadiisletme@pau.edu.tr"
     },
     {
         "il":  "Denizli",
         "isim":  "Denizli Polisevi",
-        "rezervasyonUrl":  "https://denizli.pol.tr/polisevi",
+        "rezervasyonUrl":  "",
         "eposta":  "denizlipolisevi@egm.gov.tr"
     },
     {
         "il":  "Denizli",
         "isim":  "Denizli Uygulama Oteli",
-        "rezervasyonUrl":  "http://denizlisakotml.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "756443@meb.k12.tr"
     },
     {
@@ -1036,12 +928,6 @@
         "isim":  "Diyarbakır Açık Ceza İnfaz Kurumu Misafirhanesi",
         "rezervasyonUrl":  "",
         "eposta":  "diyarbakir.acik@adalet.gov.tr"
-    },
-    {
-        "il":  "Diyarbakır",
-        "isim":  "Diyarbakır Büyükşehir Belediyesi Kız Öğrenci Misafirhanesi",
-        "rezervasyonUrl":  "https://yurt.diyarbakir.bel.tr",
-        "eposta":  ""
     },
     {
         "il":  "Diyarbakır",
@@ -1100,7 +986,7 @@
     {
         "il":  "Düzce",
         "isim":  "Akçakoca Öğretmen Evi",
-        "rezervasyonUrl":  "https://akcakocaogretmenevi.hmshotel.net",
+        "rezervasyonUrl":  "",
         "eposta":  "akcakocaogretmenevi@hotmail.com"
     },
     {
@@ -1135,12 +1021,6 @@
     },
     {
         "il":  "Edirne",
-        "isim":  "Edirne Başakşehir Belediyesi Enez Gençlik Kampı",
-        "rezervasyonUrl":  "https://www.sporparklari.com",
-        "eposta":  ""
-    },
-    {
-        "il":  "Edirne",
         "isim":  "Edirne Gençlik Hizmetleri ve Spor Müdürlüğü Misafirhanesi",
         "rezervasyonUrl":  "",
         "eposta":  "edirne@gsb.gov.tr"
@@ -1154,31 +1034,19 @@
     {
         "il":  "Edirne",
         "isim":  "Edirne İstanbul Üniversitesi Enez Kampı",
-        "rezervasyonUrl":  "https://enez.istanbul.edu.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "rezervasyon@istanbul.edu.tr"
     },
     {
         "il":  "Edirne",
         "isim":  "Edirne Öğretmenevi ve ASO Oteli",
-        "rezervasyonUrl":  "http://edirneogretmenevi22.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "edirneogretmenevi@gmail.com"
     },
     {
         "il":  "Edirne",
-        "isim":  "Edirne Polisevi",
-        "rezervasyonUrl":  "https://edirne.pol.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Edirne",
-        "isim":  "Keşan Öğretmenevi",
-        "rezervasyonUrl":  "https://kesanogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Edirne",
         "isim":  "Trakya Üniversitesi Balkan Konukevi",
-        "rezervasyonUrl":  "https://uygulamaoteli.trakya.edu.tr/",
+        "rezervasyonUrl":  "",
         "eposta":  "tuotel@trakya.edu.tr"
     },
     {
@@ -1610,7 +1478,7 @@
     {
         "il":  "İstanbul",
         "isim":  "Avcılar Asım ve Nurhan Kocabıyık Öğretmenevi",
-        "rezervasyonUrl":  "http://avcilarogretmenevi.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "749919@meb.gov.tr"
     },
     {
@@ -1621,12 +1489,6 @@
     },
     {
         "il":  "İstanbul",
-        "isim":  "Bahçelievler Abidin Pak Öğretmenevi ve Akşam Sanat Okulu",
-        "rezervasyonUrl":  "https://bahcelievlerogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "İstanbul",
         "isim":  "Balkan Vakfı Konukevi",
         "rezervasyonUrl":  "https://www.balkankonukevi.com/",
         "eposta":  "bilgi@balkankonukevi.com"
@@ -1634,19 +1496,19 @@
     {
         "il":  "İstanbul",
         "isim":  "Beşiktaş Öğretmenler Lokali ve Öğretmenevi",
-        "rezervasyonUrl":  "https://besiktasogretmenevi.com",
+        "rezervasyonUrl":  "",
         "eposta":  "besiktaskonuk@gmail.com"
     },
     {
         "il":  "İstanbul",
         "isim":  "Beykoz Sabancı Öğretmenevi (ASO)",
-        "rezervasyonUrl":  "https://sabanciogretmenevi.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "beykozsabanci@hotmail.com"
     },
     {
         "il":  "İstanbul",
         "isim":  "Boğaziçi Üniversitesi Sosyal Tesisleri",
-        "rezervasyonUrl":  "https://sosyaltesisler.bogazici.edu.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "sosyaltesisler@bogazici.edu.tr"
     },
     {
@@ -1688,7 +1550,7 @@
     {
         "il":  "İstanbul",
         "isim":  "Fatih Eminönü Cankurtaran Öğretmenevi (ASO)",
-        "rezervasyonUrl":  "https://cankurtaranogretmenevi.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "cankurtaranogretmenevi34@gmail.com"
     },
     {
@@ -1706,7 +1568,7 @@
     {
         "il":  "İstanbul",
         "isim":  "İlksan Taksim Konukevi",
-        "rezervasyonUrl":  "https://ilkyatirimgruptaksim.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "ilkyatirimgruptaksim@ilkyatirimgruptaksim.com.tr"
     },
     {
@@ -1720,18 +1582,6 @@
         "isim":  "İstanbul Anadolu Hakimevi",
         "rezervasyonUrl":  "",
         "eposta":  "rezervasyon@anadoluhakimevi.com"
-    },
-    {
-        "il":  "İstanbul",
-        "isim":  "İstanbul Beylikdüzü Atatürk Öğretmenevi",
-        "rezervasyonUrl":  "https://beylikduzuogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "İstanbul",
-        "isim":  "İstanbul Beyoğlu Öğretmen Evi",
-        "rezervasyonUrl":  "https://beyogluogretmenevi.meb.k12.tr",
-        "eposta":  ""
     },
     {
         "il":  "İstanbul",
@@ -1784,7 +1634,7 @@
     {
         "il":  "İstanbul",
         "isim":  "İstanbul Üniversitesi Sosyal Tesisleri Baltalimanı",
-        "rezervasyonUrl":  "https://baltalimani.istanbul.edu.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "iubaltalimani@istanbul.edu.tr"
     },
     {
@@ -1802,7 +1652,7 @@
     {
         "il":  "İstanbul",
         "isim":  "Kadıköy(Zübeyde hanım) Vali Erol Çakır Öğretmenevi",
-        "rezervasyonUrl":  "https://zubeydehanimhee.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "766026@meb.k12.tr"
     },
     {
@@ -1814,7 +1664,7 @@
     {
         "il":  "İstanbul",
         "isim":  "Mehmet İhsan Mercerci Uygulama Oteli",
-        "rezervasyonUrl":  "https://mimuygulamaoteli.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "bilgi@mimotel.com"
     },
     {
@@ -1831,44 +1681,26 @@
     },
     {
         "il":  "İstanbul",
-        "isim":  "Selimpaşa Uygulama Oteli Silivri/İstanbul",
-        "rezervasyonUrl":  "https://selimpasa.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "İstanbul",
-        "isim":  "Silivri Öğretmenevi",
-        "rezervasyonUrl":  "https://silivriogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "İstanbul",
         "isim":  "Tuzla Semiha Kibar Uygulama Oteli",
-        "rezervasyonUrl":  "https://tuzlauygulamaoteli.com",
+        "rezervasyonUrl":  "",
         "eposta":  "semihakibaruygulamaoteli@gmail.com"
     },
     {
         "il":  "İstanbul",
         "isim":  "Üsküdar Adile Sultan Kasrı Öğretmenevi",
-        "rezervasyonUrl":  "https://adilesultankasriogretmenevi.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "750342@meb.k12.tr"
     },
     {
         "il":  "İzmir",
-        "isim":  "Alaçatı Öğretmenevi ve Akşam Sanat Okulu",
-        "rezervasyonUrl":  "https://alacatiogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "İzmir",
         "isim":  "Alsancak Uygulama Oteli",
-        "rezervasyonUrl":  "https://izmiruygulamaoteli.com",
+        "rezervasyonUrl":  "",
         "eposta":  "info@izmiruygulamaoteli.com"
     },
     {
         "il":  "İzmir",
         "isim":  "Bornova İzmir Uygulama Oteli",
-        "rezervasyonUrl":  "https://izmiruygulamaoteli.com",
+        "rezervasyonUrl":  "",
         "eposta":  "info@izmiruygulamaoteli.com"
     },
     {
@@ -1892,7 +1724,7 @@
     {
         "il":  "İzmir",
         "isim":  "İzmir Alsancak Tarihi Uygulama Oteli",
-        "rezervasyonUrl":  "https://izmiruygulamaoteli.com",
+        "rezervasyonUrl":  "",
         "eposta":  "info@izmiruygulamaoteli.com"
     },
     {
@@ -1910,14 +1742,8 @@
     {
         "il":  "İzmir",
         "isim":  "İzmir Çeşme Polisevi",
-        "rezervasyonUrl":  "https://www.izmirpmem.pol.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "cesmepmem@egm.gov.tr"
-    },
-    {
-        "il":  "İzmir",
-        "isim":  "İzmir Çeşme Turizm Mesleki ve Teknik Anadolu Lisesi Uygulama Oteli",
-        "rezervasyonUrl":  "http://cesmeotml.meb.k12.tr",
-        "eposta":  ""
     },
     {
         "il":  "İzmir",
@@ -1958,7 +1784,7 @@
     {
         "il":  "İzmir",
         "isim":  "İzmir Narlıdere Polisevi (Moral Eğitim Merkezi)",
-        "rezervasyonUrl":  "https://www.izmirpmem.pol.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "izmnderekonaklama@egm.gov.tr"
     },
     {
@@ -1970,14 +1796,8 @@
     {
         "il":  "İzmir",
         "isim":  "İzmir Seferihisar Polisevi (Polis Kampı)",
-        "rezervasyonUrl":  "https://www.izmirpmem.pol.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "seferihisarpmem@egm.gov.tr"
-    },
-    {
-        "il":  "İzmir",
-        "isim":  "İzmir Selçuk Uygulama Oteli",
-        "rezervasyonUrl":  "http://selcukotelcilik.meb.k12.tr",
-        "eposta":  ""
     },
     {
         "il":  "İzmir",
@@ -2006,7 +1826,7 @@
     {
         "il":  "İzmir",
         "isim":  "İzmir Yeni Foça Polisevi (Foça)",
-        "rezervasyonUrl":  "https://www.izmirpmem.pol.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "focapmem@egm.gov.tr"
     },
     {
@@ -2024,7 +1844,7 @@
     {
         "il":  "İzmir",
         "isim":  "Konak Alsancak Uygulama Oteli",
-        "rezervasyonUrl":  "https://izmiruygulamaoteli.com",
+        "rezervasyonUrl":  "",
         "eposta":  "info@izmiruygulamaoteli.com"
     },
     {
@@ -2032,24 +1852,6 @@
         "isim":  "Meteoroloji 2. Bölge Müdürlüğü Misafirhanesi",
         "rezervasyonUrl":  "",
         "eposta":  "izmirbolge@mgm.gov.tr"
-    },
-    {
-        "il":  "İzmir",
-        "isim":  "Ödemiş Öğretmenevi",
-        "rezervasyonUrl":  "https://odemisogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "İzmir",
-        "isim":  "Selçuk Öğretmenevi",
-        "rezervasyonUrl":  "http://selcukogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "İzmir",
-        "isim":  "Tire Öğretmenevi",
-        "rezervasyonUrl":  "http://tireaso.meb.k12.tr",
-        "eposta":  ""
     },
     {
         "il":  "Kahramanmaraş",
@@ -2258,7 +2060,7 @@
     {
         "il":  "Kayseri",
         "isim":  "Kayseri Uygulama Oteli",
-        "rezervasyonUrl":  "https://www.kayseriuygulamaoteli.com",
+        "rezervasyonUrl":  "",
         "eposta":  "info@kayseriuygulamaoteli.com"
     },
     {
@@ -2270,7 +2072,7 @@
     {
         "il":  "Kıbrıs",
         "isim":  "Ortadoğu Teknik Üniversitesi Kuzey Kıbrıs Kampüsü Konukevi",
-        "rezervasyonUrl":  "https://ncc.metu.edu.tr/tr/misafirhane",
+        "rezervasyonUrl":  "",
         "eposta":  "nccguest@metu.edu.tr"
     },
     {
@@ -2298,15 +2100,9 @@
         "eposta":  "971261@meb.k12.tr"
     },
     {
-        "il":  "Kırklareli",
-        "isim":  "Kırklareli Uygulama Oteli",
-        "rezervasyonUrl":  "http://www.kirklareliuygulamaoteli.com/",
-        "eposta":  ""
-    },
-    {
         "il":  "Kilis",
         "isim":  "Kilis 7 Aralık Üniversitesi Uygulama Oteli",
-        "rezervasyonUrl":  "https://kiyuotel.kilis.edu.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "uygulamatesisi@kilis.edu.tr"
     },
     {
@@ -2317,18 +2113,6 @@
     },
     {
         "il":  "Kocaeli",
-        "isim":  "Gebze Öğretmenevi",
-        "rezervasyonUrl":  "http://gebzeogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Kocaeli",
-        "isim":  "Kandıra Öğretmenevi",
-        "rezervasyonUrl":  "http://kandiraogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Kocaeli",
         "isim":  "Kocaeli Gölcük Öğretmenevi",
         "rezervasyonUrl":  "",
         "eposta":  "golcukogretmenevi@hotmail.com"
@@ -2336,7 +2120,7 @@
     {
         "il":  "Kocaeli",
         "isim":  "Kocaeli İzmit Öğretmenevi",
-        "rezervasyonUrl":  "https://izmitogretmenevi.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "971265@meb.k12.tr"
     },
     {
@@ -2348,7 +2132,7 @@
     {
         "il":  "Kocaeli",
         "isim":  "Kocaeli-Kartepe Mesleki ve Anadolu Teknik Lisesi Uygulama Oteli",
-        "rezervasyonUrl":  "https://kartepeuygulamaoteli.org",
+        "rezervasyonUrl":  "",
         "eposta":  "766897@meb.k12.tr"
     },
     {
@@ -2356,12 +2140,6 @@
         "isim":  "Türkiye Diyanet Vakfı Kocaeli Konukevi",
         "rezervasyonUrl":  "",
         "eposta":  "kocaeli.egitim@diyanet.gov.tr"
-    },
-    {
-        "il":  "Konya",
-        "isim":  "Beyşehir Öğretmenevi",
-        "rezervasyonUrl":  "https://www.beysehirogretmenevi.com/",
-        "eposta":  ""
     },
     {
         "il":  "Konya",
@@ -2378,7 +2156,7 @@
     {
         "il":  "Konya",
         "isim":  "Konya Büyükşehir Merkez Öğretmenevi",
-        "rezervasyonUrl":  "https://konyaogretmenevi.com",
+        "rezervasyonUrl":  "",
         "eposta":  "konyaogretmenevi@gmail.com"
     },
     {
@@ -2539,14 +2317,8 @@
     },
     {
         "il":  "Mardin",
-        "isim":  "Mardin Merkez Öğretmenevi",
-        "rezervasyonUrl":  "https://artukluogretmenevi.com.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Mardin",
         "isim":  "Mardin Nahıl Misafirevi",
-        "rezervasyonUrl":  "https://www.nahilmisafirevi.com",
+        "rezervasyonUrl":  "",
         "eposta":  "info@nahilmisafirevi.com"
     },
     {
@@ -2566,12 +2338,6 @@
         "isim":  "Mardin Tarım İl Müdürlüğü Misafirhanesi",
         "rezervasyonUrl":  "",
         "eposta":  "mardin@tarimorman.gov.tr"
-    },
-    {
-        "il":  "Mardin",
-        "isim":  "Midyat Öğretmen Evi Ve Aso Müdürlüğü",
-        "rezervasyonUrl":  "https://www.midyatogretmenevi.com.tr",
-        "eposta":  ""
     },
     {
         "il":  "Mersin",
@@ -2600,7 +2366,7 @@
     {
         "il":  "Mersin",
         "isim":  "Mersin Suphi Öner Öğretmenevi",
-        "rezervasyonUrl":  "https://suphionerogretmenevi.com.tr/",
+        "rezervasyonUrl":  "",
         "eposta":  "info@suphionerogretmenevi.com.tr"
     },
     {
@@ -2630,7 +2396,7 @@
     {
         "il":  "Muğla",
         "isim":  "Bodrum Öğretmenevi",
-        "rezervasyonUrl":  "https://bodrumogretmeneviaso.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "971322@meb.k12.tr"
     },
     {
@@ -2641,45 +2407,21 @@
     },
     {
         "il":  "Muğla",
-        "isim":  "Fethiye Öğretmenevi",
-        "rezervasyonUrl":  "https://fethiyeogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Muğla",
         "isim":  "Fethiye Polisevi",
-        "rezervasyonUrl":  "https://www.mugla.pol.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "fethiyeovacikpolisevi@egm.gov.tr"
     },
     {
         "il":  "Muğla",
-        "isim":  "Köyceğiz Öğretmenevi",
-        "rezervasyonUrl":  "http://koycegizogretmeneviveaso.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Muğla",
-        "isim":  "Marmaris Öğretmenevi",
-        "rezervasyonUrl":  "http://marmarisogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Muğla",
         "isim":  "Marmaris Polisevi",
-        "rezervasyonUrl":  "https://www.mugla.pol.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "marmarispolisevi@egm.gov.tr"
     },
     {
         "il":  "Muğla",
         "isim":  "Marmaris Uygulama Oteli",
-        "rezervasyonUrl":  "http://halitnarin.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "386494@meb.k12.tr"
-    },
-    {
-        "il":  "Muğla",
-        "isim":  "Milas Öğretmenevi",
-        "rezervasyonUrl":  "http://milasorhanmenteseogretmenevi.meb.k12.tr",
-        "eposta":  ""
     },
     {
         "il":  "Muğla",
@@ -2695,21 +2437,9 @@
     },
     {
         "il":  "Muğla",
-        "isim":  "Muğla Merkez Öğretmenevi",
-        "rezervasyonUrl":  "https://muglaogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Muğla",
         "isim":  "Muğla Milas Bodrum Havalimanı Misafirhanesi",
         "rezervasyonUrl":  "",
         "eposta":  "infomilasbodrum@dhmi.gov.tr"
-    },
-    {
-        "il":  "Muğla",
-        "isim":  "Muğla Sıtkı Koçman Üniversitesi Akyaka Uygulama Oteli",
-        "rezervasyonUrl":  "https://akyaka.mu.edu.tr",
-        "eposta":  ""
     },
     {
         "il":  "Muğla",
@@ -2738,7 +2468,7 @@
     {
         "il":  "Muğla",
         "isim":  "Muğla Turgutreis Mesleki ve Teknik Anadolu Lisesi Uygulama Oteli",
-        "rezervasyonUrl":  "https://turgutreisotml.meb.k12.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "rezervasyon@turgutreisuygulamaoteli.com"
     },
     {
@@ -2750,7 +2480,7 @@
     {
         "il":  "Muş",
         "isim":  "Muş Alparslan Üniversitesi Konukevi",
-        "rezervasyonUrl":  "https://konukevimaun.alparslan.edu.tr/tr/icerik/rezervasyon/343",
+        "rezervasyonUrl":  "",
         "eposta":  "konukevi@alparslan.edu.tr"
     },
     {
@@ -2792,7 +2522,7 @@
     {
         "il":  "Nevşehir",
         "isim":  "Nevşehir Hacı Bektaş Veli Üniversitesi Uygulama Oteli",
-        "rezervasyonUrl":  "https://uset.nevsehir.edu.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "otel@nevsehir.edu.tr"
     },
     {
@@ -2971,30 +2701,6 @@
     },
     {
         "il":  "Sakarya",
-        "isim":  "Akyazı Öğretmenevi",
-        "rezervasyonUrl":  "http://www.akyaziogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Sakarya",
-        "isim":  "Sakarya Adapazarı Öğretmenevi",
-        "rezervasyonUrl":  "https://sakaryaogretmenevi.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Sakarya",
-        "isim":  "Sakarya Karasu Öğretmenevi",
-        "rezervasyonUrl":  "https://karasuogretmeneviveaso.meb.k12.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Sakarya",
-        "isim":  "Sakarya Polis Evi",
-        "rezervasyonUrl":  "https://sakarya.pol.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Sakarya",
         "isim":  "Sakarya Tarım Orman Misafirhanesi",
         "rezervasyonUrl":  "",
         "eposta":  "sakarya@tarimorman.gov.tr"
@@ -3002,7 +2708,7 @@
     {
         "il":  "Sakarya",
         "isim":  "Sakarya Üniversitesi Kırkpınar Turizm Meslek Yüksekokulu Uygulama Oteli",
-        "rezervasyonUrl":  "https://sostesis.sakarya.edu.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "sostesis@sakarya.edu.tr"
     },
     {
@@ -3265,12 +2971,6 @@
     },
     {
         "il":  "Şanlıurfa",
-        "isim":  "Şanlıurfa Karaköprü Onikilier Öğretmenevi",
-        "rezervasyonUrl":  "https://rezervasyonal.com/karakopru-onikiler",
-        "eposta":  ""
-    },
-    {
-        "il":  "Şanlıurfa",
         "isim":  "Şanlıurfa Tarım Bakanlığı Esentepe Misafirhanesi",
         "rezervasyonUrl":  "",
         "eposta":  "sanliurfa@tarimorman.gov.tr"
@@ -3350,13 +3050,13 @@
     {
         "il":  "Tokat",
         "isim":  "Tokat Osman Paşa Konağı Butik Uygulama Oteli",
-        "rezervasyonUrl":  "https://tokatosmanpasabutikotel.com/index.php?route=information/information\u0026information_id=10",
+        "rezervasyonUrl":  "",
         "eposta":  "bilgi@tokatosmanpasabutikotel.com"
     },
     {
         "il":  "Tokat",
         "isim":  "Tokat Öğretmenevi Gülbaharhatun",
-        "rezervasyonUrl":  "https://www.tokatogretmenevi.com.tr/",
+        "rezervasyonUrl":  "",
         "eposta":  "tokatogretmenevi@hotmail.com"
     },
     {
@@ -3524,7 +3224,7 @@
     {
         "il":  "Uşak",
         "isim":  "Uşak Öğretmen Evi ve ASO Müdürlüğü",
-        "rezervasyonUrl":  "https://usakogretmenevi.com.tr/rezervasyon",
+        "rezervasyonUrl":  "",
         "eposta":  "info@usakogretmenevi.com.tr"
     },
     {
@@ -3566,7 +3266,7 @@
     {
         "il":  "Van",
         "isim":  "Özalp Öğretmenevi",
-        "rezervasyonUrl":  "https://ozalpogretmenevi.com",
+        "rezervasyonUrl":  "",
         "eposta":  "ozalpogretmenevi@meb.gov.tr"
     },
     {
@@ -3626,14 +3326,8 @@
     {
         "il":  "Yalova",
         "isim":  "Yalova Uygulama Oteli",
-        "rezervasyonUrl":  "https://www.yalovauygulamaoteli.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "info@yalovauygulamaoteli.com.tr"
-    },
-    {
-        "il":  "Yalova",
-        "isim":  "Yalova Yalkim Osb Akmotel Sosyal Tesisleri",
-        "rezervasyonUrl":  "https://akmotelyalova.com/",
-        "eposta":  ""
     },
     {
         "il":  "Yozgat",
@@ -3674,7 +3368,7 @@
     {
         "il":  "Zonguldak",
         "isim":  "Zonguldak Bülent Ecevit Üniversitesi Konukevi",
-        "rezervasyonUrl":  "https://sosyaltesis.beun.edu.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "info@beun.edu.tr"
     }
 ]
