@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:rotalink_flutter/billing/free_reservation_quota.dart';
 import 'package:rotalink_flutter/data/applicant_profile_store.dart';
 import 'package:rotalink_flutter/data/facility_reservation_repository.dart';
 import 'package:rotalink_flutter/models/misafirhane.dart';
@@ -11,6 +12,7 @@ import 'package:rotalink_flutter/widgets/facility_reservation_card.dart';
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+    FreeReservationQuota.instance.resetForTest(serverLimit: 1);
   });
 
   tearDown(() {
@@ -131,10 +133,15 @@ void main() {
         ),
       );
       expect(find.text('Online Rezervasyon Mevcut'), findsOneWidget);
+      expect(find.text('Ücretsiz Dene (1 hak)'), findsOneWidget);
+
+      FreeReservationQuota.instance.applyServerLimit(0);
+      await tester.pump();
       expect(
         find.text('Gümüş, Altın ve Platin paketlerde sınırsız olarak dahildir.'),
         findsOneWidget,
       );
+      expect(find.text('Pro ile Rezervasyonu Aç'), findsOneWidget);
     });
 
     testWidgets('sadece e-posta varsa hazir e-posta rozetini gosterir', (

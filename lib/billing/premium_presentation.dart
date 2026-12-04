@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'pro_products.dart';
 import 'pro_service.dart';
 import 'free_price_quota.dart';
+import 'free_reservation_quota.dart';
 
 /// Presentation of the future plans, not an entitlement or quota authority.
 enum PremiumPlan {
@@ -92,11 +93,13 @@ class PremiumRightsCatalog {
   final Map<String, PremiumPlanRights> _remote = {};
   int _freePrices = 1;
   int _freeNearby = 1;
+  int _freeReservations = 1;
   DateTime? _loadedAt;
   Future<void>? _loading;
 
   int get freePrices => _freePrices;
   int get freeNearby => _freeNearby;
+  int get freeReservations => _freeReservations;
 
   PremiumPlanRights of(PremiumPlan plan) =>
       _remote[plan.productId] ??
@@ -140,11 +143,16 @@ class PremiumRightsCatalog {
       if (free is Map) {
         final prices = free['prices'];
         final nearby = free['nearby'];
+        final reservations =
+            free['reservations'] ?? free['reservation'] ?? prices;
         if (prices is num && prices >= 0 && prices <= 100) {
           _freePrices = prices.toInt();
         }
         if (nearby is num && nearby >= 0 && nearby <= 100) {
           _freeNearby = nearby.toInt();
+        }
+        if (reservations is num && reservations >= 0 && reservations <= 100) {
+          _freeReservations = reservations.toInt();
         }
       }
       _remote
@@ -152,6 +160,7 @@ class PremiumRightsCatalog {
         ..addAll(next);
       _loadedAt = DateTime.now();
       FreePriceQuota.instance.applyServerLimit(_freePrices);
+      FreeReservationQuota.instance.applyServerLimit(_freeReservations);
     } catch (error) {
       debugPrint('[Premium] hak listesi alınamadı: $error');
     }

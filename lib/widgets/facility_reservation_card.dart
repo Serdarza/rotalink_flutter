@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../billing/free_reservation_quota.dart';
 import '../billing/premium_account_bridge.dart';
 import '../billing/pro_service.dart';
 import '../billing/reservation_access.dart';
@@ -56,6 +57,7 @@ class FacilityReservationCard extends StatelessWidget {
           animation: Listenable.merge([
             ProService.instance.isPro,
             ServerPremiumAccountBridge.instance,
+            FreeReservationQuota.instance.unlockedIds,
           ]),
           builder: (context, _) => _buildCard(context, resolved),
         );
@@ -65,34 +67,42 @@ class FacilityReservationCard extends StatelessWidget {
 
   Widget _buildCard(BuildContext context, Misafirhane f) {
     final flow = flowOf(f);
-    final unlocked = overrideUnlocked ?? ReservationAccess.unlocked;
+    final unlocked =
+        overrideUnlocked ?? ReservationAccess.unlockedFor(f.stableFacilityId);
+    final freeRemaining = FreeReservationQuota.instance.remaining;
+    final canTryFree = !unlocked && freeRemaining > 0;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final border = AppColors.borderOf(context);
 
-    final (badgeText, badgeColor, subtitle, buttonLabel, buttonIcon) =
+    final (badgeText, badgeColor, subtitle, unlockedLabel, buttonIcon) =
         switch (flow) {
           ReservationFlowKind.online => (
             'Online Rezervasyon Mevcut',
             const Color(0xFF15803D),
             'Resmi rezervasyon sistemine gitmeden önce tahmini ücret ve konaklama uygunluğunu gör.',
-            unlocked ? 'Online Rezervasyona Git' : 'Pro ile Rezervasyonu Aç',
+            'Online Rezervasyona Git',
             Icons.open_in_new_rounded,
           ),
           ReservationFlowKind.email => (
             'Hazır E-posta Başvurusu Mevcut',
             AppColors.primary,
             'Tarih ve kayıtlı profilinle 5 saniyede resmî başvuru e-postanı hazırla ve kendi mailinle gönder.',
-            unlocked ? 'Hazır E-posta Oluştur' : 'Pro ile Hazır Başvuru Aç',
+            'Hazır E-posta Oluştur',
             Icons.mark_email_read_outlined,
           ),
           ReservationFlowKind.phoneOnly => (
             'Telefonla Başvuru Asistanı',
             const Color(0xFFB45309),
             'Hazır WhatsApp/dilekçe metni, telefonda sorulacaklar listesi ve 15 gün kala arama hatırlatıcısı.',
-            unlocked ? 'Başvuru Asistanını Aç' : 'Pro ile Asistanı Aç',
+            'Başvuru Asistanını Aç',
             Icons.support_agent_rounded,
           ),
         };
+    final buttonLabel = unlocked
+        ? unlockedLabel
+        : canTryFree
+        ? 'Ücretsiz Dene ($freeRemaining hak)'
+        : 'Pro ile Rezervasyonu Aç';
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -165,7 +175,9 @@ class FacilityReservationCard extends StatelessWidget {
             if (!unlocked) ...[
               const SizedBox(height: 6),
               Text(
-                'Gümüş, Altın ve Platin paketlerde sınırsız olarak dahildir.',
+                canTryFree
+                    ? 'Ücretsiz $freeRemaining tesis deneme hakkınız var; Gümüş, Altın ve Platin paketlerde sınırsızdır.'
+                    : 'Gümüş, Altın ve Platin paketlerde sınırsız olarak dahildir.',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -176,8 +188,25 @@ class FacilityReservationCard extends StatelessWidget {
             const SizedBox(height: 10),
             FilledButton.icon(
               key: const ValueKey('facility-reservation-cta'),
-              onPressed: () {
+              onPressed: () async {
                 if (!unlocked) {
+                  if (canTryFree) {
+                    final granted = await FreeReservationQuota.instance.unlock(
+                      f.stableFacilityId,
+                    );
+                    if (!context.mounted) return;
+                    if (granted) {
+                      unawaited(
+                        showFacilityReservationSheet(
+                          context,
+                          facility: f,
+                          onCall: onCall,
+                        ),
+                      );
+                      return;
+                    }
+                  }
+                  if (!context.mounted) return;
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
                       builder: (_) => const ProScreen(),
@@ -193,7 +222,10 @@ class FacilityReservationCard extends StatelessWidget {
                   ),
                 );
               },
-              icon: Icon(unlocked ? buttonIcon : Icons.lock_open_rounded, size: 18),
+              icon: Icon(
+                unlocked || canTryFree ? buttonIcon : Icons.lock_open_rounded,
+                size: 18,
+              ),
               label: Text(buttonLabel),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.primary,
