@@ -1,0 +1,195 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:rotalink_flutter/data/applicant_profile_store.dart';
+import 'package:rotalink_flutter/data/facility_reservation_repository.dart';
+import 'package:rotalink_flutter/models/misafirhane.dart';
+import 'package:rotalink_flutter/services/reservation_message_builder.dart';
+import 'package:rotalink_flutter/services/reservation_reminder_service.dart';
+import 'package:rotalink_flutter/widgets/facility_reservation_card.dart';
+
+void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  tearDown(() {
+    FacilityReservationRepository.instance.clearForTest();
+  });
+
+  group('FacilityReservationRepository', () {
+    test('il + isim ile online URL ve e-posta eslestirir', () {
+      FacilityReservationRepository.instance.loadFromRawJsonForTest('''
+      [
+        {
+          "il": "Ankara",
+          "isim": "Başkent Öğretmenevi",
+          "rezervasyonUrl": "https://baskentogretmenevi.com.tr/rezervasyon",
+          "eposta": "info@baskentogretmenevi.com.tr"
+        },
+        {
+          "il": "İzmir",
+          "isim": "Hatalı Link Testi",
+          "rezervasyonUrl": "javascript:alert(1)",
+          "eposta": "gecersiz-mail"
+        }
+      ]
+      ''');
+
+      expect(FacilityReservationRepository.instance.count, 1);
+      const base = Misafirhane(
+        isim: 'Başkent Öğretmenevi',
+        il: 'Ankara',
+        adres: 'Beşevler',
+        telefon: '0312 212 96 40',
+        latitude: 39.93,
+        longitude: 32.82,
+        tip: 'Öğretmenevi',
+      );
+      final resolved = FacilityReservationRepository.instance.resolveFacility(
+        base,
+      );
+      expect(resolved.hasOnlineReservation, isTrue);
+      expect(resolved.hasContactEmail, isTrue);
+      expect(
+        resolved.rezervasyonUrl,
+        'https://baskentogretmenevi.com.tr/rezervasyon',
+      );
+      expect(resolved.eposta, 'info@baskentogretmenevi.com.tr');
+    });
+  });
+
+  group('ReservationMessageBuilder & Reminder', () {
+    const facility = Misafirhane(
+      isim: 'Antalya Polisevi',
+      il: 'Antalya',
+      adres: 'Muratpaşa',
+      telefon: '0242 243 00 00',
+      latitude: 36.88,
+      longitude: 30.70,
+      tip: 'Polisevi',
+      fiyatKamuPersoneli: '1.200 TL',
+      eposta: 'rezervasyon@antalyapolisevi.gov.tr',
+    );
+
+    test('resmi e-posta ve mailto URI uretir', () {
+      final draft = ReservationRequestDraft(
+        checkIn: DateTime(2026, 7, 10),
+        checkOut: DateTime(2026, 7, 13),
+        adults: 2,
+        children: 1,
+        profile: const ApplicantProfile(
+          adSoyad: 'Ahmet Yılmaz',
+          statu: ApplicantStatus.kamuPersoneli,
+          kurumAdi: 'MEB',
+          telefon: '0532 000 00 00',
+        ),
+      );
+      final uri = ReservationMessageBuilder.buildMailtoUri(facility, draft);
+      expect(uri.scheme, 'mailto');
+      expect(uri.path, 'rezervasyon@antalyapolisevi.gov.tr');
+      final body = ReservationMessageBuilder.buildEmailBody(facility, draft);
+      expect(body, contains('Antalya Polisevi Müdürlüğüne'));
+      expect(body, contains('10.07.2026 giriş, 13.07.2026 çıkış (3 gece)'));
+      expect(body, contains('2 yetişkin, 1 çocuk'));
+      expect(body, contains('Ahmet Yılmaz'));
+    });
+
+    test('arama hatirlaticisi giristen 15 gun once 09:00 hesaplar', () {
+      final now = DateTime(2026, 6, 1, 10, 0);
+      final checkIn = DateTime(2026, 7, 20);
+      final reminder = ReservationReminderService.computeReminderDate(
+        checkIn,
+        daysBefore: 15,
+        now: now,
+      );
+      expect(reminder, DateTime(2026, 7, 5, 9, 0));
+    });
+  });
+
+  group('FacilityReservationCard widget', () {
+    Widget wrap(Widget child) => MaterialApp(home: Scaffold(body: child));
+
+    testWidgets('online rezervasyon rozetini gosterir', (tester) async {
+      const f = Misafirhane(
+        isim: 'Başkent Öğretmenevi',
+        il: 'Ankara',
+        adres: 'Beşevler',
+        telefon: '0312 212 96 40',
+        latitude: 39.93,
+        longitude: 32.82,
+        tip: 'Öğretmenevi',
+        rezervasyonUrl: 'https://baskentogretmenevi.com.tr/rezervasyon',
+      );
+      await tester.pumpWidget(
+        wrap(
+          FacilityReservationCard(
+            facility: f,
+            onCall: () {},
+            overrideUnlocked: false,
+          ),
+        ),
+      );
+      expect(find.text('Online Rezervasyon Mevcut'), findsOneWidget);
+      expect(
+        find.text('Gümüş, Altın ve Platin paketlerde sınırsız olarak dahildir.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('sadece e-posta varsa hazir e-posta rozetini gosterir', (
+      tester,
+    ) async {
+      const f = Misafirhane(
+        isim: 'Örnek Misafirhane',
+        il: 'Bursa',
+        adres: 'Osmangazi',
+        telefon: '0224 000 00 00',
+        latitude: 40.18,
+        longitude: 29.06,
+        tip: 'Öğretmenevi',
+        eposta: 'iletisim@ornek.gov.tr',
+      );
+      await tester.pumpWidget(
+        wrap(
+          FacilityReservationCard(
+            facility: f,
+            onCall: () {},
+            overrideUnlocked: true,
+          ),
+        ),
+      );
+      expect(find.text('Hazır E-posta Başvurusu Mevcut'), findsOneWidget);
+      expect(find.text('Hazır E-posta Oluştur'), findsOneWidget);
+    });
+
+    testWidgets('ikisi de yoksa telefonla basvuru asistani acilir', (
+      tester,
+    ) async {
+      const f = Misafirhane(
+        isim: 'Sadece Telefon Tesisi',
+        il: 'Konya',
+        adres: 'Meram',
+        telefon: '0332 000 00 00',
+        latitude: 37.87,
+        longitude: 32.48,
+        tip: 'DSİ Misafirhanesi',
+      );
+      await tester.pumpWidget(
+        wrap(
+          FacilityReservationCard(
+            facility: f,
+            onCall: () {},
+            overrideUnlocked: true,
+          ),
+        ),
+      );
+      expect(find.text('Telefonla Başvuru Asistanı'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('facility-reservation-cta')));
+      await tester.pumpAndSettle();
+      expect(find.text('Telefonda Soracakların'), findsOneWidget);
+      expect(find.text('Hemen Ara'), findsOneWidget);
+      expect(find.text('Hatırlatıcı Kur'), findsOneWidget);
+    });
+  });
+}

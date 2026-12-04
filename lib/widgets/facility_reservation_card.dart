@@ -1,0 +1,960 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../billing/premium_account_bridge.dart';
+import '../billing/pro_service.dart';
+import '../billing/reservation_access.dart';
+import '../data/applicant_profile_store.dart';
+import '../data/facility_reservation_repository.dart';
+import '../models/misafirhane.dart';
+import '../screens/pro_screen.dart';
+import '../services/feedback_service.dart';
+import '../services/reservation_message_builder.dart';
+import '../services/reservation_reminder_service.dart';
+import '../theme/app_colors.dart';
+
+enum ReservationFlowKind { online, email, phoneOnly }
+
+/// Tesis detay kartındaki tek "Başvuru / Rezervasyon" kartı.
+///
+/// 3 akıllı akışı destekler:
+/// 1. Online rezervasyon linki varsa: ön özet + resmi sisteme yönlendirme
+/// 2. Kurumsal e-posta varsa: hazır resmî başvuru metni + `mailto:` (+ kopyalama yedeği)
+/// 3. Yalnızca telefon varsa: hazır WhatsApp/dilekçe kopyala + telefonda soracakların + arama hatırlatıcısı
+class FacilityReservationCard extends StatelessWidget {
+  const FacilityReservationCard({
+    super.key,
+    required this.facility,
+    required this.onCall,
+    this.overrideUnlocked,
+  });
+
+  final Misafirhane facility;
+  final VoidCallback onCall;
+
+  /// Testlerde erişim durumunu doğrudan kontrol etmek için.
+  final bool? overrideUnlocked;
+
+  static ReservationFlowKind flowOf(Misafirhane f) {
+    if (f.hasOnlineReservation) return ReservationFlowKind.online;
+    if (f.hasContactEmail) return ReservationFlowKind.email;
+    return ReservationFlowKind.phoneOnly;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<int>(
+      valueListenable: FacilityReservationRepository.instance.revision,
+      builder: (context, _, _) {
+        final resolved =
+            FacilityReservationRepository.instance.resolveFacility(facility);
+        return AnimatedBuilder(
+          animation: Listenable.merge([
+            ProService.instance.isPro,
+            ServerPremiumAccountBridge.instance,
+          ]),
+          builder: (context, _) => _buildCard(context, resolved),
+        );
+      },
+    );
+  }
+
+  Widget _buildCard(BuildContext context, Misafirhane f) {
+    final flow = flowOf(f);
+    final unlocked = overrideUnlocked ?? ReservationAccess.unlocked;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final border = AppColors.borderOf(context);
+
+    final (badgeText, badgeColor, subtitle, buttonLabel, buttonIcon) =
+        switch (flow) {
+          ReservationFlowKind.online => (
+            'Online Rezervasyon Mevcut',
+            const Color(0xFF15803D),
+            'Resmi rezervasyon sistemine gitmeden önce tahmini ücret ve konaklama uygunluğunu gör.',
+            unlocked ? 'Online Rezervasyona Git' : 'Pro ile Rezervasyonu Aç',
+            Icons.open_in_new_rounded,
+          ),
+          ReservationFlowKind.email => (
+            'Hazır E-posta Başvurusu Mevcut',
+            AppColors.primary,
+            'Tarih ve kayıtlı profilinle 5 saniyede resmî başvuru e-postanı hazırla ve kendi mailinle gönder.',
+            unlocked ? 'Hazır E-posta Oluştur' : 'Pro ile Hazır Başvuru Aç',
+            Icons.mark_email_read_outlined,
+          ),
+          ReservationFlowKind.phoneOnly => (
+            'Telefonla Başvuru Asistanı',
+            const Color(0xFFB45309),
+            'Hazır WhatsApp/dilekçe metni, telefonda sorulacaklar listesi ve 15 gün kala arama hatırlatıcısı.',
+            unlocked ? 'Başvuru Asistanını Aç' : 'Pro ile Asistanı Aç',
+            Icons.support_agent_rounded,
+          ),
+        };
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceOf(context),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: border),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              alignment: WrapAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.event_note_rounded,
+                      size: 19,
+                      color: AppColors.primary,
+                    ),
+                    const SizedBox(width: 7),
+                    const Flexible(
+                      child: Text(
+                        'Başvuru / Rezervasyon',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: badgeColor.withValues(alpha: dark ? 0.22 : 0.12),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    badgeText,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: dark
+                          ? Color.lerp(badgeColor, Colors.white, 0.35)
+                          : badgeColor,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              subtitle,
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.35,
+                color: AppColors.textMutedOf(context),
+              ),
+            ),
+            if (!unlocked) ...[
+              const SizedBox(height: 6),
+              Text(
+                'Gümüş, Altın ve Platin paketlerde sınırsız olarak dahildir.',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.primary,
+                ),
+              ),
+            ],
+            const SizedBox(height: 10),
+            FilledButton.icon(
+              key: const ValueKey('facility-reservation-cta'),
+              onPressed: () {
+                if (!unlocked) {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const ProScreen(),
+                    ),
+                  );
+                  return;
+                }
+                unawaited(
+                  showFacilityReservationSheet(
+                    context,
+                    facility: f,
+                    onCall: onCall,
+                  ),
+                );
+              },
+              icon: Icon(unlocked ? buttonIcon : Icons.lock_open_rounded, size: 18),
+              label: Text(buttonLabel),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 11),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(11),
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                key: const ValueKey('facility-reservation-report-btn'),
+                onPressed: () => unawaited(
+                  _showReservationDataReportSheet(context, f),
+                ),
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                icon: const Icon(Icons.add_link_rounded, size: 15),
+                label: const Text(
+                  'Rezervasyon linki / e-posta bildir',
+                  style: TextStyle(fontSize: 12),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Future<void> showFacilityReservationSheet(
+  BuildContext context, {
+  required Misafirhane facility,
+  required VoidCallback onCall,
+}) {
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    backgroundColor: Theme.of(context).colorScheme.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (ctx) => _FacilityReservationSheet(
+      facility: facility,
+      onCall: onCall,
+    ),
+  );
+}
+
+class _FacilityReservationSheet extends StatefulWidget {
+  const _FacilityReservationSheet({
+    required this.facility,
+    required this.onCall,
+  });
+
+  final Misafirhane facility;
+  final VoidCallback onCall;
+
+  @override
+  State<_FacilityReservationSheet> createState() =>
+      _FacilityReservationSheetState();
+}
+
+class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
+  late DateTime _checkIn;
+  late DateTime _checkOut;
+  int _adults = 2;
+  int _children = 0;
+  ApplicantStatus _status = ApplicantStatus.kamuPersoneli;
+  final _nameCtrl = TextEditingController();
+  final _institutionCtrl = TextEditingController();
+  final _phoneCtrl = TextEditingController();
+  final _noteCtrl = TextEditingController();
+  bool _loadingProfile = true;
+  bool _showEmailFormForOnline = false;
+  bool _mailtoFailed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final now = DateTime.now();
+    _checkIn = DateTime(now.year, now.month, now.day).add(const Duration(days: 15));
+    _checkOut = _checkIn.add(const Duration(days: 2));
+    unawaited(_loadProfile());
+  }
+
+  Future<void> _loadProfile() async {
+    final profile = await ApplicantProfileStore.load();
+    if (!mounted) return;
+    setState(() {
+      _status = profile.statu;
+      _nameCtrl.text = profile.adSoyad;
+      _institutionCtrl.text = profile.kurumAdi;
+      _phoneCtrl.text = profile.telefon;
+      _loadingProfile = false;
+    });
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _institutionCtrl.dispose();
+    _phoneCtrl.dispose();
+    _noteCtrl.dispose();
+    super.dispose();
+  }
+
+  ApplicantProfile get _profile => ApplicantProfile(
+    adSoyad: _nameCtrl.text.trim(),
+    statu: _status,
+    kurumAdi: _institutionCtrl.text.trim(),
+    telefon: _phoneCtrl.text.trim(),
+  );
+
+  ReservationRequestDraft get _draft => ReservationRequestDraft(
+    checkIn: _checkIn,
+    checkOut: _checkOut,
+    adults: _adults,
+    children: _children,
+    profile: _profile,
+    note: _noteCtrl.text.trim(),
+  );
+
+  Future<void> _saveProfile() => ApplicantProfileStore.save(_profile);
+
+  Future<void> _pickDates() async {
+    final now = DateTime.now();
+    final range = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(now.year, now.month, now.day),
+      lastDate: DateTime(now.year + 2, 12, 31),
+      initialDateRange: DateTimeRange(start: _checkIn, end: _checkOut),
+      helpText: 'Giriş ve çıkış tarihini seçin',
+    );
+    if (range == null || !mounted) return;
+    setState(() {
+      _checkIn = range.start;
+      _checkOut = range.end.isAfter(range.start)
+          ? range.end
+          : range.start.add(const Duration(days: 1));
+    });
+  }
+
+  Future<void> _openOnlineSystem() async {
+    await _saveProfile();
+    final uri = Uri.tryParse(widget.facility.rezervasyonUrl.trim());
+    if (uri == null) return;
+    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Rezervasyon sayfası açılamadı.')),
+      );
+    }
+  }
+
+  Future<void> _sendEmail() async {
+    await _saveProfile();
+    final uri = ReservationMessageBuilder.buildMailtoUri(
+      widget.facility,
+      _draft,
+    );
+    var launched = false;
+    try {
+      launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      launched = false;
+    }
+    if (!launched && mounted) {
+      setState(() => _mailtoFailed = true);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Varsayılan e-posta uygulaması açılamadı. Aşağıdan alıcı ve metni tek tıkla kopyalayabilirsiniz.',
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _copyEmailPayload() async {
+    await _saveProfile();
+    final to = widget.facility.eposta.trim();
+    final subject = ReservationMessageBuilder.buildEmailSubject(
+      widget.facility,
+      _draft,
+    );
+    final body = ReservationMessageBuilder.buildEmailBody(
+      widget.facility,
+      _draft,
+    );
+    await Clipboard.setData(
+      ClipboardData(text: 'Alıcı: $to\nKonu: $subject\n\n$body'),
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Alıcı adresi ve başvuru metni kopyalandı.')),
+    );
+  }
+
+  Future<void> _copyQuickText() async {
+    await _saveProfile();
+    final text = ReservationMessageBuilder.buildQuickText(
+      widget.facility,
+      _draft,
+    );
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('WhatsApp / dilekçe metni kopyalandı.')),
+    );
+  }
+
+  Future<void> _scheduleReminder() async {
+    final planned = await ReservationReminderService.scheduleCallReminder(
+      facility: widget.facility,
+      checkIn: _checkIn,
+    );
+    if (!mounted) return;
+    if (planned == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Hatırlatıcı kurulamadı. Bildirim izinlerini kontrol edin.'),
+        ),
+      );
+      return;
+    }
+    final formatted = DateFormat('dd.MM.yyyy HH:mm').format(planned);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Arama hatırlatıcısı kuruldu: $formatted')),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final f = widget.facility;
+    final flow = FacilityReservationCard.flowOf(f);
+    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, 12, 16, 16 + bottomInset),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).dividerColor,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              f.isim.trim().isEmpty ? 'Başvuru / Rezervasyon' : f.isim.trim(),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Rotalink doğrudan rezervasyon almaz; başvurunuzu resmi kanala en hızlı şekilde hazırlamanıza yardımcı olur.',
+              style: TextStyle(
+                fontSize: 12,
+                color: AppColors.textMutedOf(context),
+              ),
+            ),
+            const SizedBox(height: 14),
+            if (_loadingProfile)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 24),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else ...[
+              _buildStatusSelector(),
+              const SizedBox(height: 12),
+              if (flow == ReservationFlowKind.online && !_showEmailFormForOnline)
+                _buildOnlineFlow(f)
+              else if (flow == ReservationFlowKind.email ||
+                  (flow == ReservationFlowKind.online &&
+                      _showEmailFormForOnline &&
+                      f.hasContactEmail))
+                _buildEmailFlow(f)
+              else
+                _buildPhoneOnlyFlow(f),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStatusSelector() {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 6,
+      children: ApplicantStatus.values.map((s) {
+        final selected = _status == s;
+        return ChoiceChip(
+          label: Text(s.label),
+          selected: selected,
+          onSelected: (_) => setState(() => _status = s),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildOnlineFlow(Misafirhane f) {
+    final summary = ReservationMessageBuilder.buildOnlinePrecheckSummary(
+      f,
+      _status,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: AppColors.primary.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: AppColors.primary.withValues(alpha: 0.25),
+            ),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(
+                Icons.verified_outlined,
+                color: AppColors.primary,
+                size: 20,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Bu tesis online rezervasyon alıyor. $summary',
+                  style: const TextStyle(fontSize: 13, height: 1.35),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          key: const ValueKey('reservation-go-online-btn'),
+          onPressed: _openOnlineSystem,
+          icon: const Icon(Icons.open_in_new_rounded, size: 18),
+          label: const Text('Resmi Rezervasyon Sistemine Git'),
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.primary,
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 13),
+          ),
+        ),
+        if (f.hasContactEmail) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => setState(() => _showEmailFormForOnline = true),
+            icon: const Icon(Icons.email_outlined, size: 18),
+            label: const Text('Bunun yerine Hazır E-posta Hazırla'),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildEmailFlow(Misafirhane f) {
+    final bodyPreview = ReservationMessageBuilder.buildEmailBody(f, _draft);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _buildDateAndGuestsRow(),
+        const SizedBox(height: 10),
+        _buildProfileFields(),
+        const SizedBox(height: 10),
+        Text(
+          'Alıcı: ${f.eposta.trim()}',
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 6),
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: SelectableText(
+            bodyPreview,
+            style: const TextStyle(fontSize: 12, height: 1.35),
+          ),
+        ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          key: const ValueKey('reservation-send-email-btn'),
+          onPressed: _sendEmail,
+          icon: const Icon(Icons.send_rounded, size: 18),
+          label: const Text('Kendi E-postamla Gönder'),
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.primary,
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 13),
+          ),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          key: const ValueKey('reservation-copy-email-btn'),
+          onPressed: _copyEmailPayload,
+          icon: const Icon(Icons.copy_rounded, size: 18),
+          label: Text(
+            _mailtoFailed
+                ? 'Alıcı Adresi ve Metni Kopyala (Önerilen)'
+                : 'Alıcı Adresi ve Metni Kopyala',
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPhoneOnlyFlow(Misafirhane f) {
+    final checklist = ReservationMessageBuilder.phoneChecklist(f);
+    final quickText = ReservationMessageBuilder.buildQuickText(f, _draft);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _buildDateAndGuestsRow(),
+        const SizedBox(height: 10),
+        _buildProfileFields(),
+        const SizedBox(height: 10),
+        const Text(
+          'Telefonda Soracakların',
+          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+        ),
+        const SizedBox(height: 4),
+        ...checklist.map(
+          (item) => Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('• ', style: TextStyle(fontWeight: FontWeight.w800)),
+                Expanded(
+                  child: Text(item, style: const TextStyle(fontSize: 12.5)),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: SelectableText(
+            quickText,
+            style: const TextStyle(fontSize: 12, height: 1.35),
+          ),
+        ),
+        const SizedBox(height: 10),
+        FilledButton.icon(
+          key: const ValueKey('reservation-copy-quick-btn'),
+          onPressed: _copyQuickText,
+          icon: const Icon(Icons.copy_all_rounded, size: 18),
+          label: const Text('WhatsApp / Dilekçe Metnini Kopyala'),
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.primary,
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 12),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                key: const ValueKey('reservation-call-now-btn'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  widget.onCall();
+                },
+                icon: const Icon(Icons.call_rounded, size: 18),
+                label: const Text('Hemen Ara'),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton.icon(
+                key: const ValueKey('reservation-reminder-btn'),
+                onPressed: _scheduleReminder,
+                icon: const Icon(Icons.notifications_active_outlined, size: 18),
+                label: const Text('Hatırlatıcı Kur'),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDateAndGuestsRow() {
+    final df = DateFormat('dd.MM.yyyy');
+    return Column(
+      children: [
+        OutlinedButton.icon(
+          onPressed: _pickDates,
+          icon: const Icon(Icons.date_range_rounded, size: 18),
+          label: Text(
+            '${df.format(_checkIn)} – ${df.format(_checkOut)} (${_draft.nights} gece)',
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: _StepperChip(
+                label: 'Yetişkin',
+                value: _adults,
+                min: 1,
+                max: 8,
+                onChanged: (v) => setState(() => _adults = v),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: _StepperChip(
+                label: 'Çocuk',
+                value: _children,
+                min: 0,
+                max: 6,
+                onChanged: (v) => setState(() => _children = v),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildProfileFields() {
+    return Column(
+      children: [
+        TextField(
+          controller: _nameCtrl,
+          textInputAction: TextInputAction.next,
+          onChanged: (_) => setState(() {}),
+          decoration: const InputDecoration(
+            labelText: 'Ad Soyad',
+            isDense: true,
+            border: OutlineInputBorder(),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _institutionCtrl,
+                textInputAction: TextInputAction.next,
+                onChanged: (_) => setState(() {}),
+                decoration: const InputDecoration(
+                  labelText: 'Kurum (opsiyonel)',
+                  isDense: true,
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: TextField(
+                controller: _phoneCtrl,
+                keyboardType: TextInputType.phone,
+                textInputAction: TextInputAction.done,
+                onChanged: (_) => setState(() {}),
+                decoration: const InputDecoration(
+                  labelText: 'Telefon',
+                  isDense: true,
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _StepperChip extends StatelessWidget {
+  const _StepperChip({
+    required this.label,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.onChanged,
+  });
+
+  final String label;
+  final int value;
+  final int min;
+  final int max;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: Theme.of(context).dividerColor),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(label, style: const TextStyle(fontSize: 12.5)),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                onPressed: value > min ? () => onChanged(value - 1) : null,
+                icon: const Icon(Icons.remove_circle_outline, size: 18),
+              ),
+              Text(
+                '$value',
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              IconButton(
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                onPressed: value < max ? () => onChanged(value + 1) : null,
+                icon: const Icon(Icons.add_circle_outline, size: 18),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+Future<void> _showReservationDataReportSheet(
+  BuildContext context,
+  Misafirhane facility,
+) {
+  final urlCtrl = TextEditingController(text: facility.rezervasyonUrl);
+  final mailCtrl = TextEditingController(text: facility.eposta);
+  var sending = false;
+
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setModalState) => Padding(
+        padding: EdgeInsets.fromLTRB(
+          16,
+          16,
+          16,
+          16 + MediaQuery.of(ctx).viewInsets.bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Rezervasyon Linki / E-posta Bildir',
+              style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '${facility.il} · ${facility.isim}',
+              style: TextStyle(
+                fontSize: 12.5,
+                color: AppColors.textMutedOf(ctx),
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: urlCtrl,
+              keyboardType: TextInputType.url,
+              decoration: const InputDecoration(
+                labelText: 'Resmi Online Rezervasyon Linki (https://...)',
+                border: OutlineInputBorder(),
+                isDense: true,
+              ),
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              controller: mailCtrl,
+              keyboardType: TextInputType.emailAddress,
+              decoration: const InputDecoration(
+                labelText: 'Tesis Kurumsal E-posta Adresi',
+                border: OutlineInputBorder(),
+                isDense: true,
+              ),
+            ),
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: sending
+                  ? null
+                  : () async {
+                      final u = urlCtrl.text.trim();
+                      final m = mailCtrl.text.trim();
+                      if (u.isEmpty && m.isEmpty) return;
+                      setModalState(() => sending = true);
+                      try {
+                        await FeedbackService.instance.submit(
+                          kind: FeedbackKind.suggestion,
+                          sourcePage: 'facility_reservation_report',
+                          facilityId: facility.stableFacilityId,
+                          facilityName: '${facility.il} - ${facility.isim}',
+                          description:
+                              'Rezervasyon bilgisi bildirimi\n'
+                              'İl: ${facility.il}\n'
+                              'Tesis: ${facility.isim}\n'
+                              'Rezervasyon URL: $u\n'
+                              'E-posta: $m',
+                        );
+                        if (ctx.mounted) Navigator.of(ctx).pop();
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Teşekkürler! Rezervasyon bilgisi incelemeye gönderildi.',
+                              ),
+                            ),
+                          );
+                        }
+                      } catch (e) {
+                        setModalState(() => sending = false);
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Gönderilemedi: $e')),
+                          );
+                        }
+                      }
+                    },
+              child: Text(sending ? 'Gönderiliyor...' : 'Gönder'),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}

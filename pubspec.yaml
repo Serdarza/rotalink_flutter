@@ -73,6 +73,7 @@ flutter:
     # Gömülü yedek veritabanı: ilk açılışta uzak (GitHub) veri bozuk/erişilemezse
     # arama boş kalmasın diye uygulamayla birlikte gelir.
     - assets/data/master_database_updated.json
+    - assets/data/tesisler_rezervasyon.json
     - assets/data/kis_kesfet.json
     - assets/data/kis_kesfet_osm_pistes.json
 
