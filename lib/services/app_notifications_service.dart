@@ -32,6 +32,8 @@ abstract final class AppNotificationsService {
   static bool _started = false;
   static Future<void>? _syncFlight;
   static bool _syncRequested = false;
+  static int _iosRetryCount = 0;
+  static Timer? _iosRetryTimer;
 
   static bool get _android =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
@@ -127,6 +129,8 @@ abstract final class AppNotificationsService {
   }
 
   static Future<void> _syncIos() async {
+    _iosRetryTimer?.cancel();
+    _iosRetryTimer = null;
     try {
       if (Firebase.apps.isEmpty) await Firebase.initializeApp();
       final messaging = FirebaseMessaging.instance;
@@ -141,15 +145,28 @@ abstract final class AppNotificationsService {
       if (!allowed) return;
       await messaging.setAutoInitEnabled(true);
       String? apns;
-      for (var attempt = 0; attempt < 5 && (apns == null || apns.isEmpty); attempt++) {
+      for (var attempt = 0; attempt < 12 && (apns == null || apns.isEmpty); attempt++) {
         apns = await messaging.getAPNSToken();
         if (apns == null || apns.isEmpty) {
           await Future<void>.delayed(const Duration(seconds: 1));
         }
       }
-      if (apns == null || apns.isEmpty) return;
+      if (apns == null || apns.isEmpty) {
+        if (_iosRetryCount < 2) {
+          _iosRetryCount++;
+          _iosRetryTimer = Timer(
+            const Duration(seconds: 15),
+            () => unawaited(syncSubscription()),
+          );
+        }
+        return;
+      }
+      _iosRetryCount = 0;
+      await messaging.getToken().timeout(const Duration(seconds: 10));
       await messaging.subscribeToTopic(topic).timeout(const Duration(seconds: 12));
-    } catch (_) {}
+    } catch (e) {
+      if (kDebugMode) debugPrint('iOS bildirim aboneligi hatasi: $e');
+    }
   }
 
   static Map<String, String>? parseTarget(Object? value) {

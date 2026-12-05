@@ -26,7 +26,7 @@ class _AdminPopupHostState extends State<AdminPopupHost>
   final _closed = <String>{};
   List<AdminPopup> _public = [];
   Timer? _timer;
-  bool _showing = false, _foreground = true, _draining = false;
+  bool _showing = false, _foreground = true, _draining = false, _readingPublic = false;
   int _historyEpoch = 0;
   DateTime? _publicFetch;
   @override
@@ -79,12 +79,13 @@ class _AdminPopupHostState extends State<AdminPopupHost>
   }
 
   Future<void> _readPublic() async {
-    _publicFetch = DateTime.now();
+    if (_readingPublic) return;
+    _readingPublic = true;
     final client = http.Client();
     try {
       final r = await client
           .get(Uri.parse('${AdminPopup.origin}/public/popups'))
-          .timeout(const Duration(seconds: 4));
+          .timeout(const Duration(seconds: 10));
       if (r.statusCode != 200 || r.bodyBytes.length > 1024 * 1024) return;
       final data = jsonDecode(utf8.decode(r.bodyBytes));
       if (data is! Map ||
@@ -97,8 +98,10 @@ class _AdminPopupHostState extends State<AdminPopupHost>
               .map((v) => AdminPopup.parse(Map<String, dynamic>.from(v)))
               .toList()
             ..sort((a, b) => b.priority.compareTo(a.priority));
+      _publicFetch = DateTime.now();
     } catch (_) {
     } finally {
+      _readingPublic = false;
       client.close();
     }
   }

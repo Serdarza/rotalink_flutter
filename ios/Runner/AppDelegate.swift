@@ -3,6 +3,7 @@ import EventKitUI
 import Flutter
 import GoogleMaps
 import UIKit
+import UserNotifications
 import workmanager_apple
 
 @main
@@ -29,6 +30,8 @@ import workmanager_apple
       withIdentifier: "com.serdarza.rotalink.proUpdates",
       earliestBeginInSeconds: NSNumber(value: 12 * 60 * 60)
     )
+    UNUserNotificationCenter.current().delegate = self
+    application.registerForRemoteNotifications()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
