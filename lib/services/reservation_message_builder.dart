@@ -219,19 +219,11 @@ abstract final class ReservationMessageBuilder {
   static StayAccess _accessFromRule(
     FacilityStayRule rule,
     ApplicantStatus status,
-  ) {
-    if (status == ApplicantStatus.sivil) return rule.civilAccess;
-    if (rule.groups.isEmpty) return StayAccess.allowed;
-    if (status == ApplicantStatus.kurumPersoneli) {
-      return rule.groups.first.access;
-    }
-    for (final g in rule.groups) {
-      if (normalizeForSearch(g.title).contains('kamu')) return g.access;
-    }
-    return rule.groups.length >= 2
-        ? rule.groups[1].access
-        : rule.groups.first.access;
-  }
+  ) => switch (status) {
+    ApplicantStatus.sivil => rule.civilAccess,
+    ApplicantStatus.kamuPersoneli => rule.publicAccess,
+    ApplicantStatus.kurumPersoneli => rule.institutionAccess,
+  };
 
   /// Seçili statünün bu tesiste konaklama izni (`allowed`, `conditional`, `notAllowed`).
   static StayAccess accessForStatus(

@@ -662,6 +662,121 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
+
+  testWidgets(
+    'kamu ve kurum fiyati null olan acik veya sartli tesiste Kalamaz yerine teyit metni gosterir',
+    (tester) async {
+      const diyarbakirDsi = Misafirhane(
+        isim: 'Diyarbakır Devlet Su İşleri Misafirhanesi',
+        il: 'Diyarbakır',
+        adres: 'Yenişehir / Diyarbakır',
+        telefon: '(0412) 228 00 00',
+        latitude: 37.9144,
+        longitude: 40.2306,
+        tip: 'DSİ Misafirhanesi',
+      );
+      FacilityPriceRepository.instance.applyJsonString(
+        jsonEncode({
+          'tesisler': [
+            {
+              'il': diyarbakirDsi.il,
+              'isim': diyarbakirDsi.isim,
+              'fiyat_sivil': '1500',
+              'fiyat_kamu_personeli': null,
+              'fiyat_kurum_personeli': null,
+              'gecerlilik': '2026 yılı',
+            },
+          ],
+        }),
+      );
+      await tester.pumpWidget(
+        app(
+          SingleChildScrollView(
+            child: FacilityOvernightPriceBox(
+              facility: diyarbakirDsi,
+              detailPresentation: true,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Tesisle teyit'), findsNWidgets(2));
+      expect(find.text('Kalamaz'), findsNothing);
+
+      const ilksanIzmir = Misafirhane(
+        isim: 'İlksan İzmir Konukevi',
+        il: 'İzmir',
+        adres: 'Konak / İzmir',
+        telefon: '(0232) 484 00 00',
+        latitude: 38.4192,
+        longitude: 27.1287,
+        tip: 'Vakıf Misafirhanesi',
+      );
+      FacilityPriceRepository.instance.applyJsonString(
+        jsonEncode({
+          'tesisler': [
+            {
+              'il': ilksanIzmir.il,
+              'isim': ilksanIzmir.isim,
+              'fiyat_kamu_personeli': null,
+              'fiyat_kurum_personeli': '1.300 TL',
+              'gecerlilik': '2026 yılı',
+            },
+          ],
+        }),
+      );
+      await tester.pumpWidget(
+        app(
+          SingleChildScrollView(
+            child: FacilityOvernightPriceBox(
+              facility: ilksanIzmir,
+              detailPresentation: true,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Şartlı (teyit gerekli)'), findsOneWidget);
+      expect(find.text('Kalamaz'), findsNothing);
+
+      const vakifbankKavacik = Misafirhane(
+        isim: 'Vakıfbank Kavacık Misafirhanesi',
+        il: 'İstanbul',
+        adres: 'Kavacık, Beykoz / İstanbul',
+        telefon: '(0216) 285 95 82',
+        latitude: 41.091,
+        longitude: 29.091,
+        tip: 'Banka Misafirhanesi',
+      );
+      FacilityPriceRepository.instance.applyJsonString(
+        jsonEncode({
+          'tesisler': [
+            {
+              'il': vakifbankKavacik.il,
+              'isim': vakifbankKavacik.isim,
+              'fiyat_sivil': null,
+              'fiyat_kamu_personeli': null,
+              'fiyat_kurum_personeli': 'Yalnızca Vakıfbank personeli',
+              'gecerlilik': '2026 yılı',
+            },
+          ],
+        }),
+      );
+      await tester.pumpWidget(
+        app(
+          SingleChildScrollView(
+            child: FacilityOvernightPriceBox(
+              facility: vakifbankKavacik,
+              detailPresentation: true,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Kalamaz'), findsNWidgets(2));
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
 }
 
 Future<void> reveal(WidgetTester tester, Finder finder) async {

@@ -82,14 +82,44 @@ class _FacilityOvernightPriceBoxState extends State<FacilityOvernightPriceBox> {
   Misafirhane get _priced =>
       FacilityPriceRepository.instance.resolveFacility(widget.facility);
 
-  /// `fiyat_sivil` null iken tesis kuralı şartlı/açıksa yanlışlıkla "Kalamaz" yazmaz.
-  static String? _resolvedCivilValue(Misafirhane priced) {
-    if (priced.fiyatSivil != null) return priced.fiyatSivil;
-    return switch (FacilityStayRules.forFacility(priced).civilAccess) {
+  /// Fiyat alanı `null` iken tesisin konaklama kuralı o gruba izin veriyorsa
+  /// (veya şartlıysa) yanlışlıkla "Kalamaz" yerine teyit mesajı gösterir.
+  static String? _resolvedPriceValue(String? rawValue, StayAccess access) {
+    if (rawValue != null) return rawValue;
+    return switch (access) {
       StayAccess.notAllowed => null,
       StayAccess.conditional => 'Şartlı (teyit gerekli)',
       StayAccess.allowed => 'Tesisle teyit',
     };
+  }
+
+  static List<({String label, bool defined, String? value})> _resolvedLegacyRows(
+    Misafirhane priced,
+  ) {
+    final rule = FacilityStayRules.forFacility(priced);
+    return [
+      (
+        label: FacilityPricing.sivilLabel,
+        defined: priced.fiyatSivilDefined,
+        value: _resolvedPriceValue(priced.fiyatSivil, rule.civilAccess),
+      ),
+      (
+        label: FacilityPricing.kamuLabel,
+        defined: priced.fiyatKamuDefined,
+        value: _resolvedPriceValue(
+          priced.fiyatKamuPersoneli,
+          rule.publicAccess,
+        ),
+      ),
+      (
+        label: FacilityPricing.kurumLabel,
+        defined: priced.fiyatKurumDefined,
+        value: _resolvedPriceValue(
+          priced.fiyatKurumPersoneli,
+          rule.institutionAccess,
+        ),
+      ),
+    ];
   }
 
   bool get _unlocked =>
@@ -379,23 +409,7 @@ class _FacilityOvernightPriceBoxState extends State<FacilityOvernightPriceBox> {
             if (tariff != null)
               _TariffDetails(tariff: tariff)
             else ...[
-              for (final row in [
-                (
-                  label: FacilityPricing.sivilLabel,
-                  defined: priced.fiyatSivilDefined,
-                  value: _resolvedCivilValue(priced),
-                ),
-                (
-                  label: FacilityPricing.kamuLabel,
-                  defined: priced.fiyatKamuDefined,
-                  value: priced.fiyatKamuPersoneli,
-                ),
-                (
-                  label: FacilityPricing.kurumLabel,
-                  defined: priced.fiyatKurumDefined,
-                  value: priced.fiyatKurumPersoneli,
-                ),
-              ])
+              for (final row in _resolvedLegacyRows(priced))
                 if (row.defined)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
@@ -727,34 +741,19 @@ class _FacilityOvernightPriceBoxState extends State<FacilityOvernightPriceBox> {
                 ),
               ),
               const SizedBox(height: 10),
-              if (hasLegacy) ...[
-                _PriceRow(
-                  label: FacilityPricing.sivilLabel,
-                  defined: priced.fiyatSivilDefined,
-                  value: _resolvedCivilValue(priced),
-                  labelColor: labelColor,
-                  valueColor: valueColor,
-                  unavailableColor: unavailableColor,
-                ),
-                const SizedBox(height: 8),
-                _PriceRow(
-                  label: FacilityPricing.kamuLabel,
-                  defined: priced.fiyatKamuDefined,
-                  value: priced.fiyatKamuPersoneli,
-                  labelColor: labelColor,
-                  valueColor: valueColor,
-                  unavailableColor: unavailableColor,
-                ),
-                const SizedBox(height: 8),
-                _PriceRow(
-                  label: FacilityPricing.kurumLabel,
-                  defined: priced.fiyatKurumDefined,
-                  value: priced.fiyatKurumPersoneli,
-                  labelColor: labelColor,
-                  valueColor: valueColor,
-                  unavailableColor: unavailableColor,
-                ),
-              ] else
+              if (hasLegacy)
+                for (final (i, row) in _resolvedLegacyRows(priced).indexed) ...[
+                  if (i > 0) const SizedBox(height: 8),
+                  _PriceRow(
+                    label: row.label,
+                    defined: row.defined,
+                    value: row.value,
+                    labelColor: labelColor,
+                    valueColor: valueColor,
+                    unavailableColor: unavailableColor,
+                  ),
+                ]
+              else
                 for (final (i, r) in derived.indexed) ...[
                   if (i > 0) const SizedBox(height: 8),
                   _PriceRow(
@@ -834,27 +833,15 @@ class _FacilityOvernightPriceBoxState extends State<FacilityOvernightPriceBox> {
       return minimum == null ? value : formatTl(minimum);
     }
 
-    final sivilVal = _resolvedCivilValue(priced);
     final prices = <({String label, String value, bool unavailable})>[
       if (hasLegacy) ...[
-        if (priced.fiyatSivilDefined)
-          (
-            label: FacilityPricing.sivilLabel,
-            value: summary(sivilVal),
-            unavailable: sivilVal == null,
-          ),
-        if (priced.fiyatKamuDefined)
-          (
-            label: FacilityPricing.kamuLabel,
-            value: summary(priced.fiyatKamuPersoneli),
-            unavailable: priced.fiyatKamuPersoneli == null,
-          ),
-        if (priced.fiyatKurumDefined)
-          (
-            label: FacilityPricing.kurumLabel,
-            value: summary(priced.fiyatKurumPersoneli),
-            unavailable: priced.fiyatKurumPersoneli == null,
-          ),
+        for (final row in _resolvedLegacyRows(priced))
+          if (row.defined)
+            (
+              label: row.label,
+              value: summary(row.value),
+              unavailable: row.value == null,
+            ),
       ] else
         for (final range in derived)
           (label: range.label, value: formatTl(range.min), unavailable: false),

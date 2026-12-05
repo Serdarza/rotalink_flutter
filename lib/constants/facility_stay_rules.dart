@@ -38,6 +38,19 @@ class FacilityStayRule {
 
   /// Başlık rozetinde gösterilen sivil vatandaş durumu.
   final StayAccess civilAccess;
+
+  /// Kurumun kendi personelinin (ilk hak sahibi grubun) konaklama durumu.
+  StayAccess get institutionAccess =>
+      groups.isEmpty ? StayAccess.allowed : groups.first.access;
+
+  /// Diğer kamu personelinin konaklama durumu.
+  StayAccess get publicAccess {
+    for (final g in groups) {
+      if (normalizeForSearch(g.title).contains('kamu')) return g.access;
+    }
+    if (groups.isEmpty) return StayAccess.allowed;
+    return groups.length >= 2 ? groups[1].access : groups.first.access;
+  }
 }
 
 /// Kamu Sosyal Tesislerine İlişkin Tebliğ (2026/1) ve kurum yönetmeliklerine
