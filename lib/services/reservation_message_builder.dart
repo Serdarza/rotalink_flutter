@@ -256,7 +256,7 @@ abstract final class ReservationMessageBuilder {
       return 'Yalnızca kamu / kurum personeli · Sivil konaklayamaz';
     }
     if (rule.civilAccess == StayAccess.conditional) {
-      return 'Sivil konaklama şarta / referansa bağlıdır';
+      return 'Sivil konaklama şarta bağlıdır';
     }
     return 'Kurum, kamu ve sivil başvuruya açık';
   }

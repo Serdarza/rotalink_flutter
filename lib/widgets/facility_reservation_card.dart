@@ -847,7 +847,7 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
             const ValueKey('reservation-eligibility-conditional'),
             const Color(0xFFB45309),
             Icons.warning_amber_rounded,
-            'Şartlı / Referanslı Konaklama',
+            'Şartlı Konaklama',
             (group != null && group.detail.trim().isNotEmpty)
                 ? group.detail
                 : 'Konaklama yer durumuna ve tesis onayına bağlıdır.',

@@ -474,7 +474,7 @@ void main() {
         ),
       );
       expect(
-        find.text('Sivil konaklama şarta / referansa bağlıdır'),
+        find.text('Sivil konaklama şarta bağlıdır'),
         findsOneWidget,
       );
       await tester.tap(find.byKey(const ValueKey('facility-reservation-cta')));
