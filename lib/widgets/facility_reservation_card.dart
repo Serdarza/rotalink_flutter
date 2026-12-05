@@ -105,7 +105,7 @@ class FacilityReservationCard extends StatelessWidget {
         ? (paidAccount
             ? '$unlockedLabel ($remaining hak kaldı)'
             : 'Ücretsiz Dene ($remaining hak)')
-        : (paidAccount ? 'Paketi Yükselt' : 'Pro ile Rezervasyonu Aç');
+        : (paidAccount ? 'Paketi Yükselt' : 'Pro ile Başvuruyu Aç');
 
     return Padding(
       padding: const EdgeInsets.only(top: 10),
@@ -182,11 +182,11 @@ class FacilityReservationCard extends StatelessWidget {
               Text(
                 canConsumeQuota
                     ? (paidAccount
-                        ? 'Paketinizde bu dönem $remaining başvuru / rezervasyon hakkınız kaldı.'
+                        ? 'Paketinizde bu dönem $remaining başvuru hakkınız kaldı.'
                         : 'Ücretsiz $remaining tesis deneme hakkınız var; Gümüş, Altın ve Platin paketlere dahildir.')
                     : (paidAccount
-                        ? 'Bu dönemki başvuru / rezervasyon hakkınız doldu. Paketinizi yükseltebilirsiniz.'
-                        : 'Gümüş, Altın ve Platin paketlerde fiyat hakkınız kadar başvuru / rezervasyon dahildir.'),
+                        ? 'Bu dönemki başvuru hakkınız doldu. Paketinizi yükseltebilirsiniz.'
+                        : 'Gümüş, Altın ve Platin paketlerde fiyat hakkınız kadar başvuru dahildir.'),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,

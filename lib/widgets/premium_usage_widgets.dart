@@ -82,7 +82,7 @@ class PremiumUsageSummary extends StatelessWidget {
           ValueListenableBuilder<List<String>>(
             valueListenable: FreeReservationQuota.instance.unlockedIds,
             builder: (context, _, _) => _UsageMeter(
-              label: 'Başvuru / Rezervasyon',
+              label: 'Başvuru asistanı',
               quota: FreeReservationQuota.instance.snapshotFor(account),
             ),
           ),

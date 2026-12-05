@@ -140,11 +140,11 @@ void main() {
       await tester.pump();
       expect(
         find.text(
-          'Gümüş, Altın ve Platin paketlerde fiyat hakkınız kadar başvuru / rezervasyon dahildir.',
+          'Gümüş, Altın ve Platin paketlerde fiyat hakkınız kadar başvuru dahildir.',
         ),
         findsOneWidget,
       );
-      expect(find.text('Pro ile Rezervasyonu Aç'), findsOneWidget);
+      expect(find.text('Pro ile Başvuruyu Aç'), findsOneWidget);
     });
 
     test('Gumus paketi admin fiyat hakkini ceker ve donemde duser', () async {
