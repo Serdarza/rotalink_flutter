@@ -283,5 +283,100 @@ void main() {
       expect(find.text('Başvuru / Rezervasyon'), findsNothing);
       expect(find.byKey(const ValueKey('facility-reservation-cta')), findsNothing);
     });
+
+    test('cep numarasi normalizasyonu ve WhatsApp URI uretimi calisir', () {
+      expect(Misafirhane.parseTurkishMobileE164('0 (530) 637 88 68'), '905306378868');
+      expect(Misafirhane.parseTurkishMobileE164('+90 505 318 17 02'), '905053181702');
+      expect(Misafirhane.parseTurkishMobileE164('0312 212 96 40'), isNull);
+
+      const mobileFacility = Misafirhane(
+        isim: 'Uluırmak Uygulama Oteli',
+        il: 'Aksaray',
+        adres: 'Merkez',
+        telefon: '05306378868',
+        latitude: 38.37,
+        longitude: 34.03,
+        tip: 'Uygulama Oteli',
+      );
+      expect(mobileFacility.hasWhatsAppReservation, isTrue);
+      expect(mobileFacility.displayMobilePhone, '0530 637 88 68');
+      expect(
+        FacilityReservationRepository.instance.hasReservationFor(mobileFacility),
+        isTrue,
+      );
+
+      final draft = ReservationRequestDraft(
+        checkIn: DateTime(2026, 7, 10),
+        checkOut: DateTime(2026, 7, 12),
+        adults: 2,
+        profile: const ApplicantProfile(
+          adSoyad: 'Mehmet Kaya',
+          statu: ApplicantStatus.kamuPersoneli,
+        ),
+      );
+      final waUri = ReservationMessageBuilder.buildWhatsAppUri(mobileFacility, draft);
+      expect(waUri.host, 'wa.me');
+      expect(waUri.path, '/905306378868');
+      expect(Uri.decodeFull(waUri.query), contains('Uluırmak Uygulama Oteli'));
+    });
+
+    testWidgets('online yoksa ve cep numarasi varsa WhatsApp karti ve akisi gosterilir', (
+      tester,
+    ) async {
+      const mobileOnly = Misafirhane(
+        isim: 'Sincik Öğretmenevi',
+        il: 'Adıyaman',
+        adres: 'Sincik',
+        telefon: '(0541) 9510369',
+        latitude: 38.03,
+        longitude: 38.61,
+        tip: 'Öğretmenevi',
+      );
+      await tester.pumpWidget(
+        wrap(
+          FacilityReservationCard(
+            facility: mobileOnly,
+            onCall: () {},
+            overrideUnlocked: true,
+          ),
+        ),
+      );
+      expect(find.text('WhatsApp ile Talep İlet'), findsOneWidget);
+      expect(find.text('WhatsApp İle Başvuru Talebi Oluştur'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('facility-reservation-cta')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('reservation-send-whatsapp-btn')), findsOneWidget);
+      expect(find.text('WhatsApp Alıcı: 0541 951 03 69'), findsOneWidget);
+    });
+
+    testWidgets('hem e-posta hem cep varsa ikisini de acar', (
+      tester,
+    ) async {
+      const both = Misafirhane(
+        isim: 'Aydın Polisevi',
+        il: 'Aydın',
+        adres: 'Efeler',
+        telefon: '0 505 318 09 40',
+        latitude: 37.84,
+        longitude: 27.84,
+        tip: 'Polisevi',
+        eposta: 'aydinpolisevi@egm.gov.tr',
+      );
+      await tester.pumpWidget(
+        wrap(
+          FacilityReservationCard(
+            facility: both,
+            onCall: () {},
+            overrideUnlocked: true,
+          ),
+        ),
+      );
+      expect(find.text('Hazır E-posta / WhatsApp ile Talep İlet'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('facility-reservation-cta')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('reservation-send-email-btn')), findsOneWidget);
+      expect(find.byKey(const ValueKey('reservation-send-whatsapp-btn')), findsOneWidget);
+    });
   });
 }

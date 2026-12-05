@@ -74,6 +74,15 @@ class FacilityReservationRepository {
   FacilityReservationEntry? lookup(String il, String isim) =>
       _byKey[FacilityReservationEntry.matchKey(il, isim)];
 
+  /// Online rezervasyon, kurumsal e-posta veya (online yoksa) cep telefonu WhatsApp
+  /// başvurusu olan tesislerde `true` döner.
+  bool hasReservationFor(Misafirhane m) {
+    final resolved = resolveFacility(m);
+    return resolved.hasOnlineReservation ||
+        resolved.hasContactEmail ||
+        resolved.hasWhatsAppReservation;
+  }
+
   Misafirhane resolveFacility(Misafirhane m) {
     final e = lookup(m.il, m.isim);
     if (e == null) return m;

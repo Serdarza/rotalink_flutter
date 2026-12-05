@@ -18,14 +18,14 @@ import '../services/reservation_message_builder.dart';
 import '../services/reservation_reminder_service.dart';
 import '../theme/app_colors.dart';
 
-enum ReservationFlowKind { online, email, phoneOnly }
+enum ReservationFlowKind { online, email, whatsapp, phoneOnly }
 
 /// Tesis detay kartındaki tek "Başvuru / Rezervasyon" kartı.
 ///
-/// 3 akıllı akışı destekler:
+/// Akıllı akışları destekler:
 /// 1. Online rezervasyon linki varsa: ön özet + resmi sisteme yönlendirme
-/// 2. Kurumsal e-posta varsa: hazır resmî başvuru metni + `mailto:` (+ kopyalama yedeği)
-/// 3. Yalnızca telefon varsa: hazır WhatsApp/dilekçe kopyala + telefonda soracakların + arama hatırlatıcısı
+/// 2. Kurumsal e-posta varsa: hazır resmî başvuru metni + `mailto:` (+ varsa WhatsApp seçeneği + kopyalama)
+/// 3. Online yoksa ve tesis cep numarası varsa: hazır WhatsApp başvuru mesajı + `wa.me` yönlendirme
 class FacilityReservationCard extends StatelessWidget {
   const FacilityReservationCard({
     super.key,
@@ -43,6 +43,7 @@ class FacilityReservationCard extends StatelessWidget {
   static ReservationFlowKind flowOf(Misafirhane f) {
     if (f.hasOnlineReservation) return ReservationFlowKind.online;
     if (f.hasContactEmail) return ReservationFlowKind.email;
+    if (f.hasWhatsAppReservation) return ReservationFlowKind.whatsapp;
     return ReservationFlowKind.phoneOnly;
   }
 
@@ -94,11 +95,22 @@ class FacilityReservationCard extends StatelessWidget {
             'Online Rezervasyona Git',
             Icons.open_in_new_rounded,
           ),
+          ReservationFlowKind.whatsapp => (
+            'WhatsApp ile Talep İlet',
+            const Color(0xFF15803D),
+            '',
+            'WhatsApp İle Başvuru Talebi Oluştur',
+            Icons.chat_rounded,
+          ),
           ReservationFlowKind.email || ReservationFlowKind.phoneOnly => (
-            'Hazır E-posta ile Talep İlet',
+            f.hasWhatsAppReservation
+                ? 'Hazır E-posta / WhatsApp ile Talep İlet'
+                : 'Hazır E-posta ile Talep İlet',
             AppColors.primary,
             '',
-            'E-Posta İle Başvuru Talebi Oluştur',
+            f.hasWhatsAppReservation
+                ? 'Başvuru Talebi Oluştur'
+                : 'E-Posta İle Başvuru Talebi Oluştur',
             Icons.mark_email_read_outlined,
           ),
         };
@@ -452,6 +464,29 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
     );
   }
 
+  Future<void> _sendWhatsApp() async {
+    await _saveProfile();
+    final uri = ReservationMessageBuilder.buildWhatsAppUri(
+      widget.facility,
+      _draft,
+    );
+    var launched = false;
+    try {
+      launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      launched = false;
+    }
+    if (!launched && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'WhatsApp açılamadı. Başvuru metnini kopyalayıp doğrudan gönderebilirsiniz.',
+          ),
+        ),
+      );
+    }
+  }
+
   Future<void> _copyQuickText() async {
     await _saveProfile();
     final text = ReservationMessageBuilder.buildQuickText(
@@ -601,6 +636,8 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
                       _showEmailFormForOnline &&
                       f.hasContactEmail))
                 _buildEmailFlow(f)
+              else if (flow == ReservationFlowKind.whatsapp)
+                _buildWhatsAppFlow(f)
               else
                 _buildPhoneOnlyFlow(f),
             ],
@@ -766,6 +803,22 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
             padding: const EdgeInsets.symmetric(vertical: 13),
           ),
         ),
+        if (f.hasWhatsAppReservation) ...[
+          const SizedBox(height: 8),
+          FilledButton.icon(
+            key: const ValueKey('reservation-send-whatsapp-btn'),
+            onPressed: _sendWhatsApp,
+            icon: const Icon(Icons.chat_rounded, size: 18),
+            label: Text(
+              'WhatsApp ile Gönder (${f.displayMobilePhone ?? f.telefon.trim()})',
+            ),
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFF16A34A),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 13),
+            ),
+          ),
+        ],
         const SizedBox(height: 8),
         OutlinedButton.icon(
           key: const ValueKey('reservation-copy-email-btn'),
@@ -776,6 +829,55 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
                 ? 'Alıcı Adresi ve Metni Kopyala (Önerilen)'
                 : 'Alıcı Adresi ve Metni Kopyala',
           ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildWhatsAppFlow(Misafirhane f) {
+    final quickText = ReservationMessageBuilder.buildQuickText(f, _draft);
+    final displayPhone = f.displayMobilePhone ?? f.telefon.trim();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _buildDateAndGuestsRow(),
+        const SizedBox(height: 10),
+        _buildProfileFields(),
+        const SizedBox(height: 10),
+        Text(
+          'WhatsApp Alıcı: $displayPhone',
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 6),
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: SelectableText(
+            quickText,
+            style: const TextStyle(fontSize: 12, height: 1.35),
+          ),
+        ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          key: const ValueKey('reservation-send-whatsapp-btn'),
+          onPressed: _sendWhatsApp,
+          icon: const Icon(Icons.chat_rounded, size: 18),
+          label: const Text('WhatsApp ile Gönder'),
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xFF16A34A),
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 13),
+          ),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          key: const ValueKey('reservation-copy-whatsapp-btn'),
+          onPressed: _copyQuickText,
+          icon: const Icon(Icons.copy_rounded, size: 18),
+          label: const Text('Başvuru Metnini Kopyala'),
         ),
       ],
     );

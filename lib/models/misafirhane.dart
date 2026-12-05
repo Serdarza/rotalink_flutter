@@ -102,6 +102,41 @@ class Misafirhane {
 
   bool get hasContactEmail => contactEmails.isNotEmpty;
 
+  /// Türkiye GSM numarasını `905XXXXXXXXX` biçiminde döndürür; sabit hat/geçersizse null.
+  static String? parseTurkishMobileE164(String raw) {
+    final digits = raw.replaceAll(RegExp(r'\D'), '');
+    if (digits.startsWith('00905') && digits.length == 14) {
+      return digits.substring(2);
+    }
+    if (digits.startsWith('905') && digits.length == 12) {
+      return digits;
+    }
+    if (digits.startsWith('05') && digits.length == 11) {
+      return '9$digits';
+    }
+    if (digits.startsWith('5') && digits.length == 10) {
+      return '90$digits';
+    }
+    return null;
+  }
+
+  /// Online rezervasyonu olmayan tesis için WhatsApp'a uygun cep numarası (`905XXXXXXXXX`).
+  String? get whatsAppPhoneE164 =>
+      parseTurkishMobileE164(telefon) ?? parseTurkishMobileE164(telefon2);
+
+  /// Online rezervasyon yoksa ve tesisin geçerli cep numarası varsa WhatsApp başvurusu sunulur.
+  bool get hasWhatsAppReservation =>
+      !hasOnlineReservation && whatsAppPhoneE164 != null;
+
+  /// Ekranda gösterim için `05XX XXX XX XX` biçimli cep numarası.
+  String? get displayMobilePhone {
+    final e164 = whatsAppPhoneE164;
+    if (e164 == null || e164.length != 12) return null;
+    final local = '0${e164.substring(2)}';
+    return '${local.substring(0, 4)} ${local.substring(4, 7)} '
+        '${local.substring(7, 9)} ${local.substring(9, 11)}';
+  }
+
   String get stableFacilityId => '$il\u0001$isim';
 
   /// Kotlin `MisafirhaneAdapter` eşlemesi: `isim` + `il`.

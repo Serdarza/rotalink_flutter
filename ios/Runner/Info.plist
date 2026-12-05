@@ -62,6 +62,7 @@
 		<array>
 			<string>tel</string>
 			<string>mailto</string>
+			<string>whatsapp</string>
 			<string>https</string>
 			<string>http</string>
 			<string>maps</string>

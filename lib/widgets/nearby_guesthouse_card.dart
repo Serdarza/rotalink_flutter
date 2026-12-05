@@ -47,10 +47,7 @@ class NearbyGuesthouseCard extends StatelessWidget {
                 ?.hasFiyatBilgisi ==
             true,
         hasReservation:
-            FacilityReservationRepository.instance
-                .lookup(facility.il, facility.isim)
-                ?.hasAny ==
-            true,
+            FacilityReservationRepository.instance.hasReservationFor(facility),
         locationPermissionGranted: distanceKm != null,
         userLocation: null,
         facilityPoint: null,

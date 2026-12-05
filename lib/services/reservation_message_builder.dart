@@ -135,6 +135,16 @@ abstract final class ReservationMessageBuilder {
     );
   }
 
+  /// Online rezervasyonu olmayan ve cep telefonu bulunan tesis için WhatsApp mesaj linki.
+  static Uri buildWhatsAppUri(
+    Misafirhane facility,
+    ReservationRequestDraft draft,
+  ) {
+    final e164 = facility.whatsAppPhoneE164 ?? '';
+    final text = buildQuickText(facility, draft);
+    return Uri.parse('https://wa.me/$e164?text=${Uri.encodeComponent(text)}');
+  }
+
   /// Online rezervasyona gitmeden önce gösterilen kısa özet metni.
   static String buildOnlinePrecheckSummary(
     Misafirhane facility,

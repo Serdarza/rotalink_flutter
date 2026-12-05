@@ -1466,10 +1466,7 @@ class MisafirhaneSearchResultsPanelState
               ?.hasFiyatBilgisi ==
           true,
       hasReservation:
-          FacilityReservationRepository.instance
-              .lookup(m.il, m.isim)
-              ?.hasAny ==
-          true,
+          FacilityReservationRepository.instance.hasReservationFor(m),
       userLocation: widget.mapLocationState.userLocation,
       locationPermissionGranted:
           widget.mapLocationState.locationPermissionGranted,
