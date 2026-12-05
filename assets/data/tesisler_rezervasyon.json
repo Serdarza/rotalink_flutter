@@ -49,12 +49,6 @@
     },
     {
         "il":  "Adana",
-        "isim":  "Adana Seyhan Öğretmenevi",
-        "rezervasyonUrl":  "https://adanaseyhan.mebogretmenevi.com",
-        "eposta":  ""
-    },
-    {
-        "il":  "Adana",
         "isim":  "Adana Tapu Kadastro Müdürlüğü Misafirhanesi – TAKAV Sosyal Tesisleri",
         "rezervasyonUrl":  "",
         "eposta":  "adanatakav@hotmail.com"
@@ -344,7 +338,7 @@
     {
         "il":  "Antalya",
         "isim":  "Alanya Ögretmen Evi ve Akşam Sanat Okulu",
-        "rezervasyonUrl":  "https://alanya.mebogretmenevi.com",
+        "rezervasyonUrl":  "",
         "eposta":  "resepsiyon@alanyaogretmenevi.com"
     },
     {
@@ -986,7 +980,7 @@
     {
         "il":  "Düzce",
         "isim":  "Akçakoca Öğretmen Evi",
-        "rezervasyonUrl":  "",
+        "rezervasyonUrl":  "https://www.akcakocaogretmenevi.com.tr",
         "eposta":  "akcakocaogretmenevi@hotmail.com"
     },
     {
@@ -1334,7 +1328,7 @@
     {
         "il":  "Giresun",
         "isim":  "Espiye Öğretmenevi",
-        "rezervasyonUrl":  "",
+        "rezervasyonUrl":  "https://espiye.mebogretmenevi.com",
         "eposta":  "971168@meb.k12.tr"
     },
     {
@@ -1550,7 +1544,7 @@
     {
         "il":  "İstanbul",
         "isim":  "Fatih Eminönü Cankurtaran Öğretmenevi (ASO)",
-        "rezervasyonUrl":  "",
+        "rezervasyonUrl":  "https://cankurtaran.mebogretmenevi.com/booking/",
         "eposta":  "cankurtaranogretmenevi34@gmail.com"
     },
     {
@@ -1582,6 +1576,12 @@
         "isim":  "İstanbul Anadolu Hakimevi",
         "rezervasyonUrl":  "",
         "eposta":  "rezervasyon@anadoluhakimevi.com"
+    },
+    {
+        "il":  "İstanbul",
+        "isim":  "İstanbul Beyoğlu Öğretmen Evi",
+        "rezervasyonUrl":  "https://beyoglu.mebogretmenevi.com",
+        "eposta":  ""
     },
     {
         "il":  "İstanbul",
