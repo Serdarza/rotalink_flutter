@@ -434,7 +434,7 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
 
   Future<void> _copyEmailPayload() async {
     await _saveProfile();
-    final to = widget.facility.eposta.trim();
+    final to = widget.facility.contactEmails.join(', ');
     final subject = ReservationMessageBuilder.buildEmailSubject(
       widget.facility,
       _draft,
@@ -739,7 +739,7 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
         _buildProfileFields(),
         const SizedBox(height: 10),
         Text(
-          'Alıcı: ${f.eposta.trim()}',
+          '${f.contactEmails.length > 1 ? 'Alıcılar' : 'Alıcı'}: ${f.contactEmails.join(', ')}',
           style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 6),

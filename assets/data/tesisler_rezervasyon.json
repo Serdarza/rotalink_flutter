@@ -93,7 +93,8 @@
         "il":  "Afyonkarahisar",
         "isim":  "Afyonkarahisar Emir Murat Özdilek Uygulama Oteli",
         "rezervasyonUrl":  "",
-        "eposta":  "388277@meb.k12.tr"
+        "eposta":  "388277@meb.k12.tr",
+        "eposta2":  "afyonotelcilik@hotmail.com"
     },
     {
         "il":  "Sakarya",
@@ -519,13 +520,15 @@
         "il":  "Afyonkarahisar",
         "isim":  "Afyonkarahisar Polis Moral Eğitim Merkezi",
         "rezervasyonUrl":  "",
-        "eposta":  "afyonpomer@egm.gov.tr"
+        "eposta":  "afyonpomer@egm.gov.tr",
+        "eposta2":  "afyonkarahisarpmem.bilgi@gmail.com"
     },
     {
         "il":  "Kırklareli",
         "isim":  "Kırklareli Öğretmenevi ve ASO",
         "rezervasyonUrl":  "",
-        "eposta":  "971261@meb.k12.tr"
+        "eposta":  "971261@meb.k12.tr",
+        "eposta2":  "ogretmenevi_39@hotmail.com"
     },
     {
         "il":  "Kastamonu",
@@ -717,7 +720,8 @@
         "il":  "Kars",
         "isim":  "Kars İl Sağlık Md.lüğü Misafirhanesi",
         "rezervasyonUrl":  "",
-        "eposta":  "kars@saglik.gov.tr"
+        "eposta":  "kars@saglik.gov.tr",
+        "eposta2":  "kars.hekimevi@saglik.gov.tr"
     },
     {
         "il":  "Antalya",
@@ -1287,7 +1291,8 @@
         "il":  "İstanbul",
         "isim":  "İstanbul Beyoğlu Öğretmen Evi",
         "rezervasyonUrl":  "",
-        "eposta":  "345140@meb.k12.tr"
+        "eposta":  "345140@meb.k12.tr",
+        "eposta2":  "info@beyogluogretmenevi.com.tr"
     },
     {
         "il":  "Amasya",
@@ -1407,7 +1412,8 @@
         "il":  "Kocaeli",
         "isim":  "Karamürsel Öğretmenevi",
         "rezervasyonUrl":  "",
-        "eposta":  "971274@meb.k12.tr"
+        "eposta":  "971274@meb.k12.tr",
+        "eposta2":  "koe-41@hotmail.com"
     },
     {
         "il":  "Siirt",
@@ -1467,7 +1473,8 @@
         "il":  "Muğla",
         "isim":  "Marmaris Polisevi",
         "rezervasyonUrl":  "",
-        "eposta":  "marmarispolisevi@egm.gov.tr"
+        "eposta":  "marmarispolisevi@egm.gov.tr",
+        "eposta2":  "marmarispolisevi@gmail.com"
     },
     {
         "il":  "İzmir",
@@ -1563,7 +1570,8 @@
         "il":  "İstanbul",
         "isim":  "Merter Polisevi (PEKOM)",
         "rezervasyonUrl":  "",
-        "eposta":  "istanbulpolisevi@egm.gov.tr"
+        "eposta":  "istanbulpolisevi@egm.gov.tr",
+        "eposta2":  "pekom@gmail.com"
     },
     {
         "il":  "İstanbul",
@@ -1845,7 +1853,8 @@
         "il":  "Bursa",
         "isim":  "Bursa İnegöl Öğretmenevi",
         "rezervasyonUrl":  "",
-        "eposta":  "971085@meb.k12.tr"
+        "eposta":  "971085@meb.k12.tr",
+        "eposta2":  "inegologretmenevi@gmail.com"
     },
     {
         "il":  "Adana",
@@ -1971,7 +1980,8 @@
         "il":  "Trabzon",
         "isim":  "Vakfıkebir Uygulama Oteli",
         "rezervasyonUrl":  "",
-        "eposta":  "760007@meb.k12.tr"
+        "eposta":  "760007@meb.k12.tr",
+        "eposta2":  "vakfikebiruygulamaoteli61@hotmail.com"
     },
     {
         "il":  "Antalya",
@@ -2193,7 +2203,8 @@
         "il":  "Antalya",
         "isim":  "Konyaaltı Mehmet Zeki Balcı Öğretmenevi ve ASO Müdürlüğü",
         "rezervasyonUrl":  "",
-        "eposta":  "konyaaltiogretmenevi@meb.k12.tr"
+        "eposta":  "konyaaltiogretmenevi@meb.k12.tr",
+        "eposta2":  "konyaaltiogretmenevi@gmail.com"
     },
     {
         "il":  "Mersin",
@@ -2571,7 +2582,8 @@
         "il":  "Ankara",
         "isim":  "Ankara Polisevi",
         "rezervasyonUrl":  "",
-        "eposta":  "apmemresepsiyon@egm.gov.tr"
+        "eposta":  "apmemresepsiyon@egm.gov.tr",
+        "eposta2":  "polisevi@ankara.pol.tr"
     },
     {
         "il":  "Şanlıurfa",
@@ -2769,7 +2781,8 @@
         "il":  "Kocaeli",
         "isim":  "Kocaeli-Kartepe Mesleki ve Anadolu Teknik Lisesi Uygulama Oteli",
         "rezervasyonUrl":  "",
-        "eposta":  "766897@meb.k12.tr"
+        "eposta":  "766897@meb.k12.tr",
+        "eposta2":  "akcakocaotml@gmail.com"
     },
     {
         "il":  "Niğde",
@@ -3579,7 +3592,8 @@
         "il":  "Adana",
         "isim":  "Adana Seyhan Öğretmenevi",
         "rezervasyonUrl":  "",
-        "eposta":  "970989@meb.k12.tr"
+        "eposta":  "970989@meb.k12.tr",
+        "eposta2":  "info@adanaogretmenevi.com.tr"
     },
     {
         "il":  "Erzincan",
@@ -3657,7 +3671,8 @@
         "il":  "Bartın",
         "isim":  "Amasra Polisevi",
         "rezervasyonUrl":  "",
-        "eposta":  "bartinamasra@egm.gov.tr"
+        "eposta":  "bartinamasra@egm.gov.tr",
+        "eposta2":  "bartinpolisevi@egm.gov.tr"
     },
     {
         "il":  "Adana",
@@ -4017,7 +4032,8 @@
         "il":  "Afyonkarahisar",
         "isim":  "Afyonkarahisar Polisevi",
         "rezervasyonUrl":  "",
-        "eposta":  "afyonpomer@egm.gov.tr"
+        "eposta":  "afyonpomer@egm.gov.tr",
+        "eposta2":  "afyonkarahisarpmem.bilgi@gmail.com"
     },
     {
         "il":  "Konya",
@@ -4545,7 +4561,8 @@
         "il":  "İzmir",
         "isim":  "İzmir Narlıdere Polisevi (Moral Eğitim Merkezi)",
         "rezervasyonUrl":  "",
-        "eposta":  "izmnderekonaklama@egm.gov.tr"
+        "eposta":  "izmnderekonaklama@egm.gov.tr",
+        "eposta2":  "narliderepolisevi@gmail.com"
     },
     {
         "il":  "Adana",
@@ -4605,7 +4622,8 @@
         "il":  "İzmir",
         "isim":  "İzmir Seferihisar Polisevi (Polis Kampı)",
         "rezervasyonUrl":  "",
-        "eposta":  "seferihisarpmem@egm.gov.tr"
+        "eposta":  "seferihisarpmem@egm.gov.tr",
+        "eposta2":  "izmirpmem@gmail.com"
     },
     {
         "il":  "Çanakkale",
@@ -4851,7 +4869,8 @@
         "il":  "Elazığ",
         "isim":  "Elazığ Defterdarlığı Misafirhanesi (Maliye)",
         "rezervasyonUrl":  "",
-        "eposta":  "elazig@hmb.gov.tr"
+        "eposta":  "elazig@hmb.gov.tr",
+        "eposta2":  "maliyemisafirhanesi@gmail.com"
     },
     {
         "il":  "Hakkari",
@@ -4911,7 +4930,8 @@
         "il":  "Manisa",
         "isim":  "Türkiye Diyanet Vakfı Manisa Konukevi",
         "rezervasyonUrl":  "",
-        "eposta":  "manisa@diyanet.gov.tr"
+        "eposta":  "manisa@diyanet.gov.tr",
+        "eposta2":  "manisa.diniihtisas@diyanet.gov.tr"
     },
     {
         "il":  "Mardin",

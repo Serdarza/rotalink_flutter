@@ -128,7 +128,11 @@ abstract final class ReservationMessageBuilder {
     final body = buildEmailBody(facility, draft);
     final query =
         'subject=${Uri.encodeComponent(subject)}&body=${Uri.encodeComponent(body)}';
-    return Uri(scheme: 'mailto', path: facility.eposta.trim(), query: query);
+    return Uri(
+      scheme: 'mailto',
+      path: facility.contactEmails.join(','),
+      query: query,
+    );
   }
 
   /// Online rezervasyona gitmeden önce gösterilen kısa özet metni.

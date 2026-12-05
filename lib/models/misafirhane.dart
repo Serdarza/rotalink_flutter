@@ -25,6 +25,7 @@ class Misafirhane {
     this.imageUrls = const [],
     this.fiyatKaydi,
     this.eposta = '',
+    this.eposta2 = '',
     this.rezervasyonUrl = '',
   });
 
@@ -79,11 +80,27 @@ class Misafirhane {
   /// `tesisler_rezervasyon.json` veya master — tesise ait kurumsal e-posta.
   final String eposta;
 
+  /// `tesisler_rezervasyon.json` — doğrudan resepsiyon / 2. e-posta (varsa).
+  final String eposta2;
+
   /// `tesisler_rezervasyon.json` veya master — resmi online rezervasyon URL'si.
   final String rezervasyonUrl;
 
   bool get hasOnlineReservation => rezervasyonUrl.trim().isNotEmpty;
-  bool get hasContactEmail => eposta.trim().isNotEmpty;
+
+  /// Tekil ve boş olmayan iletişim e-posta listesi (en fazla 2 adres).
+  List<String> get contactEmails {
+    final out = <String>[];
+    final first = eposta.trim();
+    final second = eposta2.trim();
+    if (first.isNotEmpty) out.add(first);
+    if (second.isNotEmpty && second.toLowerCase() != first.toLowerCase()) {
+      out.add(second);
+    }
+    return out;
+  }
+
+  bool get hasContactEmail => contactEmails.isNotEmpty;
 
   String get stableFacilityId => '$il\u0001$isim';
 
@@ -103,6 +120,7 @@ class Misafirhane {
         tip: tip,
         imageUrls: imageUrls,
         eposta: eposta,
+        eposta2: eposta2,
         rezervasyonUrl: rezervasyonUrl,
       );
 
@@ -126,6 +144,7 @@ class Misafirhane {
         imageUrls: imageUrls,
         fiyatKaydi: e,
         eposta: eposta,
+        eposta2: eposta2,
         rezervasyonUrl: rezervasyonUrl,
       );
 
@@ -149,6 +168,7 @@ class Misafirhane {
         imageUrls: List<String>.unmodifiable(urls.take(3)),
         fiyatKaydi: fiyatKaydi,
         eposta: eposta,
+        eposta2: eposta2,
         rezervasyonUrl: rezervasyonUrl,
       );
 
@@ -172,11 +192,13 @@ class Misafirhane {
         imageUrls: imageUrls,
         fiyatKaydi: fiyatKaydi,
         eposta: eposta,
+        eposta2: eposta2,
         rezervasyonUrl: rezervasyonUrl,
       );
 
   Misafirhane copyWithReservation({
     String? eposta,
+    String? eposta2,
     String? rezervasyonUrl,
   }) =>
       Misafirhane(
@@ -199,6 +221,7 @@ class Misafirhane {
         imageUrls: imageUrls,
         fiyatKaydi: fiyatKaydi,
         eposta: (eposta ?? this.eposta).trim(),
+        eposta2: (eposta2 ?? this.eposta2).trim(),
         rezervasyonUrl: (rezervasyonUrl ?? this.rezervasyonUrl).trim(),
       );
 
@@ -214,6 +237,7 @@ class Misafirhane {
         'longitude': longitude,
         'tip': tip,
         if (eposta.isNotEmpty) 'eposta': eposta,
+        if (eposta2.isNotEmpty) 'eposta2': eposta2,
         if (rezervasyonUrl.isNotEmpty) 'rezervasyonUrl': rezervasyonUrl,
       };
 
@@ -242,6 +266,12 @@ class Misafirhane {
     final tip = _str(m, const ['tip', 'tesis_tipi', 'type', 'facility_type']);
     final ilce = _str(m, const ['ilce', 'ilce_adi', 'district', 'ilçe']);
     final eposta = _str(m, const ['eposta', 'e_posta', 'email', 'mail']);
+    final eposta2 = _str(m, const [
+      'eposta2',
+      'e_posta_2',
+      'email2',
+      'resepsiyon_eposta',
+    ]);
     final rezervasyonUrl = _str(m, const [
       'rezervasyonUrl',
       'rezervasyon_url',
@@ -261,6 +291,7 @@ class Misafirhane {
       longitude: lon,
       tip: tip,
       eposta: eposta,
+      eposta2: eposta2,
       rezervasyonUrl: rezervasyonUrl,
     );
   }

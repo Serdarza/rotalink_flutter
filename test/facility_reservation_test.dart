@@ -60,6 +60,70 @@ void main() {
       );
       expect(resolved.eposta, 'info@baskentogretmenevi.com.tr');
     });
+
+    test('eposta2 destegi ile iki e-postayi tekillestirir ve mailto üretir', () {
+      FacilityReservationRepository.instance.loadFromRawJsonForTest('''
+      [
+        {
+          "il": "İstanbul",
+          "isim": "İstanbul Beyoğlu Öğretmen Evi",
+          "rezervasyonUrl": "",
+          "eposta": "345140@meb.k12.tr",
+          "eposta2": "resepsiyon@beyogluogretmenevi.gov.tr"
+        },
+        {
+          "il": "Ankara",
+          "isim": "Tekil Mail Testi",
+          "rezervasyonUrl": "",
+          "eposta": "aynisi@ornek.gov.tr",
+          "eposta2": "AYNISI@ORNEK.GOV.TR"
+        }
+      ]
+      ''');
+
+      final dual = FacilityReservationRepository.instance.resolveFacility(
+        const Misafirhane(
+          isim: 'İstanbul Beyoğlu Öğretmen Evi',
+          il: 'İstanbul',
+          adres: 'Beyoğlu',
+          telefon: '0212 252 43 43',
+          latitude: 41.0,
+          longitude: 28.9,
+          tip: 'Öğretmenevi',
+        ),
+      );
+      expect(dual.contactEmails, [
+        '345140@meb.k12.tr',
+        'resepsiyon@beyogluogretmenevi.gov.tr',
+      ]);
+      final draft = ReservationRequestDraft(
+        checkIn: DateTime(2026, 7, 10),
+        checkOut: DateTime(2026, 7, 12),
+        adults: 2,
+        profile: const ApplicantProfile(
+          adSoyad: 'Ayşe Demir',
+          statu: ApplicantStatus.kurumPersoneli,
+        ),
+      );
+      final uri = ReservationMessageBuilder.buildMailtoUri(dual, draft);
+      expect(
+        uri.path,
+        '345140@meb.k12.tr,resepsiyon@beyogluogretmenevi.gov.tr',
+      );
+
+      final single = FacilityReservationRepository.instance.resolveFacility(
+        const Misafirhane(
+          isim: 'Tekil Mail Testi',
+          il: 'Ankara',
+          adres: 'Çankaya',
+          telefon: '0312 000 00 00',
+          latitude: 39.9,
+          longitude: 32.8,
+          tip: 'Misafirhane',
+        ),
+      );
+      expect(single.contactEmails, ['aynisi@ornek.gov.tr']);
+    });
   });
 
   group('ReservationMessageBuilder & Reminder', () {

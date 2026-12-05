@@ -18,14 +18,17 @@ class FacilityReservationEntry {
     required this.isim,
     this.rezervasyonUrl = '',
     this.eposta = '',
+    this.eposta2 = '',
   });
 
   final String il;
   final String isim;
   final String rezervasyonUrl;
   final String eposta;
+  final String eposta2;
 
-  bool get hasAny => rezervasyonUrl.isNotEmpty || eposta.isNotEmpty;
+  bool get hasAny =>
+      rezervasyonUrl.isNotEmpty || eposta.isNotEmpty || eposta2.isNotEmpty;
 
   static String matchKey(String il, String isim) =>
       '${normalizeForSearch(il)}\u0001${normalizeForSearch(isim)}';
@@ -76,8 +79,15 @@ class FacilityReservationRepository {
     if (e == null) return m;
     final url = e.rezervasyonUrl.isNotEmpty ? e.rezervasyonUrl : m.rezervasyonUrl;
     final mail = e.eposta.isNotEmpty ? e.eposta : m.eposta;
-    if (url == m.rezervasyonUrl && mail == m.eposta) return m;
-    return m.copyWithReservation(rezervasyonUrl: url, eposta: mail);
+    final mail2 = e.eposta2.isNotEmpty ? e.eposta2 : m.eposta2;
+    if (url == m.rezervasyonUrl && mail == m.eposta && mail2 == m.eposta2) {
+      return m;
+    }
+    return m.copyWithReservation(
+      rezervasyonUrl: url,
+      eposta: mail,
+      eposta2: mail2,
+    );
   }
 
   @visibleForTesting
@@ -191,12 +201,25 @@ class FacilityReservationRepository {
     final url = _sanitizeHttpUrl(rawUrl);
     final rawMail = _str(m, const ['eposta', 'e_posta', 'email', 'mail']);
     final mail = _sanitizeEmail(rawMail);
-    if (url.isEmpty && mail.isEmpty) return null;
+    final rawMail2 = _str(m, const [
+      'eposta2',
+      'e_posta_2',
+      'email2',
+      'resepsiyon_eposta',
+    ]);
+    final sanitized2 = _sanitizeEmail(rawMail2);
+    final mail2 =
+        sanitized2.isNotEmpty &&
+            sanitized2.toLowerCase() != mail.toLowerCase()
+        ? sanitized2
+        : '';
+    if (url.isEmpty && mail.isEmpty && mail2.isEmpty) return null;
     return FacilityReservationEntry(
       il: il,
       isim: isim,
       rezervasyonUrl: url,
       eposta: mail,
+      eposta2: mail2,
     );
   }
 
