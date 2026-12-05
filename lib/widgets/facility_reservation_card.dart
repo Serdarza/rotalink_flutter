@@ -97,8 +97,8 @@ class FacilityReservationCard extends StatelessWidget {
           ReservationFlowKind.email || ReservationFlowKind.phoneOnly => (
             'Hazır E-posta Başvurusu Mevcut',
             AppColors.primary,
-            'Tarih ve kayıtlı profilinle 5 saniyede resmî başvuru e-postanı hazırla ve kendi mailinle gönder.',
-            'Hazır E-posta Oluştur',
+            '',
+            'E-Posta İle Başvuru Talebi Oluştur',
             Icons.mark_email_read_outlined,
           ),
         };
@@ -174,15 +174,17 @@ class FacilityReservationCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 8),
-            Text(
-              subtitle,
-              style: TextStyle(
-                fontSize: 13,
-                height: 1.35,
-                color: AppColors.textMutedOf(context),
+            if (subtitle.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                subtitle,
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.35,
+                  color: AppColors.textMutedOf(context),
+                ),
               ),
-            ),
+            ],
             const SizedBox(height: 10),
             FilledButton.icon(
               key: const ValueKey('facility-reservation-cta'),

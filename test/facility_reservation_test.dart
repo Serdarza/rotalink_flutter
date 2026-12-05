@@ -192,7 +192,7 @@ void main() {
         ),
       );
       expect(find.text('Hazır E-posta Başvurusu Mevcut'), findsOneWidget);
-      expect(find.text('Hazır E-posta Oluştur'), findsOneWidget);
+      expect(find.text('E-Posta İle Başvuru Talebi Oluştur'), findsOneWidget);
     });
 
     testWidgets('ikisi de yoksa rezervasyon karti gizlenir', (
