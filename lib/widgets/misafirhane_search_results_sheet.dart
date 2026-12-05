@@ -19,6 +19,7 @@ import '../services/view_counter_service.dart';
 import '../data/favorites_repository.dart';
 import '../data/facility_address_repository.dart';
 import '../data/facility_price_repository.dart';
+import '../data/facility_reservation_repository.dart';
 import '../data/firebase_rota_repository.dart';
 import '../data/gezi_yemek_repository.dart';
 import '../data/hediyelik_repository.dart';
@@ -1448,6 +1449,11 @@ class MisafirhaneSearchResultsPanelState
           FacilityPriceRepository.instance
               .lookup(m.il, m.isim)
               ?.hasFiyatBilgisi ==
+          true,
+      hasReservation:
+          FacilityReservationRepository.instance
+              .lookup(m.il, m.isim)
+              ?.hasAny ==
           true,
       userLocation: widget.mapLocationState.userLocation,
       locationPermissionGranted:

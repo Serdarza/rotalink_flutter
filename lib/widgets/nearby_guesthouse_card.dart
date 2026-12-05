@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/misafirhane.dart';
 import '../data/facility_address_repository.dart';
 import '../data/facility_price_repository.dart';
+import '../data/facility_reservation_repository.dart';
 import '../utils/il_ilce.dart';
 import 'search_results_ui.dart';
 
@@ -44,6 +45,11 @@ class NearbyGuesthouseCard extends StatelessWidget {
             FacilityPriceRepository.instance
                 .lookup(facility.il, facility.isim)
                 ?.hasFiyatBilgisi ==
+            true,
+        hasReservation:
+            FacilityReservationRepository.instance
+                .lookup(facility.il, facility.isim)
+                ?.hasAny ==
             true,
         locationPermissionGranted: distanceKm != null,
         userLocation: null,

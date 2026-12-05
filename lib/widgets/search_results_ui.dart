@@ -109,6 +109,7 @@ class SearchFacilityResultCard extends StatelessWidget {
     required this.name,
     required this.location,
     required this.hasPrice,
+    this.hasReservation = false,
     required this.locationPermissionGranted,
     required this.userLocation,
     required this.facilityPoint,
@@ -120,6 +121,7 @@ class SearchFacilityResultCard extends StatelessWidget {
   final String name;
   final String location;
   final bool hasPrice;
+  final bool hasReservation;
   final bool locationPermissionGranted;
   final LatLng? userLocation;
   final LatLng? facilityPoint;
@@ -195,7 +197,7 @@ class SearchFacilityResultCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                      if (hasPrice || price != null)
+                      if (hasPrice || hasReservation || price != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 5),
                           child: Wrap(
@@ -221,6 +223,28 @@ class SearchFacilityResultCard extends StatelessWidget {
                                       color: AppColors.isDark(context)
                                           ? const Color(0xFFA8DFAD)
                                           : const Color(0xFF257332),
+                                    ),
+                                  ),
+                                ),
+                              if (hasReservation)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 9,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.isDark(context)
+                                        ? const Color(0xFF16304A)
+                                        : const Color(0xFFE3F2FD),
+                                    borderRadius: BorderRadius.circular(18),
+                                  ),
+                                  child: Text(
+                                    'Rezervasyon Bilgisi',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      color: AppColors.isDark(context)
+                                          ? const Color(0xFF90CAF9)
+                                          : const Color(0xFF1565C0),
                                     ),
                                   ),
                                 ),
