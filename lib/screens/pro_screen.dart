@@ -481,8 +481,17 @@ class _PlanCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       PremiumRightsCatalog.instance.of(plan).priceViews == null
-                          ? 'Sınırsız rezervasyon asistanı · Tesis Karşılaştırma'
-                          : 'Ayda ${PremiumRightsCatalog.instance.of(plan).priceViews} rezervasyon asistanı · Tesis Karşılaştırma',
+                          ? 'Sınırsız rezervasyon asistanı'
+                          : 'Ayda ${PremiumRightsCatalog.instance.of(plan).priceViews} rezervasyon asistanı',
+                      style: TextStyle(
+                        color: AppColors.textMutedOf(context),
+                        fontSize: 13,
+                        height: 1.3,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Tesis Karşılaştırma',
                       style: TextStyle(
                         color: AppColors.textMutedOf(context),
                         fontSize: 13,
