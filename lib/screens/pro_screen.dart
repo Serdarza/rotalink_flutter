@@ -483,12 +483,12 @@ class _PlanCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       PremiumRightsCatalog.instance.of(plan).priceViews == null
-                          ? 'Sınırsız başvuru asistanı'
-                          : 'Ayda ${PremiumRightsCatalog.instance.of(plan).priceViews} başvuru asistanı',
+                          ? 'Sınırsız başvuru rezervasyon asistanı'
+                          : 'Ayda ${PremiumRightsCatalog.instance.of(plan).priceViews} başvuru rezervasyon asistanı',
                       style: TextStyle(
-                        color: accent,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
+                        color: AppColors.textMutedOf(context),
+                        fontSize: 13,
+                        height: 1.3,
                       ),
                     ),
                     if (active)

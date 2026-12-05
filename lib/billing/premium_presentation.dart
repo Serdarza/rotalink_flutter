@@ -79,7 +79,7 @@ class PremiumPlanRights {
     final prices = priceViews == null
         ? 'Sınırsız tesis fiyatı'
         : 'Ayda $priceViews tesis fiyatı';
-    return '$prices · Ayda $nearbySearches yakın arama';
+    return '$prices · Ayda $nearbySearches yakın tesis bul';
   }
 }
 
