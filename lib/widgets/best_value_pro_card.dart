@@ -64,31 +64,6 @@ class _BestValueProCardState extends State<BestValueProCard> {
 
   Future<void> _spendFreeRight() async {
     final facility = widget.pick.facility;
-    final left = _freeRemaining;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: const Icon(Icons.lock_open_rounded, color: AppColors.primary),
-        title: const Text('Fiyatı ücretsiz gör'),
-        content: Text(
-          left == null
-              ? 'Bu tesisteki ücret açılır ve daha sonra da görünür kalır.'
-              : 'Bu tesisteki ücret açılır ve daha sonra da görünür kalır.\n\n'
-                    'Kalan ücretsiz hakkınız: $left.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Vazgeç'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Fiyatı aç'),
-          ),
-        ],
-      ),
-    );
-    if (ok != true || !mounted) return;
     setState(() => _busy = true);
     String? message;
     if (_signedIn) {

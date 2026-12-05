@@ -127,35 +127,6 @@ class _FacilityOvernightPriceBoxState extends State<FacilityOvernightPriceBox> {
 
   Future<void> _unlockWithFreeQuota() async {
     final quota = FreePriceQuota.instance;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        icon: const Icon(
-          Icons.lock_open_rounded,
-          color: AppColors.primary,
-          size: 32,
-        ),
-        title: const Text('Fiyatı ücretsiz gör'),
-        content: Text(
-          '${widget.facility.isim} tesisinin fiyatları kalıcı olarak açılacak.\n\n'
-          'Kalan ücretsiz hakkınız: ${quota.remaining}/${FreePriceQuota.limit}. '
-          'Haklar her cihaza bir kez verilir; uygulama silinip yeniden '
-          'yüklense de yenilenmez. Tüm tesislerin fiyatları için Rotalink Pro.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Vazgeç'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
-            child: const Text('Fiyatı aç'),
-          ),
-        ],
-      ),
-    );
-    if (ok != true || !mounted) return;
     setState(() => _unlocking = true);
     final error = await quota.unlock(widget.facility.stableFacilityId);
     if (!mounted) return;
