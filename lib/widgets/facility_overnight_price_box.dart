@@ -258,13 +258,6 @@ class _FacilityOvernightPriceBoxState extends State<FacilityOvernightPriceBox> {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       textStyle: buttonText,
     );
-    final outlined = OutlinedButton.styleFrom(
-      foregroundColor: AppColors.primary,
-      side: BorderSide(color: AppColors.primary.withValues(alpha: 0.45)),
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      textStyle: buttonText,
-    );
     if (_paidPlan) {
       final quota = _account?.priceUsage;
       if (quota != null && quota.remaining == 0) {
@@ -321,12 +314,6 @@ class _FacilityOvernightPriceBoxState extends State<FacilityOvernightPriceBox> {
                   ),
                 )
               : Text(FacilityPricing.freeRightsButton(_freeRemaining)),
-        ),
-        const SizedBox(height: 8),
-        OutlinedButton(
-          onPressed: () => unawaited(_openPro()),
-          style: outlined,
-          child: const Text('Pro’ya geç'),
         ),
       ];
     }
