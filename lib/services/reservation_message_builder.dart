@@ -177,17 +177,88 @@ abstract final class ReservationMessageBuilder {
   }
 
   static String _eligibilityNote(FacilityStayRule rule, ApplicantStatus status) {
-    if (status != ApplicantStatus.sivil) {
-      return 'Kurallara göre öncelikli / kamu statüsünde başvurabilirsiniz.';
+    final access = _accessFromRule(rule, status);
+    if (status == ApplicantStatus.sivil) {
+      return switch (access) {
+        StayAccess.allowed => 'Kurallara göre sivil konaklamaya açık.',
+        StayAccess.conditional => 'Sivil konaklama yer durumuna / şarta bağlı.',
+        StayAccess.notAllowed =>
+          'Genel kuralda sivil kabul edilmez; kurum teyidi gerekir.',
+      };
     }
-    switch (rule.civilAccess) {
-      case StayAccess.allowed:
-        return 'Kurallara göre sivil konaklamaya açık.';
-      case StayAccess.conditional:
-        return 'Sivil konaklama yer durumuna / şarta bağlı.';
-      case StayAccess.notAllowed:
-        return 'Genel kuralda sivil kabul edilmez; kurum teyidi gerekir.';
+    return switch (access) {
+      StayAccess.allowed =>
+        'Kurallara göre öncelikli / kamu statüsünde başvurabilirsiniz.',
+      StayAccess.conditional =>
+        'Konaklama yer durumuna / kurum onayına bağlıdır.',
+      StayAccess.notAllowed =>
+        'Bu tesiste ${status.label.toLowerCase()} kabul edilmez.',
+    };
+  }
+
+  /// Seçili statü için tesisin konaklama kuralı grubunu döndürür.
+  static StayGroup? stayGroupFor(Misafirhane facility, ApplicantStatus status) {
+    final rule = FacilityStayRules.forFacility(facility);
+    if (rule.groups.isEmpty) return null;
+    switch (status) {
+      case ApplicantStatus.kurumPersoneli:
+        return rule.groups.first;
+      case ApplicantStatus.kamuPersoneli:
+        for (final g in rule.groups) {
+          if (normalizeForSearch(g.title).contains('kamu')) return g;
+        }
+        return rule.groups.length >= 2 ? rule.groups[1] : rule.groups.first;
+      case ApplicantStatus.sivil:
+        for (final g in rule.groups) {
+          if (normalizeForSearch(g.title).contains('sivil')) return g;
+        }
+        return StayGroup('Sivil vatandaşlar', '', rule.civilAccess);
     }
+  }
+
+  static StayAccess _accessFromRule(
+    FacilityStayRule rule,
+    ApplicantStatus status,
+  ) {
+    if (status == ApplicantStatus.sivil) return rule.civilAccess;
+    if (rule.groups.isEmpty) return StayAccess.allowed;
+    if (status == ApplicantStatus.kurumPersoneli) {
+      return rule.groups.first.access;
+    }
+    for (final g in rule.groups) {
+      if (normalizeForSearch(g.title).contains('kamu')) return g.access;
+    }
+    return rule.groups.length >= 2
+        ? rule.groups[1].access
+        : rule.groups.first.access;
+  }
+
+  /// Seçili statünün bu tesiste konaklama izni (`allowed`, `conditional`, `notAllowed`).
+  static StayAccess accessForStatus(
+    Misafirhane facility,
+    ApplicantStatus status,
+  ) => _accessFromRule(FacilityStayRules.forFacility(facility), status);
+
+  /// Tesiste en az bir grubun konaklayabildiğini gösterir (`Giresun Polisevi` gibi konaklamasızları dışlar).
+  static bool hasAnyStayAllowed(Misafirhane facility) =>
+      FacilityStayRules.forFacility(
+        facility,
+      ).groups.any((g) => g.access != StayAccess.notAllowed);
+
+  /// Kart üzerinde gösterilecek tek satırlık konaklama uygunluk özeti.
+  static String cardEligibilitySummary(Misafirhane facility) {
+    final rule = FacilityStayRules.forFacility(facility);
+    if (rule.civilAccess == StayAccess.notAllowed) {
+      final kamuAccess = _accessFromRule(rule, ApplicantStatus.kamuPersoneli);
+      if (kamuAccess == StayAccess.notAllowed) {
+        return 'Yalnızca kurum personeli konaklayabilir · Sivil kabul edilmez';
+      }
+      return 'Yalnızca kamu / kurum personeli · Sivil konaklayamaz';
+    }
+    if (rule.civilAccess == StayAccess.conditional) {
+      return 'Sivil konaklama şarta / referansa bağlıdır';
+    }
+    return 'Kurum, kamu ve sivil başvuruya açık';
   }
 
   /// Telefonla ararken sorulacak kısa kontrol listesi.

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import '../models/misafirhane.dart';
 import '../services/network_service.dart';
+import '../services/reservation_message_builder.dart';
 import '../utils/search_normalize.dart';
 import 'github_rezervasyon_data_source.dart';
 import 'rezervasyon_local_cache.dart';
@@ -78,6 +79,7 @@ class FacilityReservationRepository {
   /// başvurusu olan tesislerde `true` döner.
   bool hasReservationFor(Misafirhane m) {
     final resolved = resolveFacility(m);
+    if (!ReservationMessageBuilder.hasAnyStayAllowed(resolved)) return false;
     return resolved.hasOnlineReservation ||
         resolved.hasContactEmail ||
         resolved.hasWhatsAppReservation;

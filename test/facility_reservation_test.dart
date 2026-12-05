@@ -383,5 +383,137 @@ void main() {
       expect(find.byKey(const ValueKey('reservation-send-email-btn')), findsOneWidget);
       expect(find.byKey(const ValueKey('reservation-send-whatsapp-btn')), findsOneWidget);
     });
+
+    testWidgets('sivil kalamayan tesiste uyari verir ve sivil seciliyken gondermeyi engeller', (
+      tester,
+    ) async {
+      const artvinPolis = Misafirhane(
+        isim: 'Artvin Polisevi',
+        il: 'Artvin',
+        adres: 'Merkez',
+        telefon: '0466 212 00 00',
+        latitude: 41.18,
+        longitude: 41.82,
+        tip: 'Polisevi',
+        eposta: 'artvin@egm.gov.tr',
+      );
+      await tester.pumpWidget(
+        wrap(
+          FacilityReservationCard(
+            facility: artvinPolis,
+            onCall: () {},
+            overrideUnlocked: true,
+          ),
+        ),
+      );
+      expect(
+        find.text('Yalnızca kamu / kurum personeli · Sivil konaklayamaz'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.byKey(const ValueKey('facility-reservation-cta')));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Sivil'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey('reservation-eligibility-blocked')),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.byKey(const ValueKey('reservation-send-email-btn')),
+            )
+            .onPressed,
+        isNull,
+      );
+
+      await tester.tap(find.text('Kamu'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey('reservation-eligibility-blocked')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey('reservation-eligibility-allowed')),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.byKey(const ValueKey('reservation-send-email-btn')),
+            )
+            .onPressed,
+        isNotNull,
+      );
+    });
+
+    testWidgets('sartli polisevinde uyari gosterir, konaklamasiz tesiste kart gizlenir', (
+      tester,
+    ) async {
+      const aydinPolis = Misafirhane(
+        isim: 'Aydın Polisevi',
+        il: 'Aydın',
+        adres: 'Efeler',
+        telefon: '0256 212 00 00',
+        latitude: 37.84,
+        longitude: 27.84,
+        tip: 'Polisevi',
+        eposta: 'aydin@egm.gov.tr',
+      );
+      await tester.pumpWidget(
+        wrap(
+          FacilityReservationCard(
+            facility: aydinPolis,
+            onCall: () {},
+            overrideUnlocked: true,
+          ),
+        ),
+      );
+      expect(
+        find.text('Sivil konaklama şarta / referansa bağlıdır'),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const ValueKey('facility-reservation-cta')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Sivil'));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('reservation-eligibility-conditional')),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.byKey(const ValueKey('reservation-send-email-btn')),
+            )
+            .onPressed,
+        isNotNull,
+      );
+
+      const giresunPolis = Misafirhane(
+        isim: 'Giresun Polisevi',
+        il: 'Giresun',
+        adres: 'Merkez',
+        telefon: '0505 318 28 21',
+        latitude: 40.91,
+        longitude: 38.39,
+        tip: 'Polisevi',
+        eposta: 'giresun@egm.gov.tr',
+      );
+      await tester.pumpWidget(
+        wrap(
+          FacilityReservationCard(
+            facility: giresunPolis,
+            onCall: () {},
+            overrideUnlocked: true,
+          ),
+        ),
+      );
+      expect(find.byKey(const ValueKey('facility-reservation-cta')), findsNothing);
+    });
   });
 }

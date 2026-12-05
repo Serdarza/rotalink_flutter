@@ -9,6 +9,7 @@ import '../billing/free_reservation_quota.dart';
 import '../billing/premium_account_bridge.dart';
 import '../billing/pro_service.dart';
 import '../billing/reservation_access.dart';
+import '../constants/facility_stay_rules.dart';
 import '../data/applicant_profile_store.dart';
 import '../data/facility_reservation_repository.dart';
 import '../models/misafirhane.dart';
@@ -68,7 +69,8 @@ class FacilityReservationCard extends StatelessWidget {
 
   Widget _buildCard(BuildContext context, Misafirhane f) {
     final flow = flowOf(f);
-    if (flow == ReservationFlowKind.phoneOnly) {
+    if (flow == ReservationFlowKind.phoneOnly ||
+        !ReservationMessageBuilder.hasAnyStayAllowed(f)) {
       return const SizedBox.shrink();
     }
     final unlocked =
@@ -197,6 +199,8 @@ class FacilityReservationCard extends StatelessWidget {
                 ),
               ),
             ],
+            const SizedBox(height: 8),
+            _buildCardEligibilityStrip(context, f),
             const SizedBox(height: 10),
             FilledButton.icon(
               key: const ValueKey('facility-reservation-cta'),
@@ -320,6 +324,51 @@ class FacilityReservationCard extends StatelessWidget {
   static const _workingHoursNotice =
       'Kamu tesisleri mesai saatleri (08:00–17:00) dışında, '
       'hafta sonu ve resmî tatillerde geç yanıt verebilir.';
+
+  Widget _buildCardEligibilityStrip(BuildContext context, Misafirhane f) {
+    final civilAccess = ReservationMessageBuilder.accessForStatus(
+      f,
+      ApplicantStatus.sivil,
+    );
+    final summary = ReservationMessageBuilder.cardEligibilitySummary(f);
+    final (Color accent, IconData icon) = switch (civilAccess) {
+      StayAccess.notAllowed => (const Color(0xFFB91C1C), Icons.block_rounded),
+      StayAccess.conditional => (
+        const Color(0xFFB45309),
+        Icons.info_outline_rounded,
+      ),
+      StayAccess.allowed => (
+        const Color(0xFF15803D),
+        Icons.check_circle_outline_rounded,
+      ),
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: accent.withValues(alpha: 0.25)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 15, color: accent),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              summary,
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.3,
+                fontWeight: FontWeight.w600,
+                color: accent,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 Future<void> showFacilityReservationSheet(
@@ -671,6 +720,8 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
               )
             else ...[
               _buildStatusSelector(),
+              const SizedBox(height: 10),
+              _buildEligibilityBanner(f),
               const SizedBox(height: 12),
               if (flow == ReservationFlowKind.online && !_showEmailFormForOnline)
                 _buildOnlineFlow(f)
@@ -706,6 +757,15 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
               builder: (context) {
                 final s = ApplicantStatus.values[i];
                 final selected = _status == s;
+                final access = ReservationMessageBuilder.accessForStatus(
+                  widget.facility,
+                  s,
+                );
+                final subNote = switch (access) {
+                  StayAccess.notAllowed => 'Kalamaz',
+                  StayAccess.conditional => 'Şartlı',
+                  StayAccess.allowed => null,
+                };
                 return InkWell(
                   borderRadius: BorderRadius.circular(10),
                   onTap: () => setState(() => _status = s),
@@ -713,7 +773,7 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
                     duration: const Duration(milliseconds: 140),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 6,
-                      vertical: 9,
+                      vertical: 8,
                     ),
                     decoration: BoxDecoration(
                       color: selected
@@ -727,18 +787,37 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
                       ),
                     ),
                     alignment: Alignment.center,
-                    child: Text(
-                      shortLabel(s),
-                      maxLines: 1,
-                      softWrap: false,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: selected
-                            ? Colors.white
-                            : AppColors.textStrongOf(context),
-                      ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          shortLabel(s),
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: selected
+                                ? Colors.white
+                                : AppColors.textStrongOf(context),
+                          ),
+                        ),
+                        if (subNote != null)
+                          Text(
+                            subNote,
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w600,
+                              color: selected
+                                  ? Colors.white.withValues(alpha: 0.9)
+                                  : access == StayAccess.notAllowed
+                                  ? const Color(0xFFB91C1C)
+                                  : const Color(0xFFB45309),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 );
@@ -750,7 +829,81 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
     );
   }
 
+  Widget _buildEligibilityBanner(Misafirhane f) {
+    final access = ReservationMessageBuilder.accessForStatus(f, _status);
+    final group = ReservationMessageBuilder.stayGroupFor(f, _status);
+    final (ValueKey<String> bannerKey, Color accent, IconData icon, String title, String detail) =
+        switch (access) {
+          StayAccess.notAllowed => (
+            const ValueKey('reservation-eligibility-blocked'),
+            const Color(0xFFB91C1C),
+            Icons.block_rounded,
+            'Bu tesiste ${_status.label.toLowerCase()} konaklayamaz',
+            (group != null && group.detail.trim().isNotEmpty)
+                ? '${group.detail} Yukarıdan uygun statüyü seçebilirsiniz.'
+                : 'Lütfen uygun statüyü seçin veya tesisle doğrudan teyit edin.',
+          ),
+          StayAccess.conditional => (
+            const ValueKey('reservation-eligibility-conditional'),
+            const Color(0xFFB45309),
+            Icons.warning_amber_rounded,
+            'Şartlı / Referanslı Konaklama',
+            (group != null && group.detail.trim().isNotEmpty)
+                ? group.detail
+                : 'Konaklama yer durumuna ve tesis onayına bağlıdır.',
+          ),
+          StayAccess.allowed => (
+            const ValueKey('reservation-eligibility-allowed'),
+            const Color(0xFF15803D),
+            Icons.check_circle_outline_rounded,
+            '${_status.label} bu tesiste konaklayabilir.',
+            '',
+          ),
+        };
+    return Container(
+      key: bannerKey,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(11),
+        border: Border.all(color: accent.withValues(alpha: 0.28)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 17, color: accent),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: accent,
+                  ),
+                ),
+                if (detail.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    detail,
+                    style: const TextStyle(fontSize: 12, height: 1.35),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildOnlineFlow(Misafirhane f) {
+    final blocked =
+        ReservationMessageBuilder.accessForStatus(f, _status) ==
+        StayAccess.notAllowed;
     final summary = ReservationMessageBuilder.buildOnlinePrecheckSummary(
       f,
       _status,
@@ -788,9 +941,16 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
         const SizedBox(height: 12),
         FilledButton.icon(
           key: const ValueKey('reservation-go-online-btn'),
-          onPressed: _openOnlineSystem,
-          icon: const Icon(Icons.open_in_new_rounded, size: 18),
-          label: const Text('Resmi Rezervasyon Sistemine Git'),
+          onPressed: blocked ? null : _openOnlineSystem,
+          icon: Icon(
+            blocked ? Icons.block_rounded : Icons.open_in_new_rounded,
+            size: 18,
+          ),
+          label: Text(
+            blocked
+                ? 'Seçili Statü İçin Başvuru Yapılamaz'
+                : 'Resmi Rezervasyon Sistemine Git',
+          ),
           style: FilledButton.styleFrom(
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
@@ -810,6 +970,9 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
   }
 
   Widget _buildEmailFlow(Misafirhane f) {
+    final blocked =
+        ReservationMessageBuilder.accessForStatus(f, _status) ==
+        StayAccess.notAllowed;
     final bodyPreview = ReservationMessageBuilder.buildEmailBody(f, _draft);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -837,9 +1000,16 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
         const SizedBox(height: 12),
         FilledButton.icon(
           key: const ValueKey('reservation-send-email-btn'),
-          onPressed: _sendEmail,
-          icon: const Icon(Icons.send_rounded, size: 18),
-          label: const Text('E-Posta Gönder'),
+          onPressed: blocked ? null : _sendEmail,
+          icon: Icon(
+            blocked ? Icons.block_rounded : Icons.send_rounded,
+            size: 18,
+          ),
+          label: Text(
+            blocked
+                ? 'Seçili Statü İçin Başvuru Yapılamaz'
+                : 'E-Posta Gönder',
+          ),
           style: FilledButton.styleFrom(
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
@@ -850,10 +1020,15 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
           const SizedBox(height: 8),
           FilledButton.icon(
             key: const ValueKey('reservation-send-whatsapp-btn'),
-            onPressed: _sendWhatsApp,
-            icon: const Icon(Icons.chat_rounded, size: 18),
+            onPressed: blocked ? null : _sendWhatsApp,
+            icon: Icon(
+              blocked ? Icons.block_rounded : Icons.chat_rounded,
+              size: 18,
+            ),
             label: Text(
-              'WhatsApp ile Gönder (${f.displayMobilePhone ?? f.telefon.trim()})',
+              blocked
+                  ? 'Seçili Statü İçin Başvuru Yapılamaz'
+                  : 'WhatsApp ile Gönder (${f.displayMobilePhone ?? f.telefon.trim()})',
             ),
             style: FilledButton.styleFrom(
               backgroundColor: const Color(0xFF16A34A),
@@ -878,6 +1053,9 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
   }
 
   Widget _buildWhatsAppFlow(Misafirhane f) {
+    final blocked =
+        ReservationMessageBuilder.accessForStatus(f, _status) ==
+        StayAccess.notAllowed;
     final messagePreview = ReservationMessageBuilder.buildEmailBody(f, _draft);
     final displayPhone = f.displayMobilePhone ?? f.telefon.trim();
     return Column(
@@ -906,9 +1084,16 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
         const SizedBox(height: 12),
         FilledButton.icon(
           key: const ValueKey('reservation-send-whatsapp-btn'),
-          onPressed: _sendWhatsApp,
-          icon: const Icon(Icons.chat_rounded, size: 18),
-          label: const Text('WhatsApp ile Gönder'),
+          onPressed: blocked ? null : _sendWhatsApp,
+          icon: Icon(
+            blocked ? Icons.block_rounded : Icons.chat_rounded,
+            size: 18,
+          ),
+          label: Text(
+            blocked
+                ? 'Seçili Statü İçin Başvuru Yapılamaz'
+                : 'WhatsApp ile Gönder',
+          ),
           style: FilledButton.styleFrom(
             backgroundColor: const Color(0xFF16A34A),
             foregroundColor: Colors.white,
