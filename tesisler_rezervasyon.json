@@ -588,12 +588,6 @@
         "eposta":  "971109@meb.k12.tr"
     },
     {
-        "il":  "Muğla",
-        "isim":  "Muğla Sıtkı Koçman Üniversitesi Sosyal Tesisler Konuk Evi",
-        "rezervasyonUrl":  "",
-        "eposta":  "konukevi@mu.edu.tr"
-    },
-    {
         "il":  "Edirne",
         "isim":  "Edirne Öğretmenevi ve ASO Oteli",
         "rezervasyonUrl":  "",
@@ -918,12 +912,6 @@
         "eposta":  "bilgi@tedas.gov.tr"
     },
     {
-        "il":  "Isparta",
-        "isim":  "Isparta DSİ Misafirhanesi ve Sosyal Tesisler",
-        "rezervasyonUrl":  "",
-        "eposta":  "dsi18@dsi.gov.tr"
-    },
-    {
         "il":  "Gaziantep",
         "isim":  "Gaziantep Üniversitesi Turizm Uygulama Oteli",
         "rezervasyonUrl":  "",
@@ -934,12 +922,6 @@
         "isim":  "Müftü Yusuf Karali Eğitim Merkezi",
         "rezervasyonUrl":  "",
         "eposta":  "rize.egitim@diyanet.gov.tr"
-    },
-    {
-        "il":  "İstanbul",
-        "isim":  "İlksan İstanbul Anadolu Yakası Eğitimciler Konukevi",
-        "rezervasyonUrl":  "",
-        "eposta":  "ilkyatirimgrupkartal@ilkyatirimgrup.com.tr"
     },
     {
         "il":  "Antalya",
@@ -1062,12 +1044,6 @@
         "eposta":  "tunceli@saglik.gov.tr"
     },
     {
-        "il":  "Mardin",
-        "isim":  "Mardin Hekimevi",
-        "rezervasyonUrl":  "",
-        "eposta":  "mardin@saglik.gov.tr"
-    },
-    {
         "il":  "Mersin",
         "isim":  "Silifke Lütfi Elvan Öğretmenevi ve ASO Müdürlüğü",
         "rezervasyonUrl":  "https://silifketasucu.mebogretmenevi.com",
@@ -1126,12 +1102,6 @@
         "isim":  "Kocaeli Gölcük Öğretmenevi",
         "rezervasyonUrl":  "",
         "eposta":  "golcukogretmenevi@hotmail.com"
-    },
-    {
-        "il":  "Mersin",
-        "isim":  "Tarsus Otelcilik ve Turizm Meslek Lisesi Uygulama Oteli",
-        "rezervasyonUrl":  "",
-        "eposta":  "966362@meb.k12.tr"
     },
     {
         "il":  "Konya",
@@ -1488,12 +1458,6 @@
         "eposta":  "bilgi@orduogretmenevi.com"
     },
     {
-        "il":  "İzmir",
-        "isim":  "İzmir Metoroloji Bölge Müdürlüğü Misafirhanesi",
-        "rezervasyonUrl":  "",
-        "eposta":  "izmirbolge@mgm.gov.tr"
-    },
-    {
         "il":  "Rize",
         "isim":  "Adalet Bakanlığı EDB Rize Personel Eğitim Merkezi ve Misafirhanesi",
         "rezervasyonUrl":  "",
@@ -1824,12 +1788,6 @@
         "eposta":  "bol02@kgm.gov.tr"
     },
     {
-        "il":  "Bayburt",
-        "isim":  "Bayburt Üniversitesi Konukevi",
-        "rezervasyonUrl":  "",
-        "eposta":  "uygulamaoteli@bayburt.edu.tr"
-    },
-    {
         "il":  "Karaman",
         "isim":  "Karaman İl Sağlık Md.lüğü Eğitim ve Konaklama Tesisi",
         "rezervasyonUrl":  "",
@@ -2056,12 +2014,6 @@
         "isim":  "Konya Karayolları Bölge Müdürlüğü Misafirhanesi",
         "rezervasyonUrl":  "",
         "eposta":  "bol03@kgm.gov.tr"
-    },
-    {
-        "il":  "İstanbul",
-        "isim":  "İstanbul Devlet Su İşleri Üsküdar Misafirhanesi",
-        "rezervasyonUrl":  "",
-        "eposta":  "dsi14@dsi.gov.tr"
     },
     {
         "il":  "Antalya",
@@ -2518,12 +2470,6 @@
         "isim":  "Muş Havaliamanı DHMİ Misafirhanesi",
         "rezervasyonUrl":  "",
         "eposta":  "infomus@dhmi.gov.tr"
-    },
-    {
-        "il":  "Gaziantep",
-        "isim":  "Gaziantep İl Tarım ve Orman Müdürlüğü Sosyal Tesisleri",
-        "rezervasyonUrl":  "",
-        "eposta":  "gaziantep@tarimorman.gov.tr"
     },
     {
         "il":  "Muş",
@@ -3096,12 +3042,6 @@
         "eposta":  "ogretmenevi43@hotmail.com"
     },
     {
-        "il":  "Diyarbakır",
-        "isim":  "Dicle Üniversitesi, Havuzbaşı Sosyal Tesisleri",
-        "rezervasyonUrl":  "",
-        "eposta":  "info@dicle.edu.tr"
-    },
-    {
         "il":  "Giresun",
         "isim":  "Espiye Öğretmenevi",
         "rezervasyonUrl":  "",
@@ -3142,12 +3082,6 @@
         "isim":  "Bursa Gemlik Daniş Ekim Öğretmenevi",
         "rezervasyonUrl":  "",
         "eposta":  "751464@meb.k12.tr"
-    },
-    {
-        "il":  "Eskişehir",
-        "isim":  "Tülomsaş Misafirhane Ve Sosyal Tesisi",
-        "rezervasyonUrl":  "",
-        "eposta":  "turasas.eskisehir@turasas.gov.tr"
     },
     {
         "il":  "Sivas",
@@ -3988,12 +3922,6 @@
         "isim":  "Kastamonu Üniversitesi Cide Konukevi",
         "rezervasyonUrl":  "",
         "eposta":  "cide@kastamonu.edu.tr"
-    },
-    {
-        "il":  "Kütahya",
-        "isim":  "Kütahya Dumlupınar Üniversitesi Konukevi",
-        "rezervasyonUrl":  "",
-        "eposta":  "dumlupinarkonukevi@dpu.edu.tr"
     },
     {
         "il":  "Ordu",
