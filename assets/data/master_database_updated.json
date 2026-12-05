@@ -25320,7 +25320,8 @@
                          "adres":  "Çarkıpare Mahallesi. Mithat Özsan Bulvarı. No: 120 Sarıçam",
                          "telefon":  "(0322) 338 71 91",
                          "latitude":  37.057059322356636,
-                         "longitude":  35.35155622655372
+                         "longitude":  35.35155622655372,
+                         "telefon2":  "0322 338 71 97"
                      },
                      {
                          "isim":  "Adana Çukurova Üniversitesi Balcalı Konukevi",
@@ -25365,7 +25366,8 @@
                          "adres":  "Kurtuluş Mah. Mehmet Nuri Sabuncu Bul. Maliye 2 Apt. No:64/5-6 Adana",
                          "telefon":  "0545 469 50 54",
                          "latitude":  36.99829706253021,
-                         "longitude":  35.31820068230853
+                         "longitude":  35.31820068230853,
+                         "telefon2":  "0538 400 66 15"
                      },
                      {
                          "isim":  "Adana İller Bankası Misafirhanesi",
@@ -25410,7 +25412,8 @@
                          "adres":  "Hürriyet Mah. Şehit Osman Tatar Cad. No:40, İmamoğlu, Adana",
                          "telefon":  "03228921328",
                          "latitude":  37.249715156912934,
-                         "longitude":  35.6477157054999
+                         "longitude":  35.6477157054999,
+                         "telefon2":  "0322 892 13 25"
                      },
                      {
                          "isim":  "Adana Nezihe Yalvaç Uygulama Oteli",
@@ -25419,7 +25422,8 @@
                          "adres":  "Kurtuluş Mahallesi. Atatürk Caddesi. No:101 Gar Karşısı. Seyhan – Adana",
                          "telefon":  "(0322) 457 50 43",
                          "latitude":  37.05408152856243,
-                         "longitude":  35.29020108847053
+                         "longitude":  35.29020108847053,
+                         "telefon2":  "0322 233 01 41"
                      },
                      {
                          "isim":  "Adana Orduevi",
@@ -25455,7 +25459,8 @@
                          "adres":  "Köprülü Mahallesi. Hacı Sabancı Bulvarı. No:4. Yüreğir – ADANA",
                          "telefon":  "(0322) 3526411",
                          "latitude":  36.98384487587715,
-                         "longitude":  35.333690187137876
+                         "longitude":  35.333690187137876,
+                         "telefon2":  "0322 351 94 92"
                      },
                      {
                          "isim":  "Adana Seyhan Öğretmenevi",
@@ -25464,7 +25469,8 @@
                          "adres":  "Kurtuluş Mah. Atatürk Cad. No:191, Seyhan, Adana",
                          "telefon":  "(0322) 453 31 58",
                          "latitude":  37.00290943250863,
-                         "longitude":  35.31835615617708
+                         "longitude":  35.31835615617708,
+                         "telefon2":  "0533 728 69 79"
                      },
                      {
                          "isim":  "Adana Tapu Kadastro Müdürlüğü Misafirhanesi – TAKAV Sosyal Tesisleri",
@@ -25473,7 +25479,8 @@
                          "adres":  "Beyazevler Mahallesi. Adnan Kahveci Bulvarı. No:48. Çukurova – ADANA",
                          "telefon":  "(0322) 228 42 81",
                          "latitude":  37.034172470133356,
-                         "longitude":  35.31985966703187
+                         "longitude":  35.31985966703187,
+                         "telefon2":  "0322 228 42 82"
                      },
                      {
                          "isim":  "Adana TAYEM Tarımsal Yayım ve Hizmetiçi Eğitim Merkezi Misafirhanesi",
@@ -25482,7 +25489,8 @@
                          "adres":  "Köprülü Mahallesi. Mithat Özsan Bulvarı. Şl Tarım Kampüsü. Yüreğir – ADANA",
                          "telefon":  "(0322) 344 16 44",
                          "latitude":  37.011001053876335,
-                         "longitude":  35.33979902655148
+                         "longitude":  35.33979902655148,
+                         "telefon2":  "0322 344 16 45"
                      },
                      {
                          "isim":  "Adana TCDD Devlet Demiryolları 6.Bölge Müdürlüğü Misafirhanesi",
@@ -25491,7 +25499,8 @@
                          "adres":  "TCDD 6 BÖLGE MİSAFİRHANESİ ATATÜRK CADDESİ YENİ VİULEYET KARŞISI SEYHAN ADANA",
                          "telefon":  "(0322) 453 69 14",
                          "latitude":  37.00279247978396,
-                         "longitude":  35.31415076887988
+                         "longitude":  35.31415076887988,
+                         "telefon2":  "0322 453 69 15"
                      },
                      {
                          "isim":  "Adana Teiaş Misafir Evi",
@@ -25509,7 +25518,8 @@
                          "adres":  "Hürriyet Mah. Atatürk Cad. NO;45/2 Sarıçam/İncirlik",
                          "telefon":  "0 322 332 78 25",
                          "latitude":  36.763867773993304,
-                         "longitude":  35.72076305727148
+                         "longitude":  35.72076305727148,
+                         "telefon2":  "0322 671 41 23"
                      },
                      {
                          "isim":  "Adana Zirai Üretim İşletmesi Misafirhanesi",
@@ -25518,7 +25528,8 @@
                          "adres":  "Mithat Özsan Bulvarı Köprülü Mahallesi PK128 01230 Yüreğir/Adana",
                          "telefon":  "0 322 344 1645",
                          "latitude":  37.010881113130054,
-                         "longitude":  35.339723924702
+                         "longitude":  35.339723924702,
+                         "telefon2":  "0322 344 16 44"
                      },
                      {
                          "isim":  "DSİ Yeni Baraj Misafirhanesi",
@@ -25545,7 +25556,8 @@
                          "adres":  "Adıyaman Havalimanı yerleşkesi, Adıyaman",
                          "telefon":  "",
                          "latitude":  37.7314,
-                         "longitude":  38.4689
+                         "longitude":  38.4689,
+                         "telefon2":  "0416 244 22 12"
                      },
                      {
                          "isim":  "Adıyaman İl Jandarma Sosyal Tesisi",
@@ -25619,7 +25631,8 @@
                          "adres":  "Ahmet Necdet Sezer Kampüsü, Gazlıgöl Yolu Üzeri 7. km., Afyonkarahisar",
                          "telefon":  "(0272) 228 11 43",
                          "latitude":  38.759165225136364,
-                         "longitude":  30.538106624787375
+                         "longitude":  30.538106624787375,
+                         "telefon2":  "0551 937 23 55"
                      },
                      {
                          "isim":  "Afyon Öğretmenevi",
@@ -25656,7 +25669,8 @@
                          "adres":  "Selçuklu Mahallesi, Merkez Ortaokulu Sokak, Sahipata, Merkez – Afyonkarahisar",
                          "telefon":  "(0272) 252 54 54",
                          "latitude":  38.78870603803529,
-                         "longitude":  30.462915524789057
+                         "longitude":  30.462915524789057,
+                         "telefon2":  "0272 251 52 62"
                      },
                      {
                          "isim":  "Bolvadin Öğretmenevi",
@@ -25710,7 +25724,8 @@
                          "adres":  "Ahmed-i Hani Havalimanı, Ağrı",
                          "telefon":  "",
                          "latitude":  39.6546,
-                         "longitude":  43.0271
+                         "longitude":  43.0271,
+                         "telefon2":  "0472 216 04 02"
                      },
                      {
                          "isim":  "Ağrı Askeri Gazino Müdürlüğü",
@@ -25729,7 +25744,8 @@
                          "adres":  "Fırat Mahallesi, 1003 Sokak No:2, Ağrı",
                          "telefon":  "05017638685",
                          "latitude":  39.71485013747646,
-                         "longitude":  43.024303207643726
+                         "longitude":  43.024303207643726,
+                         "telefon2":  "0472 215 40 97"
                      },
                      {
                          "isim":  "Ağrı Öğretmenevi (Merkez Burçin Uysal Öğretmenevi ve A.S.O. Müdürlüğü)",
@@ -25748,7 +25764,8 @@
                          "adres":  "Özel Harekat Şube Müdürlüğü Karşısı, Erzurum Yolu Üzeri, Merkez, Ağrı",
                          "telefon":  "(0472) 215 29 76",
                          "latitude":  39.71406069886244,
-                         "longitude":  43.011093497849494
+                         "longitude":  43.011093497849494,
+                         "telefon2":  "0505 318 04 13"
                      },
                      {
                          "isim":  "Doğubayazıt Askeri Gazino Müdürlüğü",
@@ -25812,7 +25829,8 @@
                          "adres":  "Hürriyet Mahallesi, Mareşal Fevzi Çakmak Caddesi No:1, Taşlıçay, Ağrı",
                          "telefon":  "0 472 551 32 14",
                          "latitude":  39.717032506481644,
-                         "longitude":  43.04360091134285
+                         "longitude":  43.04360091134285,
+                         "telefon2":  "0472 551 22 58"
                      },
                      {
                          "isim":  "Tutak Öğretmenevi",
@@ -25821,7 +25839,8 @@
                          "adres":  "Cami Mahallesi, 305. Sokak No:1, Tutak, Ağrı",
                          "telefon":  "(0472) 411 22 96",
                          "latitude":  39.539069351359736,
-                         "longitude":  42.77194325366244
+                         "longitude":  42.77194325366244,
+                         "telefon2":  "0541 641 04 34"
                      },
                      {
                          "isim":  "Ağaçören Öğretmenevi",
@@ -25857,7 +25876,8 @@
                          "adres":  "Hashas Mahallesi, Cumhuriyet Bulvarı No:123, Aksaray",
                          "telefon":  "(0382) 213 23 03",
                          "latitude":  38.380074759842955,
-                         "longitude":  34.02579235360436
+                         "longitude":  34.02579235360436,
+                         "telefon2":  "0553 901 08 68"
                      },
                      {
                          "isim":  "Aksaray Polisevi",
@@ -25866,7 +25886,8 @@
                          "adres":  "Sanayi Mahallesi, E-90 Karayolu üzeri, Aksaray",
                          "telefon":  "(0382) 288 63 71",
                          "latitude":  38.37190223397396,
-                         "longitude":  34.00249712291881
+                         "longitude":  34.00249712291881,
+                         "telefon2":  "0505 318 68 20"
                      },
                      {
                          "isim":  "Eskil Öğretmen Evi",
@@ -25875,7 +25896,8 @@
                          "adres":  "Merkez Mahallesi, Aksaray Caddesi, İlçe Tarım Müdürlüğü Yanı, Eskil, Aksaray",
                          "telefon":  "(0382) 411 42 46",
                          "latitude":  38.40236010529498,
-                         "longitude":  33.41345366163652
+                         "longitude":  33.41345366163652,
+                         "telefon2":  "0382 411 49 23"
                      },
                      {
                          "isim":  "Ortaköy Öğretmenevi Ve Akşam Sanat Okulu",
@@ -25903,7 +25925,8 @@
                          "adres":  "Ereğlikapı Mahallesi, Şehit Polis Önder Şht. İlyas Boz Sokak No:12, Merkez, Aksaray",
                          "telefon":  "05306378868",
                          "latitude":  38.355898550222264,
-                         "longitude":  34.02471309593179
+                         "longitude":  34.02471309593179,
+                         "telefon2":  "0382 213 00 17"
                      },
                      {
                          "isim":  "Amasya Askeri Gazino Müdürlüğü",
@@ -25957,7 +25980,8 @@
                          "adres":  "Nergiz Mahallesi, Elmasiye Caddesi No:1-3, Amasya",
                          "telefon":  "(0358) 218 10 73",
                          "latitude":  40.65353340056676,
-                         "longitude":  35.83313871139121
+                         "longitude":  35.83313871139121,
+                         "telefon2":  "0505 318 05 20"
                      },
                      {
                          "isim":  "Amasya Üniversitesi Misafirhanesi",
@@ -25993,7 +26017,8 @@
                          "adres":  "Sofular Mahallesi",
                          "telefon":  "0 358 513 13 12",
                          "latitude":  40.87041003880246,
-                         "longitude":  35.4657533787472
+                         "longitude":  35.4657533787472,
+                         "telefon2":  "0358 514 29 66"
                      },
                      {
                          "isim":  "Merzifon Öğretmenevi",
@@ -26002,7 +26027,8 @@
                          "adres":  "Mahsen Mahallesi, Taştan Sönmez Caddesi, Merzifon, Amasya",
                          "telefon":  "(0358) 513 05 51",
                          "latitude":  40.87382328514243,
-                         "longitude":  35.45077756722444
+                         "longitude":  35.45077756722444,
+                         "telefon2":  "0358 513 36 22"
                      },
                      {
                          "isim":  "Merzifon Subay Gazinosu",
@@ -26011,7 +26037,8 @@
                          "adres":  "Sofular Mahallesi",
                          "telefon":  "0 358 513 13 12",
                          "latitude":  40.88173489424708,
-                         "longitude":  35.45631200338499
+                         "longitude":  35.45631200338499,
+                         "telefon2":  "0358 513 17 03"
                      },
                      {
                          "isim":  "Suluova Öğretmenevi",
@@ -26040,7 +26067,8 @@
                          "adres":  "Yenikent Mevkii, Sincan Ankara",
                          "telefon":  "0312 263 10 00",
                          "latitude":  39.986040839682765,
-                         "longitude":  32.588951740054
+                         "longitude":  32.588951740054,
+                         "telefon2":  "0312 589 12 00"
                      },
                      {
                          "isim":  "Altındağ Belediyesi Hasta ve Hasta Yakınları Konukevi",
@@ -26069,7 +26097,8 @@
                          "adres":  "Kavaklıdere, Bankacı Sk. No:11, 06680 Çankaya, Ankara",
                          "telefon":  "(0312) 419 51 62",
                          "latitude":  39.91448096551294,
-                         "longitude":  32.85925739416095
+                         "longitude":  32.85925739416095,
+                         "telefon2":  "0501 436 57 24"
                      },
                      {
                          "isim":  "Ankara Hacı Bayram Veli Üniversitesi Sosyal Tesisleri",
@@ -26078,7 +26107,8 @@
                          "adres":  "Yücetepe Mah. 85. Cad. No:8, 06570 Çankaya, Ankara",
                          "telefon":  "03122121227",
                          "latitude":  39.94139247471363,
-                         "longitude":  32.79715262381375
+                         "longitude":  32.79715262381375,
+                         "telefon2":  "0552 033 91 28"
                      },
                      {
                          "isim":  "Ankara Hakimevi",
@@ -26114,7 +26144,8 @@
                          "adres":  "Nenehatun Caddesi No:122, Gazi Osman Paşa, Çankaya, Ankara",
                          "telefon":  "(0312) 446 4935",
                          "latitude":  39.89371609730164,
-                         "longitude":  32.86819626532426
+                         "longitude":  32.86819626532426,
+                         "telefon2":  "0312 446 96 32"
                      },
                      {
                          "isim":  "Ankara Vilayet Evleri",
@@ -26123,7 +26154,8 @@
                          "adres":  "Konya Yolu 22.Km No:6, Gölbaşı, Ankara",
                          "telefon":  "444 10 82",
                          "latitude":  39.774093260050876,
-                         "longitude":  32.8017387671676
+                         "longitude":  32.8017387671676,
+                         "telefon2":  "0506 815 58 06"
                      },
                      {
                          "isim":  "Ankara Yenimahalle Uygulama Oteli",
@@ -26141,7 +26173,8 @@
                          "adres":  "İstanbul Caddesi (Çevik Kuvvet Müdürlüğü Yanı) No:112, İskitler, Altındağ, Ankara",
                          "telefon":  "(0312) 384 55 92",
                          "latitude":  39.95404148845367,
-                         "longitude":  32.83694427009101
+                         "longitude":  32.83694427009101,
+                         "telefon2":  "0312 384 26 66"
                      },
                      {
                          "isim":  "Beytepe Sosyal Tesisleri",
@@ -26159,7 +26192,8 @@
                          "adres":  "Yukarı Öveçler, 1289. Sk. No:2, 06460 Çankaya, Ankara",
                          "telefon":  "03124720971",
                          "latitude":  39.89801285032182,
-                         "longitude":  32.822559871275665
+                         "longitude":  32.822559871275665,
+                         "telefon2":  "0312 472 09 72"
                      },
                      {
                          "isim":  "Ceza İnfaz Kurumları Personeli Ankara Eğitim Merkezi",
@@ -26168,7 +26202,8 @@
                          "adres":  "Ahlatlıbel Mah. Çankaya Ankara",
                          "telefon":  "03124891814",
                          "latitude":  39.84080393211802,
-                         "longitude":  32.74641067728691
+                         "longitude":  32.74641067728691,
+                         "telefon2":  "0312 489 18 15"
                      },
                      {
                          "isim":  "Deçev Misafirhanei",
@@ -26177,7 +26212,8 @@
                          "adres":  "TCDD Misafirhanesi, 2. Bölge, Tren Garı, Ankara",
                          "telefon":  "05444358441",
                          "latitude":  40.02086585722156,
-                         "longitude":  32.88026245975405
+                         "longitude":  32.88026245975405,
+                         "telefon2":  "0312 435 84 41"
                      },
                      {
                          "isim":  "Demiryol İş Misafirhanesi",
@@ -26186,7 +26222,8 @@
                          "adres":  "TCDD Misafirhanesi, 2. Bölge, Tren Garı, Ankara",
                          "telefon":  "03122112305",
                          "latitude":  40.03348485474523,
-                         "longitude":  32.808851329741664
+                         "longitude":  32.808851329741664,
+                         "telefon2":  "0312 211 23 03"
                      },
                      {
                          "isim":  "DHMİ Havacılık Akademisi Ankara Esenboğa Eğitim Tesisi",
@@ -26204,7 +26241,8 @@
                          "adres":  "Menekşe-2 Sk. No:22, Kızılay, Ankara",
                          "telefon":  "0 312 219 75 60",
                          "latitude":  39.92153167850578,
-                         "longitude":  32.85067450360527
+                         "longitude":  32.85067450360527,
+                         "telefon2":  "0312 418 85 01"
                      },
                      {
                          "isim":  "DSİ 5. Bölge Misafirhanesi Eskişehir Yolu",
@@ -26222,7 +26260,8 @@
                          "adres":  "Menekşe-2 Sk. No:22, Kızılay, Ankara",
                          "telefon":  "(0312) 418 85 01",
                          "latitude":  39.920454452703254,
-                         "longitude":  32.823157498536794
+                         "longitude":  32.823157498536794,
+                         "telefon2":  "0312 222 49 80"
                      },
                      {
                          "isim":  "Eti Maden İşletmeleri Misafirhanesi",
@@ -26231,7 +26270,8 @@
                          "adres":  "Anafartalar Cd No:86, Anafartalar, 06050 Altındağ, Ankara",
                          "telefon":  "(0312) 294 24 95",
                          "latitude":  39.935711428196086,
-                         "longitude":  32.86156362285418
+                         "longitude":  32.86156362285418,
+                         "telefon2":  "0312 310 49 85"
                      },
                      {
                          "isim":  "Etiler Orduevi Müdürlüğü",
@@ -26271,7 +26311,8 @@
                          "adres":  "Mustafa Kemal Mahallesi, 2154 Sokak No:6, Çankaya, Ankara",
                          "telefon":  "(0312) 551 58 00",
                          "latitude":  39.91153141295116,
-                         "longitude":  32.77972204957408
+                         "longitude":  32.77972204957408,
+                         "telefon2":  "0312 551 58 01"
                      },
                      {
                          "isim":  "GEST SOSYAL TESİSLERİ",
@@ -26280,7 +26321,8 @@
                          "adres":  null,
                          "telefon":  "03125107762",
                          "latitude":  39.93663411205764,
-                         "longitude":  32.72436093685506
+                         "longitude":  32.72436093685506,
+                         "telefon2":  "0312 278 43 04"
                      },
                      {
                          "isim":  "Gölbaşı Öğretmenevi",
@@ -26289,7 +26331,8 @@
                          "adres":  "Sahil Caddesi, PTT yanı, Konya Yolu dönemeci, Gölbaşı, Ankara",
                          "telefon":  "(0312) 484 72 74",
                          "latitude":  39.7913850547107,
-                         "longitude":  32.803852710031855
+                         "longitude":  32.803852710031855,
+                         "telefon2":  "0312 484 81 20"
                      },
                      {
                          "isim":  "HAKİK Hava Kuvvetleri Misafirhanesi",
@@ -26326,7 +26369,8 @@
                          "adres":  "Kıbrıs Caddesi, Taşkent Sokak No:25, Kurtuluş, Çankaya, Ankara",
                          "telefon":  "(0312) 431 34 11",
                          "latitude":  39.92760619669434,
-                         "longitude":  32.870074735029114
+                         "longitude":  32.870074735029114,
+                         "telefon2":  "0312 431 34 12"
                      },
                      {
                          "isim":  "İller Bankası Misafirhanesi",
@@ -26335,7 +26379,8 @@
                          "adres":  "Çamlıca Mahallesi, Anadolu Bulvarı, İller Bankası Ek Tesisler, Macunköy, Yenimahalle, Ankara",
                          "telefon":  "03125088494",
                          "latitude":  39.95456608058935,
-                         "longitude":  32.7712630535439
+                         "longitude":  32.7712630535439,
+                         "telefon2":  "0312 508 84 02"
                      },
                      {
                          "isim":  "Jandarma Misafirhanesi Güvercinlik",
@@ -26405,7 +26450,8 @@
                          "adres":  "Kalaba Mahallesi, Haliç Sokak No:4, Keçiören, Ankara",
                          "telefon":  "03123022742",
                          "latitude":  39.972080836354934,
-                         "longitude":  32.862306851835186
+                         "longitude":  32.862306851835186,
+                         "telefon2":  "0312 302 23 28"
                      },
                      {
                          "isim":  "Mogan Mesleki Uygulama Oteli ",
@@ -26432,7 +26478,8 @@
                          "adres":  "ODTÜ Üniversiteler Mah. Dumlupınar Blv. No:1, 06800 Çankaya, Ankara",
                          "telefon":  "(0312) 210 28 92",
                          "latitude":  39.888488786632685,
-                         "longitude":  32.768165107197504
+                         "longitude":  32.768165107197504,
+                         "telefon2":  "0312 210 28 90"
                      },
                      {
                          "isim":  "Öğretmenevi – Başkent",
@@ -26441,7 +26488,8 @@
                          "adres":  "Konya Yolu, Teknik Okullar Yanı, Beştepe, Çankaya, Ankara",
                          "telefon":  "(0312) 212 96 40",
                          "latitude":  39.93420663200099,
-                         "longitude":  32.818729196011475
+                         "longitude":  32.818729196011475,
+                         "telefon2":  "0312 212 96 41"
                      },
                      {
                          "isim":  "Orman Genel Müdürlüğü Misafirhanesi",
@@ -26450,7 +26498,8 @@
                          "adres":  "Orman Genel Müdürlüğü Misafirhanesi, Beştepe, Çankaya, Ankara",
                          "telefon":  "03122963401",
                          "latitude":  39.917366458606445,
-                         "longitude":  32.80314667696911
+                         "longitude":  32.80314667696911,
+                         "telefon2":  "0312 296 40 00"
                      },
                      {
                          "isim":  "Petrol İş Misafirhanesi",
@@ -26488,7 +26537,8 @@
                          "adres":  "Işınlar Mah. Eşref Bitlis Cad. No:8, Yenimahalle, Ankara",
                          "telefon":  "(0312) 312 55 36",
                          "latitude":  39.935473678500195,
-                         "longitude":  32.8616724839103
+                         "longitude":  32.8616724839103,
+                         "telefon2":  "0312 560 62 34"
                      },
                      {
                          "isim":  "SGK Balgat Eğitim Tesisi",
@@ -26497,7 +26547,8 @@
                          "adres":  "Ehlibeyt Mah. Cevizlidere Cad. No:9, Balgat, Ankara",
                          "telefon":  "(0312) 473 89 41",
                          "latitude":  39.89380074464925,
-                         "longitude":  32.820548797858805
+                         "longitude":  32.820548797858805,
+                         "telefon2":  "0312 473 89 40"
                      },
                      {
                          "isim":  "SGK Fevzi Çakmak Misafirhanesi",
@@ -26533,7 +26584,8 @@
                          "adres":  "Menekşe-2 Sk. No:22, Kızılay, Ankara",
                          "telefon":  "(0312) 418 85 01",
                          "latitude":  39.9239333614285,
-                         "longitude":  32.85046426931405
+                         "longitude":  32.85046426931405,
+                         "telefon2":  "0312 230 36 68"
                      },
                      {
                          "isim":  "T.C. Karayolları Genel Müdürlüğü Misafirhanesi",
@@ -26542,7 +26594,8 @@
                          "adres":  "Karayolları Genel Müdürlüğü Misafirhanesi, Yücetepe, Çankaya, Ankara",
                          "telefon":  "03124498503",
                          "latitude":  39.95394504980963,
-                         "longitude":  32.80008094375684
+                         "longitude":  32.80008094375684,
+                         "telefon2":  "0312 415 89 00"
                      },
                      {
                          "isim":  "T.C. Maliye Bakanlığı Ankara Konukevi",
@@ -26551,7 +26604,8 @@
                          "adres":  "Çankırı Caddesi No:36, Ulus, Ankara",
                          "telefon":  "(0312) 309 46 62",
                          "latitude":  39.953164646471606,
-                         "longitude":  32.85357314762748
+                         "longitude":  32.85357314762748,
+                         "telefon2":  "0312 309 46 67"
                      },
                      {
                          "isim":  "Takav Sosyal Tesisleri",
@@ -26560,7 +26614,8 @@
                          "adres":  "Taşkent Cad. No:56, Bahçelievler, Çankaya, Ankara",
                          "telefon":  "(0312) 222 56 66",
                          "latitude":  39.92721975262993,
-                         "longitude":  32.829420896010966
+                         "longitude":  32.829420896010966,
+                         "telefon2":  "0312 222 56 67"
                      },
                      {
                          "isim":  "Tandoğan Orduevi Müdürlüğü Astsubay Misafirhanesi",
@@ -26580,7 +26635,8 @@
                          "adres":  "Menekşe-2 Sk. No:22, Kızılay, Ankara",
                          "telefon":  "(0312) 418 85 01",
                          "latitude":  39.91272840561543,
-                         "longitude":  32.82565210000254
+                         "longitude":  32.82565210000254,
+                         "telefon2":  "0312 203 87 18"
                      },
                      {
                          "isim":  "TEİAŞ Enerji Misafirhanesi Balgat",
@@ -26599,7 +26655,8 @@
                          "adres":  "Ön Cebeci, İncesu Cd. No:5, 06590 Çankaya/Ankara",
                          "telefon":  "03124304750",
                          "latitude":  39.922459293366465,
-                         "longitude":  32.8637189693115
+                         "longitude":  32.8637189693115,
+                         "telefon2":  "0312 430 47 51"
                      },
                      {
                          "isim":  "Tez-Koop-İş Sendikası Konukevi",
@@ -26636,7 +26693,8 @@
                          "adres":  "Ziya Gökalp Cd., Dr. Mediha Eldem Sok. No:35, Kızılay, Çankaya, Ankara",
                          "telefon":  "(0312) 431 44 00",
                          "latitude":  39.921486831778516,
-                         "longitude":  32.85964041598231
+                         "longitude":  32.85964041598231,
+                         "telefon2":  "0312 431 44 88"
                      },
                      {
                          "isim":  "Ziraat Bankası Eğitim Misafirhanesi",
@@ -26672,7 +26730,8 @@
                          "adres":  "Adrasan Mahallesi, Deniz Cd., 07350 Kumluca/Antalya",
                          "telefon":  "(0242) 883 13 30",
                          "latitude":  36.30441475764584,
-                         "longitude":  30.459333082339775
+                         "longitude":  30.459333082339775,
+                         "telefon2":  "0242 883 13 31"
                      },
                      {
                          "isim":  "Akdeniz Üniversitesi Sosyal Tesisler",
@@ -26681,7 +26740,8 @@
                          "adres":  "Pınarbaşı Mahallesi, Dumlupınar Bulv., 07058 Konyaaltı/Antalya",
                          "telefon":  "(0242) 227 44 74",
                          "latitude":  36.89227245008057,
-                         "longitude":  30.661722341888428
+                         "longitude":  30.661722341888428,
+                         "telefon2":  "0242 310 20 03"
                      },
                      {
                          "isim":  "Akseki Ögretmenevi",
@@ -26699,7 +26759,8 @@
                          "adres":  "Kızlar Pınarı Mah. Meteoroloji Sok. 3, Alanya, Antalya",
                          "telefon":  "(0242) 513 44 14",
                          "latitude":  36.5506201792583,
-                         "longitude":  31.980226751666223
+                         "longitude":  31.980226751666223,
+                         "telefon2":  "0242 513 89 53"
                      },
                      {
                          "isim":  "Alanya Ögretmen Evi ve Akşam Sanat Okulu",
@@ -26727,7 +26788,8 @@
                          "adres":  "Deniz Mahallesi, Konyaaltı Cd. 21-5, 07050 Muratpaşa/Antalya",
                          "telefon":  "(0242) 243 10 82",
                          "latitude":  36.88525928063408,
-                         "longitude":  30.693404911202848
+                         "longitude":  30.693404911202848,
+                         "telefon2":  "0242 331 16 16"
                      },
                      {
                          "isim":  "Antalya Gıda Tarım Ve Hayvancılık İl Müdürlüğü Misafirhanesi",
@@ -26745,7 +26807,8 @@
                          "adres":  "Antalya Havalimanı yerleşkesi, Antalya",
                          "telefon":  "",
                          "latitude":  36.8987,
-                         "longitude":  30.8005
+                         "longitude":  30.8005,
+                         "telefon2":  "0242 330 30 30"
                      },
                      {
                          "isim":  "Antalya Karayolları 13. Bölge Müdürlüğü Eğitim ve Dinlenme Tesisi",
@@ -26800,7 +26863,8 @@
                          "adres":  "Varlık Mahallesi, Piri Reis Cad. No:104, 07050 Muratpaşa/Antalya",
                          "telefon":  "08502470155",
                          "latitude":  36.88747297540844,
-                         "longitude":  30.682402095860493
+                         "longitude":  30.682402095860493,
+                         "telefon2":  "0505 318 07 35"
                      },
                      {
                          "isim":  "Antalya Sayıştay Başkanlığı Eğitim ve Dinlenme Tesisleri",
@@ -26809,7 +26873,8 @@
                          "adres":  "Çenger Mahallesi, 07600 Manavgat/Antalya",
                          "telefon":  "(0242) 766 42 11",
                          "latitude":  36.67823285899924,
-                         "longitude":  31.62640075537132
+                         "longitude":  31.62640075537132,
+                         "telefon2":  "0242 766 42 10"
                      },
                      {
                          "isim":  "Antalya TEİAŞ Misafirhane",
@@ -26827,7 +26892,8 @@
                          "adres":  "Merkez Özlü mah., Tesisler Cad. No:422, 07100 Aksu/Antalya",
                          "telefon":  "(0242) 431 22 40",
                          "latitude":  36.855196712618834,
-                         "longitude":  30.902800355379714
+                         "longitude":  30.902800355379714,
+                         "telefon2":  "0501 729 73 03"
                      },
                      {
                          "isim":  "Demre Ögretmen Evi ve Akşam Sanat Okulu",
@@ -26845,7 +26911,8 @@
                          "adres":  "Aydınevler Mah. Oymapınar Cad. Manavgat, Antalya",
                          "telefon":  "0242 746 1286",
                          "latitude":  36.708471766146,
-                         "longitude":  31.575902752344767
+                         "longitude":  31.575902752344767,
+                         "telefon2":  "0242 748 20 43"
                      },
                      {
                          "isim":  "Elmalı Ögretmenevi",
@@ -26899,7 +26966,8 @@
                          "adres":  "Dutlubahçe Mah. 760 Sok. No:37 Bostanlar Apt. Kat:1 No:2, Muratpaşa/ANTALYA",
                          "telefon":  "02423215545",
                          "latitude":  36.88553983065215,
-                         "longitude":  30.726820595860367
+                         "longitude":  30.726820595860367,
+                         "telefon2":  "0242 321 55 46"
                      },
                      {
                          "isim":  "Karpuzkaldıran Özel Eğitim Merkezi Komutanlığı",
@@ -26944,7 +27012,8 @@
                          "adres":  "Karşıyaka Mah. Hamam Sok. No:4, Kumluca/ANTALYA",
                          "telefon":  "(0242) 887 59 55",
                          "latitude":  36.36573302076696,
-                         "longitude":  30.288521607479293
+                         "longitude":  30.288521607479293,
+                         "telefon2":  "0242 887 59 05"
                      },
                      {
                          "isim":  "Serik Öğretmenevi",
@@ -26998,7 +27067,8 @@
                          "adres":  "Ardahan Üniversitesi Yenisey Kampüsü, Çamlıçatak Mevkii, Ardahan 75000",
                          "telefon":  "+90 478 211 75 55",
                          "latitude":  41.13518401825349,
-                         "longitude":  42.78027190347175
+                         "longitude":  42.78027190347175,
+                         "telefon2":  "0552 770 78 75"
                      },
                      {
                          "isim":  "Çıldır Kışla Gazino Müdürlüğü",
@@ -27016,7 +27086,8 @@
                          "adres":  "Aşık Şenlik Caddesi No:3, Yeni Mahalle, Çıldır, Ardahan",
                          "telefon":  "(0478) 311 24 88",
                          "latitude":  41.12207611582222,
-                         "longitude":  43.137996869080105
+                         "longitude":  43.137996869080105,
+                         "telefon2":  "0478 311 22 50"
                      },
                      {
                          "isim":  "Göle Öğretmenevi",
@@ -27025,7 +27096,8 @@
                          "adres":  "Kubilay Bey Mahallesi, Kars Caddesi No:90/A, Göle, Ardahan",
                          "telefon":  "(0478) 211 27 50",
                          "latitude":  40.793245989196926,
-                         "longitude":  42.60910236722027
+                         "longitude":  42.60910236722027,
+                         "telefon2":  "0478 411 24 08"
                      },
                      {
                          "isim":  "Hanak Öğretmenevi",
@@ -27079,7 +27151,8 @@
                          "adres":  "Çarşı Mah. Hürriyet Cad. 34-1, Artvin, Turkey",
                          "telefon":  "0 466 212 60 20",
                          "latitude":  41.18193714158685,
-                         "longitude":  41.81995524025453
+                         "longitude":  41.81995524025453,
+                         "telefon2":  "0466 212 62 87"
                      },
                      {
                          "isim":  "Artvin Merkez Öğretmenevi",
@@ -27088,7 +27161,8 @@
                          "adres":  "Çarşı Mahallesi, Öğretmen Süleyman Yurttaş Sokak No:2, Artvin",
                          "telefon":  "(0466) 212 36 35",
                          "latitude":  41.17974502210332,
-                         "longitude":  41.8169780653912
+                         "longitude":  41.8169780653912,
+                         "telefon2":  "0505 918 26 65"
                      },
                      {
                          "isim":  "Artvin Polisevi",
@@ -27142,7 +27216,8 @@
                          "adres":  "Adnan Menderes Üniversitesi Merkez Kampüs, Kepez Mevkii, Aydın",
                          "telefon":  "05359766119",
                          "latitude":  37.851377887220856,
-                         "longitude":  27.85553549878589
+                         "longitude":  27.85553549878589,
+                         "telefon2":  "0256 212 80 84"
                      },
                      {
                          "isim":  "Aydın Defterdarlığı Maliye Misafirhanesi",
@@ -27196,7 +27271,8 @@
                          "adres":  "Güzelhisar Mahallesi, Albay Şefik Caddesi, Emniyet Müdürlüğü yanı, Aydın",
                          "telefon":  "0 505 318 09 40",
                          "latitude":  37.840955899746575,
-                         "longitude":  27.849983351728316
+                         "longitude":  27.849983351728316,
+                         "telefon2":  "0256 214 41 40"
                      },
                      {
                          "isim":  "Aydın Polisevi Didim Ek Tesisi",
@@ -27205,7 +27281,8 @@
                          "adres":  "Altınkum Mahallesi, Yalı Caddesi No:8, Didim, Aydın",
                          "telefon":  "(0256) 813 17 17",
                          "latitude":  37.357115751367,
-                         "longitude":  27.281788673402776
+                         "longitude":  27.281788673402776,
+                         "telefon2":  "0256 835 38 35"
                      },
                      {
                          "isim":  "Aydın Sabancı Koçarlı Öğretmenevi",
@@ -27250,7 +27327,8 @@
                          "adres":  "Camii Kebir Mahallesi, Lozan Caddesi No:20/A, Germencik, Aydın",
                          "telefon":  "02562252681",
                          "latitude":  37.872260841385476,
-                         "longitude":  27.60183885940113
+                         "longitude":  27.60183885940113,
+                         "telefon2":  "0256 563 19 25"
                      },
                      {
                          "isim":  "Kuşadası Öğretmenevi",
@@ -27268,7 +27346,8 @@
                          "adres":  "Yakuppaşa Mahallesi, Prof. Hazım Atıf Caddesi No:12, Kuyucak, Aydın",
                          "telefon":  "(0256) 371 24 11",
                          "latitude":  37.91451880772215,
-                         "longitude":  28.459499495910123
+                         "longitude":  28.459499495910123,
+                         "telefon2":  "0256 371 42 60"
                      },
                      {
                          "isim":  "Nazilli Öğretmenevi",
@@ -27313,7 +27392,8 @@
                          "adres":  "ALİ ÇETİNKAYA MAH.15 EYLÜL CAD.NO:17 AYVALIK/BALIKESİR",
                          "telefon":  "0266 244 19 60",
                          "latitude":  39.335560128374716,
-                         "longitude":  26.70542419598089
+                         "longitude":  26.70542419598089,
+                         "telefon2":  "0266 312 58 64"
                      },
                      {
                          "isim":  "Ayvalık Öğretmenevi",
@@ -27331,7 +27411,8 @@
                          "adres":  "Küçükköy Mah. Sarımsaklı Bulvarı 4. Sk. No:4, Ayvalık/Balıkesir (Ayvalık Polis Moral Eğitim Merkezi)",
                          "telefon":  "(0266) 324 60 09 / 0505 318 10 40",
                          "latitude":  39.26825189522491,
-                         "longitude":  26.6748965383062
+                         "longitude":  26.6748965383062,
+                         "telefon2":  "0266 324 60 10"
                      },
                      {
                          "isim":  "Balıkesir Koca Seyit Havalimanı Misafirhanesi",
@@ -27340,7 +27421,8 @@
                          "adres":  "Koca Seyit Havalimanı, Edremit / Balıkesir",
                          "telefon":  "",
                          "latitude":  39.5546,
-                         "longitude":  27.0138
+                         "longitude":  27.0138,
+                         "telefon2":  "0266 376 13 00"
                      },
                      {
                          "isim":  "Balıkesir Maliye Defterdarlık Misafirhanesi",
@@ -27358,7 +27440,8 @@
                          "adres":  "Balıkesir Merkez Havalimanı yerleşkesi, Balıkesir",
                          "telefon":  "",
                          "latitude":  39.6193,
-                         "longitude":  27.926
+                         "longitude":  27.926,
+                         "telefon2":  "0266 294 75 10"
                      },
                      {
                          "isim":  "Balıkesir Merkez Öğretmenevi",
@@ -27385,7 +27468,8 @@
                          "adres":  "Paşaalanı Mahallesi. Gaffar Okan Caddesi. No: 14/1 (Bursa Yolu Yaylada Alışveriş Merkezi Karşısı). Merkez – BALIKESİR",
                          "telefon":  "(0266) 246 45 10",
                          "latitude":  39.659012512588305,
-                         "longitude":  27.905641760623066
+                         "longitude":  27.905641760623066,
+                         "telefon2":  "0505 318 10 20"
                      },
                      {
                          "isim":  "Bandırma Askeri Gazinosu",
@@ -27421,7 +27505,8 @@
                          "adres":  "Ören Mah. Örentepe Mevkii 10700 Burhaniye / Balıkesir",
                          "telefon":  "0 266 416 2128",
                          "latitude":  39.50090550085775,
-                         "longitude":  26.94939498434567
+                         "longitude":  26.94939498434567,
+                         "telefon2":  "0541 811 10 63"
                      },
                      {
                          "isim":  "Burhaniye Kışla Askeri Gazino Müdürlüğü",
@@ -27457,7 +27542,8 @@
                          "adres":  "İzmir Yolu 6. Km. Çayırhisar BALIKESİR",
                          "telefon":  "0 266 241 72 10",
                          "latitude":  39.65488621558511,
-                         "longitude":  27.900423724832752
+                         "longitude":  27.900423724832752,
+                         "telefon2":  "0266 283 01 13"
                      },
                      {
                          "isim":  "Dursunbey Öğretmenevi",
@@ -27466,7 +27552,8 @@
                          "adres":  "Bozyokuş Mahallesi. Cumhuriyet Caddesi. No:6. Dursunbey – BALIKESİR",
                          "telefon":  "(0266) 662 17 68",
                          "latitude":  39.58302939028421,
-                         "longitude":  28.625653165308357
+                         "longitude":  28.625653165308357,
+                         "telefon2":  "0266 662 16 19"
                      },
                      {
                          "isim":  "Edremit Altınoluk Öğretmenevi",
@@ -27475,7 +27562,8 @@
                          "adres":  "İskele Mahallesi. Atatürk Caddesi. No:23. Altınoluk, Edremit – BALIKESİR",
                          "telefon":  "0266 396 11 19",
                          "latitude":  39.568031482283594,
-                         "longitude":  26.730863009485706
+                         "longitude":  26.730863009485706,
+                         "telefon2":  "0266 395 14 44"
                      },
                      {
                          "isim":  "Edremit Askeri Gazinosu",
@@ -27520,7 +27608,8 @@
                          "adres":  "Karşıyaka Mahallesi Biga Cad. No:4 Gönen-BALIKESİR",
                          "telefon":  "02667623585",
                          "latitude":  40.103588397510364,
-                         "longitude":  27.655593953785548
+                         "longitude":  27.655593953785548,
+                         "telefon2":  "0266 772 57 07"
                      },
                      {
                          "isim":  "Gönen Öğretmenevi",
@@ -27610,7 +27699,8 @@
                          "adres":  "Kaleşah Mah. Amasra Bartın",
                          "telefon":  "03783153415",
                          "latitude":  41.74481123101729,
-                         "longitude":  32.38664577878524
+                         "longitude":  32.38664577878524,
+                         "telefon2":  "0378 315 33 84"
                      },
                      {
                          "isim":  "Bartın Deniz Komutanlığı Askeri Gazino",
@@ -27637,7 +27727,8 @@
                          "adres":  "Şiremirçavuş mah.no:47",
                          "telefon":  "03782272469",
                          "latitude":  41.61444765315709,
-                         "longitude":  32.32301259609935
+                         "longitude":  32.32301259609935,
+                         "telefon2":  "0505 318 74 05"
                      },
                      {
                          "isim":  "Hacettepe Üniversitesi Araştırma Merkezi Misafirhanesi",
@@ -27646,7 +27737,8 @@
                          "adres":  "İnkumu iskele mah.",
                          "telefon":  "(0378) 238 6018",
                          "latitude":  41.66610626705385,
-                         "longitude":  32.224461284458535
+                         "longitude":  32.224461284458535,
+                         "telefon2":  "0312 305 12 10"
                      },
                      {
                          "isim":  "Hava Kuvvetleri Bartın Kaçma Kurtulma Eğitim",
@@ -27673,7 +27765,8 @@
                          "adres":  "Aladağ mah.kayalar mevki no:116 bartın",
                          "telefon":  "(0378) 227 1914",
                          "latitude":  41.62211085627324,
-                         "longitude":  32.30895709425027
+                         "longitude":  32.30895709425027,
+                         "telefon2":  "0378 228 69 31"
                      },
                      {
                          "isim":  "Merkez Bartın Öğretmenevi",
@@ -27691,7 +27784,8 @@
                          "adres":  "Tuna mah. Safranbolu cad.no:192",
                          "telefon":  "0378 227 02 23",
                          "latitude":  41.62437269089003,
-                         "longitude":  32.35861575562065
+                         "longitude":  32.35861575562065,
+                         "telefon2":  "0378 227 70 29"
                      },
                      {
                          "isim":  "Ulus Öğretmenevi",
@@ -27736,7 +27830,8 @@
                          "adres":  "Kültür Mahallesi. Adalet Caddesi. Emniyet Müdürlüğü Bahçesi. BATMAN",
                          "telefon":  "0 505 318 72 41",
                          "latitude":  37.90162885326624,
-                         "longitude":  41.130144695909486
+                         "longitude":  41.130144695909486,
+                         "telefon2":  "0488 214 30 68"
                      },
                      {
                          "isim":  "Batman Tarım İl Müdürlüğü Misafirhanesi",
@@ -27781,7 +27876,8 @@
                          "adres":  "Vali Haluk İmga Caddesi. Sason – BATMAN",
                          "telefon":  "(0488) 461 24 11",
                          "latitude":  38.33401696596088,
-                         "longitude":  41.42027535147903
+                         "longitude":  41.42027535147903,
+                         "telefon2":  "0506 850 63 48"
                      },
                      {
                          "isim":  "Tüpraş Batman Rafinerisi Sosyal Tesisleri",
@@ -27826,7 +27922,8 @@
                          "adres":  "Şeyh Hayran Mahallesi. Cumhuriyet Caddesi. No: 18. BAYBURT",
                          "telefon":  "(0458) 211 71 85",
                          "latitude":  40.259762907395675,
-                         "longitude":  40.226665553699476
+                         "longitude":  40.226665553699476,
+                         "telefon2":  "0505 318 69 20"
                      },
                      {
                          "isim":  "Bayburt Üniversitesi Uygulama Oteli",
@@ -27862,7 +27959,8 @@
                          "adres":  "Hürriyet Mahallesi. İstanbul Eskişehir Asfaltı. No:72/1 . BİLECİK",
                          "telefon":  "(0228) 212 80 53",
                          "latitude":  40.16569956181049,
-                         "longitude":  29.97765295184517
+                         "longitude":  29.97765295184517,
+                         "telefon2":  "0505 318 11 25"
                      },
                      {
                          "isim":  "Bozüyük Öğretmenevi",
@@ -27908,7 +28006,8 @@
                          "adres":  "Bilecik Şeyh Edebali Üniversitesi Rektörlüğü Pelitözü Gölpark Misafirhanesi Pelitözü-BİLECİK",
                          "telefon":  "0228 214 19 19",
                          "latitude":  40.16389605274724,
-                         "longitude":  29.94379839602324
+                         "longitude":  29.94379839602324,
+                         "telefon2":  "0228 214 10 92"
                      },
                      {
                          "isim":  "Yenipazar Öğretmenevi",
@@ -27935,7 +28034,8 @@
                          "adres":  "Bingöl Havalimanı yerleşkesi, Bingöl",
                          "telefon":  "",
                          "latitude":  38.8611,
-                         "longitude":  40.5956
+                         "longitude":  40.5956,
+                         "telefon2":  "0426 215 00 67"
                      },
                      {
                          "isim":  "Bingöl İl Jandarma Gazinosu",
@@ -27953,7 +28053,8 @@
                          "adres":  "İnönü Mahallesi. Kültür Caddesi. No: 26. Merkez – BİNGÖL",
                          "telefon":  "0 (426) 213 19 20",
                          "latitude":  38.88590405189852,
-                         "longitude":  40.501887167122554
+                         "longitude":  40.501887167122554,
+                         "telefon2":  "0505 318 12 30"
                      },
                      {
                          "isim":  "Bingöl Üniversitesi Konukevi",
@@ -27962,7 +28063,8 @@
                          "adres":  "Bingöl Üniversitesi Kampüs Karşısı Merkez/BİNGÖL",
                          "telefon":  "0426 216 01 13",
                          "latitude":  38.89754457066032,
-                         "longitude":  40.494166811301284
+                         "longitude":  40.494166811301284,
+                         "telefon2":  "0426 216 01 12"
                      },
                      {
                          "isim":  "Bingöl Üniversitesi Termal Kaplıca Tesisleri",
@@ -27971,7 +28073,8 @@
                          "adres":  "Ilıcalar Bahçelievler Mah. Erzurum Karayolu 20. Km, Merkez/BİNGÖL",
                          "telefon":  "0426 252 50 04",
                          "latitude":  38.98809257881091,
-                         "longitude":  40.67275885363453
+                         "longitude":  40.67275885363453,
+                         "telefon2":  "0426 252 50 09"
                      },
                      {
                          "isim":  "Genç Öğretmenevi",
@@ -27980,7 +28083,8 @@
                          "adres":  "Kültür Mahallesi. Cumhuriyet Caddesi. No:1.  Genç – BİNGÖL",
                          "telefon":  "0 426 661 20 04",
                          "latitude":  38.748549285528895,
-                         "longitude":  40.552242165266264
+                         "longitude":  40.552242165266264,
+                         "telefon2":  "0426 411 22 08"
                      },
                      {
                          "isim":  "Kiğı Öğretmenevi",
@@ -28007,7 +28111,8 @@
                          "adres":  "Erkizan Mahallesi. Sahil Yolu. No:63. Ahlat – BİTLİS",
                          "telefon":  "04344126049",
                          "latitude":  38.75278397827523,
-                         "longitude":  42.49934596923876
+                         "longitude":  42.49934596923876,
+                         "telefon2":  "0434 412 44 36"
                      },
                      {
                          "isim":  "Bitlis Eren Üniversitesi Yahya Eren Konukevi",
@@ -28016,7 +28121,8 @@
                          "adres":  "Rahva Yerleşkesi Beş Minare Mah. Ahmet Eren Bulvarı PK:13000 Merkez/Bitlis",
                          "telefon":  "05411898644",
                          "latitude":  38.47731576044057,
-                         "longitude":  42.16231852477346
+                         "longitude":  42.16231852477346,
+                         "telefon2":  "0434 222 00 00"
                      },
                      {
                          "isim":  "Bitlis İl Jandarma Askeri Gazinosu",
@@ -28034,7 +28140,8 @@
                          "adres":  "Atatürk Mahallesi. Gökmeydan Semti. BİTLİS",
                          "telefon":  "05524564113",
                          "latitude":  38.44925971733741,
-                         "longitude":  42.141541011278974
+                         "longitude":  42.141541011278974,
+                         "telefon2":  "0434 226 77 10"
                      },
                      {
                          "isim":  "Bitlis Polisevi",
@@ -28043,7 +28150,8 @@
                          "adres":  "Feyzellah Ensari Caddesi. BİTLİS",
                          "telefon":  "(0434) 226 55 00",
                          "latitude":  38.41527510522427,
-                         "longitude":  42.119347107578434
+                         "longitude":  42.119347107578434,
+                         "telefon2":  "0434 226 55 07"
                      },
                      {
                          "isim":  "Güroymak Öğretmenevi",
@@ -28097,7 +28205,8 @@
                          "adres":  "Aladağ Mevkii, Merkez Bolu",
                          "telefon":  "0374 215 00 00",
                          "latitude":  40.60131336489956,
-                         "longitude":  31.654467773016375
+                         "longitude":  31.654467773016375,
+                         "telefon2":  "0374 238 12 41"
                      },
                      {
                          "isim":  "Bolu Abant İzzet Baysal Uygulama Oteli Bolu",
@@ -28142,7 +28251,8 @@
                          "adres":  "Sağlık Mahallesi. Atatürk Orman Parkı Karşısı. D-100 Karayolu yanı. BOLU",
                          "telefon":  "03742551514",
                          "latitude":  40.73940864060919,
-                         "longitude":  31.612696751874957
+                         "longitude":  31.612696751874957,
+                         "telefon2":  "0374 217 53 93"
                      },
                      {
                          "isim":  "Bolu Orman İşletmesi Misafirhanesi",
@@ -28160,7 +28270,8 @@
                          "adres":  "D-100 Karayolu üzeri, Boludağı mevkii, Yeşilköy Köyü, Otel Sokak No:49, Bolu",
                          "telefon":  "(0374) 225 22 22",
                          "latitude":  40.73562685123897,
-                         "longitude":  31.426779011395546
+                         "longitude":  31.426779011395546,
+                         "telefon2":  "0374 225 21 00"
                      },
                      {
                          "isim":  "Dörtdivan Öğretmenevi",
@@ -28224,7 +28335,8 @@
                          "adres":  "Bahçelievler Mahallesi. Atatürk Caddesi. No:29. BURDUR",
                          "telefon":  "(0248) 233 36 34",
                          "latitude":  37.717914569941904,
-                         "longitude":  30.27611073822921
+                         "longitude":  30.27611073822921,
+                         "telefon2":  "0248 502 02 15"
                      },
                      {
                          "isim":  "Burdur Polisevi",
@@ -28233,7 +28345,8 @@
                          "adres":  "Burç Mahallesi. Nurcami Sokak. No:1. BURDUR",
                          "telefon":  "(0248) 233 71 31",
                          "latitude":  37.717694249120854,
-                         "longitude":  30.281540995900436
+                         "longitude":  30.281540995900436,
+                         "telefon2":  "0505 318 15 42"
                      },
                      {
                          "isim":  "Burdur Şeker Fabrikası Misafirhanesi",
@@ -28260,7 +28373,8 @@
                          "adres":  "Hocaalizade Mahallesi. Setbaşı. Hocaalizade Caddesi. Atatürk İlköğretim Okulu Yanı. Osmangazi – BURSA",
                          "telefon":  "(0224) 224 73 40",
                          "latitude":  40.180241309329936,
-                         "longitude":  29.068137253695355
+                         "longitude":  29.068137253695355,
+                         "telefon2":  "0224 224 73 41"
                      },
                      {
                          "isim":  "Bursa Gıda ve Yem Kontrol Enstitüsü Misafirhanesi",
@@ -28278,7 +28392,8 @@
                          "adres":  "Ömerbey Mahallesi. Orta İstasyon Caddesi. Mudanya – BURSA",
                          "telefon":  "(0224) 544 17 39",
                          "latitude":  40.37215014290162,
-                         "longitude":  28.891188197883483
+                         "longitude":  28.891188197883483,
+                         "telefon2":  "0224 544 13 91"
                      },
                      {
                          "isim":  "Bursa Hakim Evi",
@@ -28314,7 +28429,8 @@
                          "adres":  "Drazali Mahallesi. İznik – BURSA",
                          "telefon":  "(0224) 757 14 98",
                          "latitude":  40.40606737741144,
-                         "longitude":  29.70034011137833
+                         "longitude":  29.70034011137833,
+                         "telefon2":  "0224 757 13 87"
                      },
                      {
                          "isim":  "Bursa Karacabey Öğretmenevi",
@@ -28332,7 +28448,8 @@
                          "adres":  "152 Evler Mahallesi. Ankara Caddesi. No: 286. Yıldırım – BURSA",
                          "telefon":  "0 224 360 70 00",
                          "latitude":  40.19121848161,
-                         "longitude":  29.100820531228837
+                         "longitude":  29.100820531228837,
+                         "telefon2":  "0224 281 60 00"
                      },
                      {
                          "isim":  "Bursa Kestel Öğretmenevi",
@@ -28350,7 +28467,8 @@
                          "adres":  "Şehreküstü Mah. 18. Okul Sk. No:4, Osmangazi/Bursa",
                          "telefon":  "(0224) 224 21 62",
                          "latitude":  40.18769909040595,
-                         "longitude":  29.05995624020263
+                         "longitude":  29.05995624020263,
+                         "telefon2":  "0530 015 12 30"
                      },
                      {
                          "isim":  "Bursa Mudanya Jandarma Sosyal Tesisleri",
@@ -28368,7 +28486,8 @@
                          "adres":  "Kocanaip Mah. Dr. Ekrem Paksoy Sk. No:16, 16050 Osmangazi/Bursa",
                          "telefon":  "0 224 221 38 25",
                          "latitude":  40.188929259314804,
-                         "longitude":  29.04470768595699
+                         "longitude":  29.04470768595699,
+                         "telefon2":  "0545 679 93 00"
                      },
                      {
                          "isim":  "Bursa Mustafa Kemal Paşa Öğretmenevi",
@@ -28395,7 +28514,8 @@
                          "adres":  "Çekirge Mahallesi. Selvinaz Sokak. No: 11. Çekirge – BURSA",
                          "telefon":  "02242396900",
                          "latitude":  40.199521423471374,
-                         "longitude":  29.01659016718939
+                         "longitude":  29.01659016718939,
+                         "telefon2":  "0505 318 16 45"
                      },
                      {
                          "isim":  "Bursa Setbaşı Jandarma Misafirhanesi",
@@ -28422,7 +28542,8 @@
                          "adres":  "Kirazlıyayla. Uludağ – BURSA",
                          "telefon":  "05058994216",
                          "latitude":  40.11259712261271,
-                         "longitude":  29.091557294171064
+                         "longitude":  29.091557294171064,
+                         "telefon2":  "0533 667 33 57"
                      },
                      {
                          "isim":  "Bursa Uludağ Üniversitesi Misafirhanesi",
@@ -28431,7 +28552,8 @@
                          "adres":  "VİDAŞ Kükürtlü Tesisleri. Çekirge Caddesi. İntam karşısı. BURSA",
                          "telefon":  "0 224 294 07 11",
                          "latitude":  40.227518887223845,
-                         "longitude":  28.87080557182752
+                         "longitude":  28.87080557182752,
+                         "telefon2":  "0224 294 07 10"
                      },
                      {
                          "isim":  "İznik Öğretmen Evi Ve Akşam Sanat Okulu",
@@ -28458,7 +28580,8 @@
                          "adres":  "Gaziakdemir Mahallesi. Merinos Caddesi. No:11 (Merinos Atatürk Kongre ve Kültür Merkezi karşısı).  Osmangazi -BURSA",
                          "telefon":  "(0224) 233 94 40",
                          "latitude":  40.19935925555378,
-                         "longitude":  29.048561623011246
+                         "longitude":  29.048561623011246,
+                         "telefon2":  "0224 233 78 22"
                      },
                      {
                          "isim":  "Uludağ Polis Eğitim Ve Kongre Merkezi",
@@ -28467,7 +28590,8 @@
                          "adres":  "Oteller Mevkii. Uludağ – Osmangazi – BURSA",
                          "telefon":  "0 224 285 22 56",
                          "latitude":  40.10687029432567,
-                         "longitude":  29.13466327116522
+                         "longitude":  29.13466327116522,
+                         "telefon2":  "0505 318 16 40"
                      },
                      {
                          "isim":  "Ayvacık Öğretmenevi",
@@ -28494,7 +28618,8 @@
                          "adres":  "Cumhuriyet Mahallesi. Banka Sokak. No:1. Çan – ÇANAKKALE",
                          "telefon":  "0 286 416 30 43",
                          "latitude":  40.0370435848513,
-                         "longitude":  27.047557329113822
+                         "longitude":  27.047557329113822,
+                         "telefon2":  "0286 416 11 71"
                      },
                      {
                          "isim":  "Çanakkale 18 Mart Üniversitesi Dardanos Yerleşkesi ve Uygulama Oteli",
@@ -28503,7 +28628,8 @@
                          "adres":  "Çınarlı Köyü Mahallesi.  Dardanos Yerleşkesi. Eski İzmir Caddesi. Çanakkale",
                          "telefon":  "05305431028",
                          "latitude":  40.07462037504358,
-                         "longitude":  26.358660767043027
+                         "longitude":  26.358660767043027,
+                         "telefon2":  "0286 247 07 18"
                      },
                      {
                          "isim":  "Çanakkale Askeri Gazinosu",
@@ -28530,7 +28656,8 @@
                          "adres":  "Barbaros Mahallesi. Aziziye Caddesi. No:167. Merkez – ÇANAKKALE",
                          "telefon":  "(0286) 213 91 09",
                          "latitude":  40.13704213023276,
-                         "longitude":  26.40461886519429
+                         "longitude":  26.40461886519429,
+                         "telefon2":  "0286 217 57 60"
                      },
                      {
                          "isim":  "Çanakkale Eceabat PTT Misafirhanesi",
@@ -28548,7 +28675,8 @@
                          "adres":  "Güzelyalı Köyü. ÇANAKKALE",
                          "telefon":  "(0286) 232 84 78",
                          "latitude":  40.03671980112817,
-                         "longitude":  26.338294551696467
+                         "longitude":  26.338294551696467,
+                         "telefon2":  "0286 502 00 55"
                      },
                      {
                          "isim":  "Çanakkale Jandarma Özel Eğitim Merkezi",
@@ -28566,7 +28694,8 @@
                          "adres":  "Cumhuriyet Mahallesi. Şehit Asteğmen Özgür Gençoğlu Caddesi. No:7. Kepez – ÇANAKKALE",
                          "telefon":  "(0286) 263 58 88",
                          "latitude":  40.095698659408,
-                         "longitude":  26.388714271165203
+                         "longitude":  26.388714271165203,
+                         "telefon2":  "0286 263 02 09"
                      },
                      {
                          "isim":  "Çanakkale Maliye Güzelyalı Eğitim ve Dinlenme Tesisileri Misafirhanesi",
@@ -28594,7 +28723,8 @@
                          "adres":  "Kemalpaşa Mahallesi. Kayserili Ahmet Paşa Caddesi. (Vapur iskelesine doğru). Anafartalar Oteli Yanı. Merkez – ÇANAKKALE",
                          "telefon":  "0505 318 17 02",
                          "latitude":  40.15076928225373,
-                         "longitude":  26.40342152471978
+                         "longitude":  26.40342152471978,
+                         "telefon2":  "0286 213 80 89"
                      },
                      {
                          "isim":  "Çanakkale Seramik 40.Yıl Sosyal Tesisleri Misafirhanesi",
@@ -28603,7 +28733,8 @@
                          "adres":  "Cumhuriyet Mahallesi. Demirci Sokak. No:1. Çan – Çanakkale",
                          "telefon":  "(0286) 416 17 17",
                          "latitude":  40.029671899503995,
-                         "longitude":  27.045107768892773
+                         "longitude":  27.045107768892773,
+                         "telefon2":  "0549 746 76 40"
                      },
                      {
                          "isim":  "Çanakkale Subay Orduevi",
@@ -28621,7 +28752,8 @@
                          "adres":  "Çınarlı Köyü Mahallesi. Dardanos – ÇANAKKALE",
                          "telefon":  "90 545 467 02 21",
                          "latitude":  40.08779751878685,
-                         "longitude":  26.363749866949348
+                         "longitude":  26.363749866949348,
+                         "telefon2":  "0286 217 22 46"
                      },
                      {
                          "isim":  "Eceabat Öğretmenevi",
@@ -28639,7 +28771,8 @@
                          "adres":  "Seferşah Mahallesi. Zübeyde Hanım Meydanı. Ezine – ÇANAKKALE",
                          "telefon":  "(05551956417)",
                          "latitude":  39.78741122473172,
-                         "longitude":  26.33621065168146
+                         "longitude":  26.33621065168146,
+                         "telefon2":  "0286 618 24 11"
                      },
                      {
                          "isim":  "Gelibolu Hamzakoy Yerel Eğitim Kampı",
@@ -28711,7 +28844,8 @@
                          "adres":  "Yeni Mah. Bademlik Cad. 11 Çankırı Merkez, Çankırı",
                          "telefon":  "0376 212 88 46",
                          "latitude":  40.595842070581355,
-                         "longitude":  33.60833495173053
+                         "longitude":  33.60833495173053,
+                         "telefon2":  "0376 218 95 00"
                      },
                      {
                          "isim":  "Çankırı Öğretmenevi",
@@ -28729,7 +28863,8 @@
                          "adres":  "Alparslan Türkeş Caddesi. ÇANKIRI",
                          "telefon":  "03762121363",
                          "latitude":  40.60074139969511,
-                         "longitude":  33.61624133638654
+                         "longitude":  33.61624133638654,
+                         "telefon2":  "0376 213 22 22"
                      },
                      {
                          "isim":  "DSİ Çankırı Misafirhanesi",
@@ -28774,7 +28909,8 @@
                          "adres":  "Yeni Mahalle. Nevzat Ayaz Caddesi. No:44/1. Sabanözü – ÇANKIRI",
                          "telefon":  "(0376) 518 16 00",
                          "latitude":  40.481910541523426,
-                         "longitude":  33.28269948241198
+                         "longitude":  33.28269948241198,
+                         "telefon2":  "0551 934 95 35"
                      },
                      {
                          "isim":  "Çorum Devlet Su İşleri Misafirhanesi",
@@ -28792,7 +28928,8 @@
                          "adres":  "Karakeçili Mah. Gazi Cad. No.99 Merkez/ÇORUM",
                          "telefon":  "0 364 222 1 777",
                          "latitude":  40.55815489793155,
-                         "longitude":  34.96806610754778
+                         "longitude":  34.96806610754778,
+                         "telefon2":  "0552 763 39 07"
                      },
                      {
                          "isim":  "Çorum Merkez Öğretmenevi",
@@ -28801,7 +28938,8 @@
                          "adres":  "Bahçelievler Mahallesi. Çamlık Caddesi. No:12. ÇORUM",
                          "telefon":  "(0364) 221 75 47",
                          "latitude":  40.55441630794624,
-                         "longitude":  34.96777282659666
+                         "longitude":  34.96777282659666,
+                         "telefon2":  "0364 221 75 48"
                      },
                      {
                          "isim":  "Çorum TEDAŞ Misafirhanesi",
@@ -28810,7 +28948,8 @@
                          "adres":  "İNÖNÜ CAD.NO:137",
                          "telefon":  "0 364 225 33 61",
                          "latitude":  40.55808984443826,
-                         "longitude":  34.96698916522001
+                         "longitude":  34.96698916522001,
+                         "telefon2":  "0364 225 33 62"
                      },
                      {
                          "isim":  "Hitit Mesleki Ve Teknik Anadolu Lisesi Uygulama Oteli",
@@ -28837,7 +28976,8 @@
                          "adres":  "Tutluk Mahallesi. Dilber Sokak. No:29. Mecitözü – ÇORUM",
                          "telefon":  "(0364) 461 25 39",
                          "latitude":  40.520770132654285,
-                         "longitude":  35.29906048241435
+                         "longitude":  35.29906048241435,
+                         "telefon2":  "0537 600 37 06"
                      },
                      {
                          "isim":  "Osmancık Öğretmenevi",
@@ -28873,7 +29013,8 @@
                          "adres":  "Çardak Havalimanı, Denizli",
                          "telefon":  "",
                          "latitude":  37.7856,
-                         "longitude":  29.7013
+                         "longitude":  29.7013,
+                         "telefon2":  "0258 846 11 39"
                      },
                      {
                          "isim":  "Denizli Jandarma Sosyal Tesisi",
@@ -28891,7 +29032,8 @@
                          "adres":  "Denizli Zeytinköy Mahallesi. 4083 Sokak. No:17. DENİZLİ",
                          "telefon":  "(0258) 266 31 35",
                          "latitude":  37.73509122466507,
-                         "longitude":  29.115701353412835
+                         "longitude":  29.115701353412835,
+                         "telefon2":  "0530 770 10 39"
                      },
                      {
                          "isim":  "Denizli Polisevi",
@@ -28900,7 +29042,8 @@
                          "adres":  "Üniversite Caddesi. No:26. Kampüs Karşısı. Kınıklı – DENİZLİ",
                          "telefon":  "(0258) 213 76 56",
                          "latitude":  37.74405553326915,
-                         "longitude":  29.10254645156106
+                         "longitude":  29.10254645156106,
+                         "telefon2":  "0505 318 20 16"
                      },
                      {
                          "isim":  "Denizli Uygulama Oteli",
@@ -28964,7 +29107,8 @@
                          "adres":  "Seyrantepe Sanayi Mahallesi. Elazığ Bulvarı. No: 147. Yenişehir – DİYARBAKIR",
                          "telefon":  "(0412) 237 01 12",
                          "latitude":  37.92410305743204,
-                         "longitude":  40.20525978723471
+                         "longitude":  40.20525978723471,
+                         "telefon2":  "0412 237 49 61"
                      },
                      {
                          "isim":  "Diyarbakır Öğretmenevi ASO",
@@ -28973,7 +29117,8 @@
                          "adres":  "Elazığ Caddesi. No: 7. Yenişehir – DİYARBAKIR",
                          "telefon":  "04122622989",
                          "latitude":  37.949896864644145,
-                         "longitude":  40.19580388465702
+                         "longitude":  40.19580388465702,
+                         "telefon2":  "0539 510 04 90"
                      },
                      {
                          "isim":  "Diyarbakır Orduevi",
@@ -28991,7 +29136,8 @@
                          "adres":  "Ninovapark AVM Arkası. Selahattin Eyyubi Mahallesi. Bayındırlık Caddesi. No:10. Bağlar – DİYARBAKIR",
                          "telefon":  "(0412) 237 41 60",
                          "latitude":  37.93271989388039,
-                         "longitude":  40.2027173208835
+                         "longitude":  40.2027173208835,
+                         "telefon2":  "0505 318 21 33"
                      },
                      {
                          "isim":  "Ergani Öğretmenevi",
@@ -29000,7 +29146,8 @@
                          "adres":  "Kemertaş Mahallesi. Konak Yanı Öğretmenevi. Ergani – DİYARBAKIR",
                          "telefon":  "(412) 611 58 23",
                          "latitude":  38.27034132841307,
-                         "longitude":  39.75844796508332
+                         "longitude":  39.75844796508332,
+                         "telefon2":  "0552 046 00 46"
                      },
                      {
                          "isim":  "GAP Uluslararası Tarımsal Araştırma Ve Eğitim Merkezi Konukevi",
@@ -29009,7 +29156,8 @@
                          "adres":  "Silvan yolu üzeri. 9.Km. DİYARBAKIR",
                          "telefon":  "(0412) 326 13 23",
                          "latitude":  37.94233394937643,
-                         "longitude":  40.2567388939004
+                         "longitude":  40.2567388939004,
+                         "telefon2":  "0412 326 13 40"
                      },
                      {
                          "isim":  "Hazro Öğretmen Evi Ve Akşam Sanat Okulu",
@@ -29018,7 +29166,8 @@
                          "adres":  "Topalan Mahallesi. Eski PTT Caddesi. Özel İdare İşhanı. Kat:2. Hazro – DİYARBAKIR",
                          "telefon":  "05465467621",
                          "latitude":  38.25429620445616,
-                         "longitude":  40.78085411534679
+                         "longitude":  40.78085411534679,
+                         "telefon2":  "0412 671 24 11"
                      },
                      {
                          "isim":  "Kulp Öğretmenevi",
@@ -29027,7 +29176,8 @@
                          "adres":  "Merkez Yeni Mahalle. 222.Sokak. No:3. Kulp – DİYARBAKIR",
                          "telefon":  "(0412) 831 34 94",
                          "latitude":  38.50074268899148,
-                         "longitude":  41.01259799393285
+                         "longitude":  41.01259799393285,
+                         "telefon2":  "0412 831 24 53"
                      },
                      {
                          "isim":  "Lice Öğretmen Evi Ve Aso Müdürlüğü",
@@ -29045,7 +29195,8 @@
                          "adres":  "Gazi Caddesi. Hükümet Konağı Karşısı. Silvan – DİYARBAKIR",
                          "telefon":  "04127112055",
                          "latitude":  38.14199629487052,
-                         "longitude":  41.00618191296103
+                         "longitude":  41.00618191296103,
+                         "telefon2":  "0412 711 21 38"
                      },
                      {
                          "isim":  "Akçakoca Karayolları Sosyal Tesisleri",
@@ -29054,7 +29205,8 @@
                          "adres":  "Yalı Mah. Atatürk Cad. Akçakoca, Düzce",
                          "telefon":  "03806187172",
                          "latitude":  41.09496428251427,
-                         "longitude":  31.192886542777075
+                         "longitude":  31.192886542777075,
+                         "telefon2":  "0380 628 71 72"
                      },
                      {
                          "isim":  "Akçakoca Öğretmen Evi",
@@ -29063,7 +29215,8 @@
                          "adres":  "Hacı Yusuflar, Site Sk. No:3, 81650 Akçakoca/Düzce",
                          "telefon":  "(0380) 611 92 79",
                          "latitude":  41.08712083582046,
-                         "longitude":  31.106849811285247
+                         "longitude":  31.106849811285247,
+                         "telefon2":  "0380 611 37 01"
                      },
                      {
                          "isim":  "Ankara Büyükşehir Belediyesi Akçakoca Kampı",
@@ -29081,7 +29234,8 @@
                          "adres":  "Yalı Mah. Atatürk Cad. Akçakoca, Düzce",
                          "telefon":  "0530 371 0081",
                          "latitude":  41.08928459698587,
-                         "longitude":  31.125547333898513
+                         "longitude":  31.125547333898513,
+                         "telefon2":  "0380 611 40 51"
                      },
                      {
                          "isim":  "Cumayeri Pakmaya Öğretmenevi ve ASO",
@@ -29117,7 +29271,8 @@
                          "adres":  "Azmimilli Mahallesi. Gazhane Caddesi. No: 70-1. Merkez-Düzce",
                          "telefon":  "(0 380) 523 73 60",
                          "latitude":  40.83352444061536,
-                         "longitude":  31.16520462476148
+                         "longitude":  31.16520462476148,
+                         "telefon2":  "0380 523 73 61"
                      },
                      {
                          "isim":  "Düzce Polis Evi",
@@ -29135,7 +29290,8 @@
                          "adres":  "Düzce Üniversitesi. Konuralp Yerleşkesi. DÜZCE",
                          "telefon":  "(0 380) 5421116",
                          "latitude":  40.90583108861448,
-                         "longitude":  31.178940230585656
+                         "longitude":  31.178940230585656,
+                         "telefon2":  "0850 800 81 81"
                      },
                      {
                          "isim":  "Gölyaka Öğretmenevi",
@@ -29144,7 +29300,8 @@
                          "adres":  "Kaymakamlık Karşısı Gölyaka – Düzce",
                          "telefon":  "0 380 711 40 64",
                          "latitude":  40.77663991727195,
-                         "longitude":  30.99685332759075
+                         "longitude":  30.99685332759075,
+                         "telefon2":  "0380 711 48 64"
                      },
                      {
                          "isim":  "Yığılca Öğretmenevi",
@@ -29162,7 +29319,8 @@
                          "adres":  "İstasyon, 22100 Edirne Merkez/Edirne",
                          "telefon":  "(0284) 214 81 85",
                          "latitude":  41.66607908191856,
-                         "longitude":  26.572086153649163
+                         "longitude":  26.572086153649163,
+                         "telefon2":  "0284 212 72 13"
                      },
                      {
                          "isim":  "Edirne Gençlik Hizmetleri ve Spor Müdürlüğü Misafirhanesi",
@@ -29180,7 +29338,8 @@
                          "adres":  "Sabuni Mahallesi. Tekke Bayırı Sokak. No:15. EDİRNE",
                          "telefon":  "02842134888",
                          "latitude":  41.69369646610274,
-                         "longitude":  26.575688389824318
+                         "longitude":  26.575688389824318,
+                         "telefon2":  "0555 186 03 86"
                      },
                      {
                          "isim":  "Edirne Polisevi",
@@ -29198,7 +29357,8 @@
                          "adres":  "Babademirtaş Mahallesi. Babatimurtaş Sokak. No: 5. EDİRNE",
                          "telefon":  "02842146805",
                          "latitude":  41.67492111279868,
-                         "longitude":  26.551369447328018
+                         "longitude":  26.551369447328018,
+                         "telefon2":  "0284 214 68 15"
                      },
                      {
                          "isim":  "Keşan Askeri Gazinosu",
@@ -29216,7 +29376,8 @@
                          "adres":  "Yukarı Zaferiye Mahallesi. Cumhuriyet Caddesi. Keşan – EDİRNE",
                          "telefon":  "(0284) 715 32 00",
                          "latitude":  40.85099351114291,
-                         "longitude":  26.6317329517462
+                         "longitude":  26.6317329517462,
+                         "telefon2":  "0284 714 32 55"
                      },
                      {
                          "isim":  "Meriç Askeri Sosyal Tesisleri",
@@ -29243,7 +29404,8 @@
                          "adres":  "Kocasinan Mah. Trakya Üniversitesi Balkan Yerleşkesi Balkan Kongre Mrk Merkez Edirne",
                          "telefon":  "0284 236 26 91",
                          "latitude":  41.636669403395686,
-                         "longitude":  26.61349915179492
+                         "longitude":  26.61349915179492,
+                         "telefon2":  "0530 234 98 52"
                      },
                      {
                          "isim":  "Uzunköprü Askeri Gazino Müdürlüğü",
@@ -29261,7 +29423,8 @@
                          "adres":  "Keşan Caddesi. No:41. Uzunköprü – EDİRNE",
                          "telefon":  "(0284) 513 83 13",
                          "latitude":  41.26602541853647,
-                         "longitude":  26.69218240000063
+                         "longitude":  26.69218240000063,
+                         "telefon2":  "0284 518 24 11"
                      },
                      {
                          "isim":  "Elazığ Defterdarlığı Misafirhanesi (Maliye)",
@@ -29288,7 +29451,8 @@
                          "adres":  "Elazığ Havalimanı yerleşkesi, Elazığ",
                          "telefon":  "",
                          "latitude":  38.6069,
-                         "longitude":  39.2914
+                         "longitude":  39.2914,
+                         "telefon2":  "0424 255 14 10"
                      },
                      {
                          "isim":  "Elazığ Öğretmenevi",
@@ -29324,7 +29488,8 @@
                          "adres":  "Cumhuriyet Mh. Keban Yolu Üzeri",
                          "telefon":  "0 424 247 69 11",
                          "latitude":  38.651304132830475,
-                         "longitude":  39.15423446695807
+                         "longitude":  39.15423446695807,
+                         "telefon2":  "0505 318 23 15"
                      },
                      {
                          "isim":  "Elazığ TEDAŞ Misafirhanesi",
@@ -29333,7 +29498,8 @@
                          "adres":  "Malatya Yolu",
                          "telefon":  "0 424 247 26 04",
                          "latitude":  38.663743419029736,
-                         "longitude":  39.168486682303
+                         "longitude":  39.168486682303,
+                         "telefon2":  "0532 675 49 72"
                      },
                      {
                          "isim":  "Fırat Üniversitesi Misafirhanesi",
@@ -29342,7 +29508,8 @@
                          "adres":  "Fırat Üniversitesi Mühendislik Kampüsü",
                          "telefon":  "0 424 241 55 29",
                          "latitude":  38.67587708683008,
-                         "longitude":  39.187062066959385
+                         "longitude":  39.187062066959385,
+                         "telefon2":  "0424 237 00 00"
                      },
                      {
                          "isim":  "Karakoçan Öğretmenevi",
@@ -29399,7 +29566,8 @@
                          "adres":  "Erzincan Havalimanı yerleşkesi, Erzincan",
                          "telefon":  "",
                          "latitude":  39.7102,
-                         "longitude":  39.527
+                         "longitude":  39.527,
+                         "telefon2":  "0446 226 21 06"
                      },
                      {
                          "isim":  "DSİ Erzincan Misafirhanesi",
@@ -29408,7 +29576,8 @@
                          "adres":  "İnönü Mah. Vali Recep Yazıcıoğlu Cad. (Vali Konağı Yanı) Erzincan Merkez, Erzincan",
                          "telefon":  "0446 214 18 71",
                          "latitude":  39.75201838250469,
-                         "longitude":  39.490113184657034
+                         "longitude":  39.490113184657034,
+                         "telefon2":  "0446 224 16 00"
                      },
                      {
                          "isim":  "Erzincan Astsubay Orduevi Müdürlüğü",
@@ -29435,7 +29604,8 @@
                          "adres":  "Halitpaşa Mahallesi. Halitpaşa Caddesi Üzeri. No:7. ERZİNCAN",
                          "telefon":  "04462233891",
                          "latitude":  39.747376104481,
-                         "longitude":  39.47140255723623
+                         "longitude":  39.47140255723623,
+                         "telefon2":  "0446 224 03 84"
                      },
                      {
                          "isim":  "Erzincan Sağlık Misafirhanesi",
@@ -29444,7 +29614,8 @@
                          "adres":  "Mimar Sinan, Aile Sağlığı Merkezi, 1167. Sk. No:2, 24000 Erzincan Merkez/Erzincan",
                          "telefon":  "(0446) 224 07 20",
                          "latitude":  39.745488707450335,
-                         "longitude":  39.469670882367375
+                         "longitude":  39.469670882367375,
+                         "telefon2":  "0446 228 12 47"
                      },
                      {
                          "isim":  "Erzincan Sosyal Tesisleri Misafirhane",
@@ -29579,7 +29750,8 @@
                          "adres":  "Atalar Mah. Vilayet Binası Kampüsü  Yakutiye, Erzurum",
                          "telefon":  "(0442) 328 02 20",
                          "latitude":  39.911229589983336,
-                         "longitude":  41.23423398237731
+                         "longitude":  41.23423398237731,
+                         "telefon2":  "0442 236 15 30"
                      },
                      {
                          "isim":  "Erzurum İl Sağlık Müdürlüğü Hekimevi",
@@ -29669,7 +29841,8 @@
                          "adres":  "Yunusemre Mah. Fatih Sultan Mehmet Blv. Palandöken, Erzurum",
                          "telefon":  "0442 232 04 00",
                          "latitude":  39.89657012696582,
-                         "longitude":  41.27737988237647
+                         "longitude":  41.27737988237647,
+                         "telefon2":  "0442 316 61 62"
                      },
                      {
                          "isim":  "Narman Öğretmenevi",
@@ -29678,7 +29851,8 @@
                          "adres":  "Atatürk Caddesi. Narman – ERZURUM",
                          "telefon":  "(0442) 741 24 80",
                          "latitude":  40.34483349099801,
-                         "longitude":  41.869169982403676
+                         "longitude":  41.869169982403676,
+                         "telefon2":  "0442 741 24 81"
                      },
                      {
                          "isim":  "Oltu Öğretmenevi",
@@ -29705,7 +29879,8 @@
                          "adres":  "Cumhuriyet Caddesi. Olur – ERZURUM",
                          "telefon":  "(0442) 841 24 11",
                          "latitude":  40.82692937597367,
-                         "longitude":  42.13271196894138
+                         "longitude":  42.13271196894138,
+                         "telefon2":  "0442 841 24 14"
                      },
                      {
                          "isim":  "Palandöken İlçe Jandarma Komutanlığı Kış Eğitim",
@@ -29814,7 +29989,8 @@
                          "adres":  "Taşköprü Caddesi. No:2. ESKİŞEHİR",
                          "telefon":  "0 222 211 11 00",
                          "latitude":  39.771800715599575,
-                         "longitude":  30.509707055385284
+                         "longitude":  30.509707055385284,
+                         "telefon2":  "0222 211 12 60"
                      },
                      {
                          "isim":  "Eskişehir Ali Güven Uygulama Oteli",
@@ -29841,7 +30017,8 @@
                          "adres":  "Yıldıztepe Mahallesi. Devetepesi Sokak. No:50. Odunpazarı – ESKİŞEHİR",
                          "telefon":  "02222216426",
                          "latitude":  39.77607508883698,
-                         "longitude":  30.51947086048968
+                         "longitude":  30.51947086048968,
+                         "telefon2":  "0222 221 66 30"
                      },
                      {
                          "isim":  "Eskişehir Büyükşehir Öğretmenevi",
@@ -29860,7 +30037,8 @@
                          "adres":  "Mustafa Kemal Paşa Mahallesi. G.Yakup Satar Caddesi. No:26. ESKİŞEHİR",
                          "telefon":  "0222 213 57 00",
                          "latitude":  39.766855794056546,
-                         "longitude":  30.56058102654898
+                         "longitude":  30.56058102654898,
+                         "telefon2":  "0222 213 50 50"
                      },
                      {
                          "isim":  "Eskişehir Osmangazi Üniversitesi Konukevi",
@@ -29869,7 +30047,8 @@
                          "adres":  "Osmangazi Üniversitesi. Meşelik Yerleşkesi. ESKİŞEHİR",
                          "telefon":  "(0222) 239 37 50",
                          "latitude":  39.74992164273177,
-                         "longitude":  30.483204194007065
+                         "longitude":  30.483204194007065,
+                         "telefon2":  "0222 229 11 00"
                      },
                      {
                          "isim":  "Eskişehir Polisevi",
@@ -29878,7 +30057,8 @@
                          "adres":  "Ankara – Bursa Çevre Yolu. Esentepe Mevkii. Vali Hanefi Demirkol Spor Tesisleri (Eskişehirspor Kulübü) ve İtfaiye Müdürlüğü arasında (TUSAŞ Yanı). ESKİŞEHİR",
                          "telefon":  "(0222) 322 36 36",
                          "latitude":  39.79752916273844,
-                         "longitude":  30.518162009354075
+                         "longitude":  30.518162009354075,
+                         "telefon2":  "0505 318 26 07"
                      },
                      {
                          "isim":  "Eskişehir Şeker Fabrikası Misafirhanesi",
@@ -29923,7 +30103,8 @@
                          "adres":  "Güneykent Mah. 241 Sk. No:2 Şahinbey/Gaziantep",
                          "telefon":  "03423609045",
                          "latitude":  37.02558538659114,
-                         "longitude":  37.29157703802814
+                         "longitude":  37.29157703802814,
+                         "telefon2":  "0342 360 15 77"
                      },
                      {
                          "isim":  "Gaziantep Devlet Su İşleri Misafirhanesi",
@@ -29941,7 +30122,8 @@
                          "adres":  37.0005,
                          "telefon":  "",
                          "latitude":  36.961310505585914,
-                         "longitude":  37.46101224076295
+                         "longitude":  37.46101224076295,
+                         "telefon2":  "0342 582 11 11"
                      },
                      {
                          "isim":  "Gaziantep Havalimanı Misafirhanesi",
@@ -29950,7 +30132,8 @@
                          "adres":  "Oğuzeli / Gaziantep Havalimanı yerleşkesi",
                          "telefon":  "",
                          "latitude":  36.9472,
-                         "longitude":  37.4787
+                         "longitude":  37.4787,
+                         "telefon2":  "0342 582 11 11"
                      },
                      {
                          "isim":  "Gaziantep İl Tarım ve Orman Müdürlüğü Misafirhanesi",
@@ -29977,7 +30160,8 @@
                          "adres":  "15 Temmuz Mahallesi, Davut Gül Caddesi No:5, Şehitkamil/Gaziantep",
                          "telefon":  "444 91 27",
                          "latitude":  37.08669839000064,
-                         "longitude":  37.3027150528918
+                         "longitude":  37.3027150528918,
+                         "telefon2":  "0342 231 31 10"
                      },
                      {
                          "isim":  "Gaziantep Orman İşletme Müdürlüğü Misafirhanesi",
@@ -29986,7 +30170,8 @@
                          "adres":  37.0005,
                          "telefon":  "03423351727",
                          "latitude":  37.139264487284635,
-                         "longitude":  37.319194545083725
+                         "longitude":  37.319194545083725,
+                         "telefon2":  "0342 336 50 40"
                      },
                      {
                          "isim":  "Gaziantep Polisevi",
@@ -30013,7 +30198,8 @@
                          "adres":  "Yamaçtepe Mah.Burç Yolu Üzeri 1.Km (Hayvanat Bahçesi Girişi) Şahinbey Gaziantep",
                          "telefon":  "0342 360 90 45",
                          "latitude":  37.02560251767955,
-                         "longitude":  37.291705784060895
+                         "longitude":  37.291705784060895,
+                         "telefon2":  "0530 382 53 54"
                      },
                      {
                          "isim":  "Karkamış Öğretmenevi",
@@ -30293,7 +30479,8 @@
                          "adres":  "Yüksekova Selahaddin Eyyubi Havalimanı, Hakkari",
                          "telefon":  "",
                          "latitude":  37.5497,
-                         "longitude":  44.2381
+                         "longitude":  44.2381,
+                         "telefon2":  "0438 300 33 33"
                      },
                      {
                          "isim":  "Yüksekova Öğretmenevi",
@@ -30376,7 +30563,8 @@
                          "adres":  "Hatay Havalimanı yerleşkesi, Hatay",
                          "telefon":  "",
                          "latitude":  36.3628,
-                         "longitude":  36.2822
+                         "longitude":  36.2822,
+                         "telefon2":  "0326 235 13 00"
                      },
                      {
                          "isim":  "Hatay Jandarma Sosyal Tesis Müdürlüğü",
@@ -30513,7 +30701,8 @@
                          "adres":  "Şehit Bülent Aydın Havalimanı, Iğdır",
                          "telefon":  "",
                          "latitude":  39.9767,
-                         "longitude":  43.8764
+                         "longitude":  43.8764,
+                         "telefon2":  "0476 278 60 00"
                      },
                      {
                          "isim":  "Iğdır Üniversitesi Turizm Uygulama Oteli",
@@ -30929,7 +31118,8 @@
                          "adres":  "Atatürk Havalimanı / Florya yerleşkesi, Bakırköy / İstanbul",
                          "telefon":  "",
                          "latitude":  40.9765,
-                         "longitude":  28.815
+                         "longitude":  28.815,
+                         "telefon2":  "0212 463 77 77"
                      },
                      {
                          "isim":  "Diyanet Evi Sultanahmet",
@@ -31001,7 +31191,8 @@
                          "adres":  "02128759100",
                          "telefon":  "0212 398 01 00",
                          "latitude":  40.99233677842358,
-                         "longitude":  28.699566851256623
+                         "longitude":  28.699566851256623,
+                         "telefon2":  "0212 875 91 09"
                      },
                      {
                          "isim":  "Fatih Eminönü Cankurtaran Öğretmenevi (ASO)",
@@ -31082,7 +31273,8 @@
                          "adres":  "Mesherburnu Cd.No:43 Sarıyer / İSTANBUL",
                          "telefon":  "0 212 453 82 00",
                          "latitude":  41.02783313991988,
-                         "longitude":  28.958702805117234
+                         "longitude":  28.958702805117234,
+                         "telefon2":  "0212 458 00 14"
                      },
                      {
                          "isim":  "İstanbul Devlet Su İşleri Kartal Misafirhanesi",
@@ -31100,7 +31292,8 @@
                          "adres":  "02124637050",
                          "telefon":  "0 212 453 82 00",
                          "latitude":  41.00566680028815,
-                         "longitude":  28.81189988882784
+                         "longitude":  28.81189988882784,
+                         "telefon2":  "0212 463 70 50"
                      },
                      {
                          "isim":  "İstanbul Karayolları 1. Bölge Müdürlüğü Sosyal Tesisleri",
@@ -31208,7 +31401,8 @@
                          "adres":  "Köybaşı Cad. Yeniköy",
                          "telefon":  "0 212 262 40 56",
                          "latitude":  41.12610797533942,
-                         "longitude":  29.06112516363391
+                         "longitude":  29.06112516363391,
+                         "telefon2":  "0530 525 84 96"
                      },
                      {
                          "isim":  "Kamu-Sen İstanbul Misafirhanesi",
@@ -31217,7 +31411,8 @@
                          "adres":  "02123020520",
                          "telefon":  "0 212 453 82 00",
                          "latitude":  41.02017405756142,
-                         "longitude":  28.84897874625967
+                         "longitude":  28.84897874625967,
+                         "telefon2":  "0212 302 05 20"
                      },
                      {
                          "isim":  "Küçükçekmece Öğretmenevi (ASO)",
@@ -31370,7 +31565,8 @@
                          "adres":  "Köybaşı Cad. Yeniköy",
                          "telefon":  "0 212 262 40 56",
                          "latitude":  41.13015675372545,
-                         "longitude":  29.064225797309653
+                         "longitude":  29.064225797309653,
+                         "telefon2":  "0530 525 84 83"
                      },
                      {
                          "isim":  "Sarıyer Maslak Astsubay Orduevi",
@@ -31460,7 +31656,8 @@
                          "adres":  "02163454070",
                          "telefon":  "0212 398 01 00",
                          "latitude":  41.00764872663668,
-                         "longitude":  29.01964605259173
+                         "longitude":  29.01964605259173,
+                         "telefon2":  "0216 345 40 70"
                      },
                      {
                          "isim":  "Tarım İş Sendikası Konuk Evi Kartal",
@@ -31496,7 +31693,8 @@
                          "adres":  "02164145341",
                          "telefon":  "0 212 453 82 00",
                          "latitude":  41.023282339924855,
-                         "longitude":  29.019266832242888
+                         "longitude":  29.019266832242888,
+                         "telefon2":  "0216 414 53 41"
                      },
                      {
                          "isim":  "Türk Telekom Misafirhanesi",
@@ -31578,7 +31776,8 @@
                          "adres":  "Aşağı Dudullu Mh. Cami cd. No:32. Ümraniye-İSTANBUL",
                          "telefon":  "444 0 472 ",
                          "latitude":  41.01844694387469,
-                         "longitude":  29.163737584297426
+                         "longitude":  29.163737584297426,
+                         "telefon2":  "0212 259 26 18"
                      },
                      {
                          "isim":  "Zeytinburnu Öğretmenevi ASO",
@@ -31821,7 +32020,8 @@
                          "adres":  "Karaburun / Akdağ, İzmir (DHMİ Havacılık Akademisi)",
                          "telefon":  "",
                          "latitude":  38.638,
-                         "longitude":  26.512
+                         "longitude":  26.512,
+                         "telefon2":  "0232 298 25 50"
                      },
                      {
                          "isim":  "İzmir Karayolları Sosyal Tesisleri",
@@ -31992,7 +32192,8 @@
                          "adres":  "Mithat Paşa Cad.",
                          "telefon":  "02324411442",
                          "latitude":  38.415505257193914,
-                         "longitude":  27.12577472731759
+                         "longitude":  27.12577472731759,
+                         "telefon2":  "0232 489 16 32"
                      },
                      {
                          "isim":  "Konak Subay Orduevi",
@@ -32001,7 +32202,8 @@
                          "adres":  null,
                          "telefon":  "0-232-4411442",
                          "latitude":  38.416068203066224,
-                         "longitude":  27.12393956593762
+                         "longitude":  27.12393956593762,
+                         "telefon2":  "0232 489 16 32"
                      },
                      {
                          "isim":  "Kordon Orduevi",
@@ -32371,7 +32573,8 @@
                          "adres":  "Harakani Havalimanı, Kars",
                          "telefon":  "",
                          "latitude":  40.5622,
-                         "longitude":  43.115
+                         "longitude":  43.115,
+                         "telefon2":  "0474 213 56 67"
                      },
                      {
                          "isim":  "Kars Karayolları 18. Bölge Müdürlüğü Misafirhane",
@@ -32753,7 +32956,8 @@
                          "adres":  "Kayseri Havalimanı yerleşkesi, Kayseri",
                          "telefon":  "",
                          "latitude":  38.7704,
-                         "longitude":  35.4954
+                         "longitude":  35.4954,
+                         "telefon2":  "0352 337 52 44"
                      },
                      {
                          "isim":  "Kayseri İl Tarım ve Orman Müdürlüğü Mera Eğitim Merkezi ve Konuk Evi",
@@ -33042,7 +33246,8 @@
                          "adres":  "Güngör Köyü-Lefkoşa/K.K.T.C.",
                          "telefon":  "",
                          "latitude":  35.261132,
-                         "longitude":  33.419207
+                         "longitude":  33.419207,
+                         "telefon2":  "0392 237 27 50"
                      },
                      {
                          "isim":  "Kilis 7 Aralık Üniversitesi Uygulama Oteli",
@@ -33641,7 +33846,8 @@
                          "adres":  "Konya Havalimanı yerleşkesi, Konya",
                          "telefon":  "",
                          "latitude":  37.979,
-                         "longitude":  32.5619
+                         "longitude":  32.5619,
+                         "telefon2":  "0332 239 13 43"
                      },
                      {
                          "isim":  "Konya İl Jandarma Komutanlığı Misafirhanesi",
@@ -33934,7 +34140,8 @@
                          "adres":  "Üzümlü Mahallesi Turgut Özal Tıp Mrk., 44000 Malatya Merkez/Malatya",
                          "telefon":  "0 422 341 06 60",
                          "latitude":  38.338328747050475,
-                         "longitude":  38.42579205427969
+                         "longitude":  38.42579205427969,
+                         "telefon2":  "0422 377 34 44"
                      },
                      {
                          "isim":  "Malatya Çevre ve Şehircilik İl Müdürlüğü Misafirhanesi",
@@ -33979,7 +34186,8 @@
                          "adres":  "Turgut Özal Tıp Merkezi Yanı Elazığ 10.km Battalgazi",
                          "telefon":  "0 422 341 06 60",
                          "latitude":  38.3387424766997,
-                         "longitude":  38.42603575427974
+                         "longitude":  38.42603575427974,
+                         "telefon2":  "0422 377 34 44"
                      },
                      {
                          "isim":  "Malatya Orduevi",
@@ -34269,7 +34477,8 @@
                          "adres":  "Prof. Dr. Aziz Sancar Havalimanı, Mardin",
                          "telefon":  "",
                          "latitude":  37.2233,
-                         "longitude":  40.6317
+                         "longitude":  40.6317,
+                         "telefon2":  "0482 313 34 00"
                      },
                      {
                          "isim":  "Mardin Tarım İl Müdürlüğü Misafirhanesi",
@@ -34685,7 +34894,8 @@
                          "adres":  "Dalaman Havalimanı yerleşkesi, Muğla",
                          "telefon":  "",
                          "latitude":  36.7131,
-                         "longitude":  28.7925
+                         "longitude":  28.7925,
+                         "telefon2":  "0252 792 52 91"
                      },
                      {
                          "isim":  "Muğla DSİ Misafirhanesi Yıldıray",
@@ -34730,7 +34940,8 @@
                          "adres":  "Milas-Bodrum Havalimanı yerleşkesi, Muğla",
                          "telefon":  "",
                          "latitude":  37.2506,
-                         "longitude":  27.6643
+                         "longitude":  27.6643,
+                         "telefon2":  "0252 523 01 20"
                      },
                      {
                          "isim":  "Muğla Orman Müdürlüğü Misafirhane",
@@ -35375,7 +35586,8 @@
                          "adres":  "Rize – Artvin Havalimanı yerleşkesi, Rize",
                          "telefon":  "",
                          "latitude":  41.1796,
-                         "longitude":  40.8508
+                         "longitude":  40.8508,
+                         "telefon2":  "0464 213 53 08"
                      },
                      {
                          "isim":  "Adapazarı Kışla Gazinosu",
@@ -35803,7 +36015,8 @@
                          "adres":  "GAP Havalimanı, Şanlıurfa",
                          "telefon":  "",
                          "latitude":  37.2236,
-                         "longitude":  38.8956
+                         "longitude":  38.8956,
+                         "telefon2":  "0414 378 11 11"
                      },
                      {
                          "isim":  "Şanlıurfa Harran Üniversitesi Sosyal Tesisleri",
@@ -36155,7 +36368,8 @@
                          "adres":  "Şerafettin Elçi Havalimanı, Şırnak",
                          "telefon":  "",
                          "latitude":  37.3647,
-                         "longitude":  42.0583
+                         "longitude":  42.0583,
+                         "telefon2":  "0486 636 77 00"
                      },
                      {
                          "isim":  "Şırnak Üniversitesi Sosyal Tesisleri",
@@ -36272,7 +36486,8 @@
                          "adres":  "Nuri Demirağ Havalimanı, Sivas",
                          "telefon":  "",
                          "latitude":  39.7439,
-                         "longitude":  37.0022
+                         "longitude":  37.0022,
+                         "telefon2":  "0346 224 86 87"
                      },
                      {
                          "isim":  "Sivas Öğretmenevi",
@@ -37483,7 +37698,8 @@
                          "adres":  "Doğancılar, 67150 Çatalağzı/Kilimli/Zonguldak",
                          "telefon":  "03722522009",
                          "latitude":  41.51300208138403,
-                         "longitude":  31.890505313961974
+                         "longitude":  31.890505313961974,
+                         "telefon2":  "0372 264 30 50"
                      },
                      {
                          "isim":  "Zonguldak İl Jandarma Askeri Gazino Müdürlüğü",
@@ -38213,7 +38429,8 @@
                          "adres":  "Kefken Sahil, Kandıra / Kocaeli",
                          "telefon":  "",
                          "latitude":  41.1736847,
-                         "longitude":  30.2325279
+                         "longitude":  30.2325279,
+                         "telefon2":  "0262 563 68 93"
                      },
                      {
                          "isim":  "Konya Subay Orduevi",
@@ -38375,7 +38592,8 @@
                          "adres":  "Cumhuriyet Mahallesi, Ahmet Tokuş Bulvarı No:183, 07400 Alanya / Antalya",
                          "telefon":  "",
                          "latitude":  36.5410598,
-                         "longitude":  32.0246523
+                         "longitude":  32.0246523,
+                         "telefon2":  "0242 514 36 00"
                      },
                      {
                          "isim":  "Eskişehir Orman Bölge Müdürlüğü Misafirhanesi",
@@ -38438,7 +38656,8 @@
                          "adres":  "Çekirge Mahallesi, Selvinaz Sokak No:5, Osmangazi / Bursa",
                          "telefon":  "",
                          "latitude":  40.1953,
-                         "longitude":  29.0286
+                         "longitude":  29.0286,
+                         "telefon2":  "0224 239 69 00"
                      },
                      {
                          "isim":  "Çankırı İl Özel İdaresi Misafirhanesi",
@@ -38492,7 +38711,8 @@
                          "adres":  "Alipaşa Mahallesi, Meydanlar Sokak No:4, Rize Merkez / Rize",
                          "telefon":  "",
                          "latitude":  41.0227,
-                         "longitude":  40.4628
+                         "longitude":  40.4628,
+                         "telefon2":  "0464 223 44 21"
                      },
                      {
                          "isim":  "Siirt Askeri Gazinosu",
@@ -38564,7 +38784,8 @@
                          "adres":  "Merzan Mahallesi, Karayolları 114. Şube Şefliği, 30000 Merkez / Hakkari",
                          "telefon":  "",
                          "latitude":  37.5754666,
-                         "longitude":  43.740989
+                         "longitude":  43.740989,
+                         "telefon2":  "0438 211 60 06"
                      },
                      {
                          "isim":  "DSİ 63.Şube Md.lüğü Hatay Misafirhanesi",
@@ -38618,7 +38839,8 @@
                          "adres":  "Vali Hüseyin Öğütcen Caddesi No:16/1 İç Kapı No:1, 35330 Balçova / İzmir",
                          "telefon":  "",
                          "latitude":  38.3880624,
-                         "longitude":  27.0353145
+                         "longitude":  27.0353145,
+                         "telefon2":  "0232 259 01 02"
                      },
                      {
                          "isim":  "İzmir Narlıdere Polisevi (Moral Eğitim Merkezi)",
@@ -38627,7 +38849,8 @@
                          "adres":  "Huzur Mahallesi, Tuna Caddesi No: 80, Narlıdere / İzmir",
                          "telefon":  "",
                          "latitude":  38.39114,
-                         "longitude":  27.000323
+                         "longitude":  27.000323,
+                         "telefon2":  "0232 238 58 50"
                      },
                      {
                          "isim":  "İzmir Tarım ve Orman Bakanlığı Foça Kampı",
@@ -38735,7 +38958,8 @@
                          "adres":  "İslice Mahallesi, Nuri Şeker Caddesi No:46, Merkez / Uşak",
                          "telefon":  "",
                          "latitude":  38.6742,
-                         "longitude":  29.4059
+                         "longitude":  29.4059,
+                         "telefon2":  "0276 224 66 57"
                      },
                      {
                          "isim":  "Uşak Karayolları Misafirhanesi",
@@ -38888,7 +39112,8 @@
                          "adres":  "Atatürk Bulvarı Ali Çetinkaya Mahallesi No 6 Merkez / AFYONKARAHİSAR",
                          "telefon":  "",
                          "latitude":  38.7569707,
-                         "longitude":  30.5535116
+                         "longitude":  30.5535116,
+                         "telefon2":  "0272 214 40 45"
                      },
                      {
                          "isim":  "Diyarbakır Üçkuyu Mesleki ve Teknik Anadolu Lisesi Uygulama Oteli",
@@ -38978,7 +39203,8 @@
                          "adres":  "Altınkum Mahallesi, Karakol Caddesi No:21, Didim/Aydın",
                          "telefon":  "",
                          "latitude":  37.3570724,
-                         "longitude":  27.2791899
+                         "longitude":  27.2791899,
+                         "telefon2":  "0256 813 66 99"
                      },
                      {
                          "isim":  "Balıkesir Gazi Mustafa Kemal Turizm Mesleki ve Teknik Anadolu Lisesi Uygulama Oteli",
@@ -39077,7 +39303,8 @@
                          "adres":  "Sivas Cumhuriyet Üniversitesi Kampüsü, Kayseri Caddesi No:101, Merkez / Sivas",
                          "telefon":  "",
                          "latitude":  39.6979605,
-                         "longitude":  37.0179775
+                         "longitude":  37.0179775,
+                         "telefon2":  "0346 487 34 58"
                      },
                      {
                          "isim":  "Ankara Polisevi",
@@ -39095,7 +39322,8 @@
                          "adres":  "Balgat Mahallesi, 1419. Cadde No:3, Çankaya / Ankara",
                          "telefon":  "",
                          "latitude":  39.910668,
-                         "longitude":  32.819144
+                         "longitude":  32.819144,
+                         "telefon2":  "0312 286 11 56"
                      },
                      {
                          "isim":  "Eskişehir Meteoroloji 3.Bölge Md.lüğü Misafirhanesi",
@@ -39122,7 +39350,8 @@
                          "adres":  "Dabaoğlu Mahallesi Sögütlü Sk. No:24 Sur / Diyarbakır",
                          "telefon":  "",
                          "latitude":  37.9126116,
-                         "longitude":  40.2380523
+                         "longitude":  40.2380523,
+                         "telefon2":  "0501 763 86 39"
                      },
                      {
                          "isim":  "İzmir Seferihisar Jandarma Sosyal Tesis Md.lüğü",
@@ -39266,7 +39495,8 @@
                          "adres":  "İskele Mahallesi, 48900 Datça/Muğla",
                          "telefon":  "",
                          "latitude":  36.716869,
-                         "longitude":  27.68488
+                         "longitude":  27.68488,
+                         "telefon2":  "0252 712 24 58"
                      },
                      {
                          "isim":  "Zonguldak Ereğli Polisevi",
@@ -39356,7 +39586,8 @@
                          "adres":  "Fatih Mahallesi, Yıldız Sk., No:27-Merkez/AĞRI",
                          "telefon":  "",
                          "latitude":  39.7338239,
-                         "longitude":  43.0445338
+                         "longitude":  43.0445338,
+                         "telefon2":  "0472 215 29 77"
                      },
                      {
                          "isim":  "Ağrı İbrahim Çeçen Üniversitesi Misafirhanesi",
@@ -39527,7 +39758,8 @@
                          "adres":  "Saray Mah., Bebek Sk., No.:2-Alanya/ANTALYA",
                          "telefon":  "",
                          "latitude":  36.5438392,
-                         "longitude":  31.9874327
+                         "longitude":  31.9874327,
+                         "telefon2":  "0242 513 19 15"
                      },
                      {
                          "isim":  "Artvin Orduevi Md.lüğü",
@@ -41903,7 +42135,8 @@
                          "adres":  "Ordu / Merkez",
                          "telefon":  "",
                          "latitude":  40.9534,
-                         "longitude":  37.895
+                         "longitude":  37.895,
+                         "telefon2":  "0452 237 02 19"
                      },
                      {
                          "isim":  "Osman Sungur Motel",
@@ -41921,7 +42154,8 @@
                          "adres":  "İslahiye / Gaziantep",
                          "telefon":  "",
                          "latitude":  37.0196,
-                         "longitude":  36.6281
+                         "longitude":  36.6281,
+                         "telefon2":  "0505 677 27 07"
                      },
                      {
                          "isim":  "Tarsus Ashabi Kehf Turizm Mesleki ve Teknik Anadolu Lisesi Uygulama Oteli",
@@ -41948,7 +42182,8 @@
                          "adres":  "Baltalimanı, Sarıyer/İstanbul",
                          "telefon":  "",
                          "latitude":  41.1655,
-                         "longitude":  29.055
+                         "longitude":  29.055,
+                         "telefon2":  "0212 277 99 16"
                      },
                      {
                          "isim":  "Mehmet İhsan Mercerci Uygulama Oteli",
@@ -41984,7 +42219,8 @@
                          "adres":  "Atatürk Orman Çiftliği, Yenimahalle/Ankara",
                          "telefon":  "",
                          "latitude":  39.9366502,
-                         "longitude":  32.8051499
+                         "longitude":  32.8051499,
+                         "telefon2":  "0312 212 12 27"
                      },
                      {
                          "isim":  "Trakya Üniversitesi Balkan Konukevi",
@@ -41993,7 +42229,8 @@
                          "adres":  "Trakya Üniversitesi Balkan Yerleşkesi, Merkez/Edirne",
                          "telefon":  "",
                          "latitude":  41.6422021,
-                         "longitude":  26.6159419
+                         "longitude":  26.6159419,
+                         "telefon2":  "0284 236 26 91"
                      },
                      {
                          "isim":  "Sincan Öğretmenevi",
