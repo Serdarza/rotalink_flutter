@@ -286,12 +286,40 @@ class FacilityReservationCard extends StatelessWidget {
                 ),
               ],
             ),
+            if (flow != ReservationFlowKind.online) ...[
+              const SizedBox(height: 5),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.schedule_rounded,
+                    size: 14,
+                    color: AppColors.textMutedOf(context),
+                  ),
+                  const SizedBox(width: 5),
+                  Expanded(
+                    child: Text(
+                      _workingHoursNotice,
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        height: 1.35,
+                        color: AppColors.textMutedOf(context),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ],
         ),
       ),
     ),
     );
   }
+
+  static const _workingHoursNotice =
+      'Kamu tesisleri mesai saatleri (08:00–17:00) dışında, '
+      'hafta sonu ve resmî tatillerde geç yanıt verebilir.';
 }
 
 Future<void> showFacilityReservationSheet(
@@ -620,6 +648,17 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
                 color: AppColors.textMutedOf(context),
               ),
             ),
+            if (flow != ReservationFlowKind.online) ...[
+              const SizedBox(height: 4),
+              Text(
+                FacilityReservationCard._workingHoursNotice,
+                style: TextStyle(
+                  fontSize: 12,
+                  height: 1.35,
+                  color: AppColors.textMutedOf(context),
+                ),
+              ),
+            ],
             const SizedBox(height: 14),
             if (_loadingProfile)
               const Padding(
