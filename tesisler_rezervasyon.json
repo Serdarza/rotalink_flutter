@@ -44,7 +44,7 @@
     {
         "il":  "Diyarbakır",
         "isim":  "Diyarbakır Vilayetler Evi (VE Hotels)",
-        "rezervasyonUrl":  "https://vehotelsdiyarbakir.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "vehotelsdiyarbakir@vilayetler.gov.tr"
     },
     {
@@ -182,7 +182,7 @@
     {
         "il":  "Ankara",
         "isim":  "Ankara Vilayet Evleri",
-        "rezervasyonUrl":  "https://vehotelsgolbasi.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "ankaravilayetlerevi@vilayetler.gov.tr"
     },
     {
@@ -1316,8 +1316,8 @@
     {
         "il":  "İstanbul",
         "isim":  "İstanbul Beyoğlu Öğretmen Evi",
-        "rezervasyonUrl":  "https://beyoglu.mebogretmenevi.com",
-        "eposta":  ""
+        "rezervasyonUrl":  "",
+        "eposta":  "345140@meb.k12.tr"
     },
     {
         "il":  "Amasya",
@@ -2186,7 +2186,7 @@
     {
         "il":  "İzmir",
         "isim":  "İzmir Vilayetler Evi Atakent",
-        "rezervasyonUrl":  "https://vehotelskarsiyaka.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "vehotels.karsiyaka@vilayetler.gov.tr"
     },
     {
@@ -3104,7 +3104,7 @@
     {
         "il":  "Giresun",
         "isim":  "Espiye Öğretmenevi",
-        "rezervasyonUrl":  "https://espiye.mebogretmenevi.com",
+        "rezervasyonUrl":  "",
         "eposta":  "971168@meb.k12.tr"
     },
     {
@@ -3926,7 +3926,7 @@
     {
         "il":  "İstanbul",
         "isim":  "İstanbul Vilayetler Birliği Boğaziçi Oteli",
-        "rezervasyonUrl":  "https://vehotelsbogazici.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "istanbul@vilayetler.gov.tr"
     },
     {
