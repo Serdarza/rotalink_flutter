@@ -308,9 +308,11 @@ class ListLocationFilterBar extends StatelessWidget {
     required this.ilCounts,
     required this.onSelectIlce,
     this.onSelectIl,
+    this.showIlce = true,
   });
 
   final bool compact;
+  final bool showIlce;
   final String? il;
   final String? ilce;
   final int count;
@@ -346,18 +348,19 @@ class ListLocationFilterBar extends StatelessWidget {
                   onTap: () => _pickIl(context),
                 ),
               ),
-              const SizedBox(width: 8),
+              if (showIlce) const SizedBox(width: 8),
             ],
-            SizedBox(
-              width: 165,
-              child: _FilterPill(
-                label: 'İlçe',
-                value: ilceLabel ?? 'Tüm ilçeler',
-                active: ilce != null,
-                onTap: il == null ? null : () => _pickIlce(context, il),
-                onClear: ilce == null ? null : () => onSelectIlce(null),
+            if (showIlce)
+              SizedBox(
+                width: 165,
+                child: _FilterPill(
+                  label: 'İlçe',
+                  value: ilceLabel ?? 'Tüm ilçeler',
+                  active: ilce != null,
+                  onTap: il == null ? null : () => _pickIlce(context, il),
+                  onClear: ilce == null ? null : () => onSelectIlce(null),
+                ),
               ),
-            ),
           ],
         ),
       );

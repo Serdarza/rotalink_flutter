@@ -589,6 +589,7 @@ class MisafirhaneSearchResultsPanelState
     required String Function(T) ilOf,
     required String Function(T) ilceOf,
     required int shown,
+    bool showIlce = true,
   }) {
     final il = ref.watch(searchPanelLocationSummaryProvider).il;
     final ilceCounts = <String, int>{};
@@ -613,6 +614,7 @@ class MisafirhaneSearchResultsPanelState
     }
     return ListLocationFilterBar(
       compact: true,
+      showIlce: showIlce,
       il: il,
       ilce: _listIlceFor(tab),
       count: shown,
@@ -1220,7 +1222,20 @@ class MisafirhaneSearchResultsPanelState
       case _TabBarHeaderDelegate.hediyelikTab:
         return _hediyelikTabSlivers(context, _hediyelikFiltered);
       case _TabBarHeaderDelegate.kampTab:
+        final shownKamp = _kampFiltered;
         return [
+          SliverToBoxAdapter(
+            child: _listLocationBar<KampAlani>(
+              tab: _TabBarHeaderDelegate.kampTab,
+              noun: 'kamp alanı',
+              inIl: shownKamp,
+              all: KampRepository.instance.items.value,
+              ilOf: (k) => k.il,
+              ilceOf: (_) => '',
+              shown: shownKamp.length,
+              showIlce: false,
+            ),
+          ),
           SliverFillRemaining(
             child: KampRotalariBody(iller: _facilityIllerNorm),
           ),
@@ -1682,8 +1697,25 @@ class MisafirhaneSearchResultsPanelState
     BuildContext context,
     List<GeziYemekItem> items,
   ) {
+    final locationBar = SliverToBoxAdapter(
+      child: _listLocationBar<GeziYemekItem>(
+        tab: 2,
+        noun: 'lezzet',
+        inIl: items,
+        all: GeziYemekRepository.instance.mergeWithMaster(
+          widget.rotaData.yemek,
+          gezi: false,
+        ),
+        ilOf: (g) => g.il,
+        ilceOf: (_) => '',
+        shown: items.length,
+        showIlce: false,
+      ),
+    );
     if (items.isEmpty) {
       return [
+        locationBar,
+        _kListGap,
         SliverFillRemaining(
           hasScrollBody: false,
           child: SafeArea(
@@ -1697,6 +1729,8 @@ class MisafirhaneSearchResultsPanelState
       ];
     }
     return [
+      locationBar,
+      _kListGap,
       SliverList(
         delegate: SliverChildBuilderDelegate((ctx, index) {
           if (index.isOdd) return _kListDivider;
@@ -1715,9 +1749,25 @@ class MisafirhaneSearchResultsPanelState
     BuildContext context,
     List<HediyelikItem> items,
   ) {
+    final locationBar = SliverToBoxAdapter(
+      child: _listLocationBar<HediyelikItem>(
+        tab: _TabBarHeaderDelegate.hediyelikTab,
+        noun: 'hediyelik',
+        inIl: items,
+        all: HediyelikRepository.instance.byIl.value.values
+            .expand((e) => e)
+            .toList(),
+        ilOf: (h) => h.il,
+        ilceOf: (_) => '',
+        shown: items.length,
+        showIlce: false,
+      ),
+    );
     if (items.isEmpty) {
       final loaded = HediyelikRepository.instance.byIl.value.isNotEmpty;
       return [
+        locationBar,
+        _kListGap,
         SliverFillRemaining(
           hasScrollBody: false,
           child: SafeArea(
@@ -1735,6 +1785,8 @@ class MisafirhaneSearchResultsPanelState
       ];
     }
     return [
+      locationBar,
+      _kListGap,
       SliverList(
         delegate: SliverChildBuilderDelegate((ctx, index) {
           if (index.isOdd) return _kListDivider;
