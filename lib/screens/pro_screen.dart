@@ -460,9 +460,7 @@ class _PlanCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      plan == PremiumPlan.gold
-                          ? 'Önerilen · ${plan.pitch}'
-                          : plan.pitch,
+                      plan == PremiumPlan.gold ? 'Önerilen' : plan.pitch,
                       style: TextStyle(
                         color: accent,
                         fontSize: 12.5,
@@ -483,8 +481,8 @@ class _PlanCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       PremiumRightsCatalog.instance.of(plan).priceViews == null
-                          ? 'Sınırsız başvuru rezervasyon asistanı'
-                          : 'Ayda ${PremiumRightsCatalog.instance.of(plan).priceViews} başvuru rezervasyon asistanı',
+                          ? 'Sınırsız rezervasyon asistanı · Tesis Karşılaştırma'
+                          : 'Ayda ${PremiumRightsCatalog.instance.of(plan).priceViews} rezervasyon asistanı · Tesis Karşılaştırma',
                       style: TextStyle(
                         color: AppColors.textMutedOf(context),
                         fontSize: 13,
