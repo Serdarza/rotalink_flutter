@@ -278,7 +278,6 @@ class FacilityDetailCard extends StatelessWidget {
                       facility: m,
                       detailPresentation: true,
                     ),
-                    const SizedBox(height: 10),
                     FacilityReservationCard(
                       facility: m,
                       onCall: onCall,

@@ -67,19 +67,17 @@ class FacilityReservationCard extends StatelessWidget {
 
   Widget _buildCard(BuildContext context, Misafirhane f) {
     final flow = flowOf(f);
-    final isPhoneOnly = flow == ReservationFlowKind.phoneOnly;
-    final unlocked = isPhoneOnly
-        ? true
-        : (overrideUnlocked ??
-              ReservationAccess.unlockedFor(f.stableFacilityId));
+    if (flow == ReservationFlowKind.phoneOnly) {
+      return const SizedBox.shrink();
+    }
+    final unlocked =
+        overrideUnlocked ?? ReservationAccess.unlockedFor(f.stableFacilityId);
     final paidAccount = ReservationAccess.hasActivePaidPlan;
-    final remaining = isPhoneOnly
-        ? null
-        : (overrideUnlocked == null
-              ? ReservationAccess.remainingCount
-              : (overrideUnlocked!
-                    ? null
-                    : FreeReservationQuota.instance.remaining));
+    final remaining = overrideUnlocked == null
+        ? ReservationAccess.remainingCount
+        : (overrideUnlocked!
+              ? null
+              : FreeReservationQuota.instance.remaining);
     final canConsumeQuota = !unlocked && (remaining ?? 0) > 0;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final border = AppColors.borderOf(context);
@@ -93,19 +91,12 @@ class FacilityReservationCard extends StatelessWidget {
             'Online Rezervasyona Git',
             Icons.open_in_new_rounded,
           ),
-          ReservationFlowKind.email => (
+          ReservationFlowKind.email || ReservationFlowKind.phoneOnly => (
             'Hazır E-posta Başvurusu Mevcut',
             AppColors.primary,
             'Tarih ve kayıtlı profilinle 5 saniyede resmî başvuru e-postanı hazırla ve kendi mailinle gönder.',
             'Hazır E-posta Oluştur',
             Icons.mark_email_read_outlined,
-          ),
-          ReservationFlowKind.phoneOnly => (
-            'Telefonla Başvuru Asistanı',
-            const Color(0xFFB45309),
-            'Hazır WhatsApp/dilekçe metni, telefonda sorulacaklar listesi ve istediğin tarih/saate arama hatırlatıcısı.',
-            'Başvuru Asistanını Aç',
-            Icons.support_agent_rounded,
           ),
         };
     final buttonLabel = unlocked
@@ -116,8 +107,10 @@ class FacilityReservationCard extends StatelessWidget {
             : 'Ücretsiz Dene ($remaining hak)')
         : (paidAccount ? 'Paketi Yükselt' : 'Pro ile Rezervasyonu Aç');
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
         color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: border),
@@ -280,6 +273,7 @@ class FacilityReservationCard extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 }
