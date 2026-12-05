@@ -282,7 +282,7 @@ void main() {
           ),
         ),
       );
-      expect(find.text('Başvuru / Rezervasyon'), findsNothing);
+      expect(find.text('Rezervasyon Talep Asistanı'), findsNothing);
       expect(find.byKey(const ValueKey('facility-reservation-cta')), findsNothing);
     });
 

@@ -229,6 +229,17 @@ class _ProScreenState extends State<ProScreen> {
                           height: 1.45,
                         ),
                       ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Rezervasyon asistanı, tesisin resmî kanalına yönlendirme ve hazır talep taslağı oluşturma aracıdır; '
+                        'müsaitlik, geri dönüş ve kesin onay ilgili kurum tarafından yürütülür.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: AppColors.textMutedOf(context),
+                          fontSize: 11.5,
+                          height: 1.45,
+                        ),
+                      ),
                       if (state.catalogMessage != null) ...[
                         const SizedBox(height: 4),
                         Text(

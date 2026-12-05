@@ -157,7 +157,7 @@ class FacilityReservationCard extends StatelessWidget {
                     const SizedBox(width: 7),
                     const Flexible(
                       child: Text(
-                        'Başvuru / Rezervasyon',
+                        'Rezervasyon Talep Asistanı',
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 15,
@@ -280,7 +280,9 @@ class FacilityReservationCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'Rotalink doğrudan rezervasyon yapmaz ve yer garantisi vermez; '
-                    'yalnızca tesisin resmi kanalına yönlendirir. Kesin onay tesis tarafından verilir.',
+                    'yalnızca tesisin resmî kanalına yönlendirir ve talep taslağı hazırlar. '
+                    'Değerlendirme, geri dönüş ve kesin onay ilgili kurum tarafından yürütülür; '
+                    'acil konaklamalarda tesisi doğrudan aramanız önerilir.',
                     style: TextStyle(
                       fontSize: 11.5,
                       height: 1.35,
@@ -694,13 +696,16 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
             ),
             const SizedBox(height: 12),
             Text(
-              f.isim.trim().isEmpty ? 'Başvuru / Rezervasyon' : f.isim.trim(),
+              f.isim.trim().isEmpty
+                  ? 'Rezervasyon Talep Asistanı'
+                  : f.isim.trim(),
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 4),
             Text(
               'Rotalink doğrudan rezervasyon almaz ve yer garantisi vermez. '
-              'Başvurunuz tesise iletilir; müsaitlik ve kesin onay yalnızca tesis tarafından verilir.',
+              'Hazırlanan talep metni kendi e-posta/WhatsApp uygulamanız veya tesisin resmî sayfası üzerinden iletilir; '
+              'müsaitlik, geri dönüş ve kesin onay ilgili kurumun değerlendirmesine bağlıdır.',
               style: TextStyle(
                 fontSize: 12,
                 height: 1.35,
