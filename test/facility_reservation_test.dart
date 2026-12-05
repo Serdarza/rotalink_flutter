@@ -8,6 +8,7 @@ import 'package:rotalink_flutter/data/facility_reservation_repository.dart';
 import 'package:rotalink_flutter/models/misafirhane.dart';
 import 'package:rotalink_flutter/services/reservation_message_builder.dart';
 import 'package:rotalink_flutter/services/reservation_reminder_service.dart';
+import 'package:rotalink_flutter/services/reservation_telemetry_service.dart';
 import 'package:rotalink_flutter/widgets/facility_reservation_card.dart';
 
 void main() {
@@ -18,6 +19,7 @@ void main() {
 
   tearDown(() {
     FacilityReservationRepository.instance.clearForTest();
+    ReservationTelemetryService.transportOverride = null;
   });
 
   group('FacilityReservationRepository', () {
@@ -514,6 +516,57 @@ void main() {
         ),
       );
       expect(find.byKey(const ValueKey('facility-reservation-cta')), findsNothing);
+    });
+
+    testWidgets('rezervasyon acilisi ve gonderim telemetrisi loglanir', (
+      tester,
+    ) async {
+      final events = <Map<String, Object?>>[];
+      ReservationTelemetryService.transportOverride = (_, payload) async {
+        events.add(payload);
+      };
+      const ankaraOgretmen = Misafirhane(
+        isim: 'Başkent Öğretmenevi',
+        il: 'Ankara',
+        adres: 'Beşevler',
+        telefon: '0532 123 45 67',
+        latitude: 39.93,
+        longitude: 32.83,
+        tip: 'Öğretmenevi',
+        eposta: 'baskent@meb.k12.tr',
+      );
+      await tester.pumpWidget(
+        wrap(
+          FacilityReservationCard(
+            facility: ankaraOgretmen,
+            onCall: () {},
+            overrideUnlocked: true,
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('facility-reservation-cta')));
+      await tester.pumpAndSettle();
+
+      expect(events, hasLength(1));
+      expect(events.first['action'], 'open');
+      expect(events.first['il'], 'Ankara');
+      expect(events.first['isim'], 'Başkent Öğretmenevi');
+
+      final emailBtn = find.byKey(const ValueKey('reservation-send-email-btn'));
+      await tester.ensureVisible(emailBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(emailBtn);
+      await tester.pumpAndSettle();
+
+      final waBtn = find.byKey(
+        const ValueKey('reservation-send-whatsapp-btn'),
+      );
+      await tester.ensureVisible(waBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(waBtn);
+      await tester.pumpAndSettle();
+
+      expect(events.map((e) => e['action']), ['open', 'email', 'whatsapp']);
     });
   });
 }

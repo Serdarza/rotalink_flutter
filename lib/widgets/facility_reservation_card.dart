@@ -16,6 +16,7 @@ import '../screens/pro_screen.dart';
 import '../services/calendar_event_service.dart';
 import '../services/reservation_message_builder.dart';
 import '../services/reservation_reminder_service.dart';
+import '../services/reservation_telemetry_service.dart';
 import '../theme/app_colors.dart';
 
 enum ReservationFlowKind { online, email, whatsapp, phoneOnly }
@@ -423,8 +424,23 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
     final now = DateTime.now();
     _checkIn = DateTime(now.year, now.month, now.day).add(const Duration(days: 15));
     _checkOut = _checkIn.add(const Duration(days: 2));
+    unawaited(
+      ReservationTelemetryService.logEvent(
+        facility: widget.facility,
+        action: 'open',
+        channel: _flowChannel,
+        draft: _draft,
+      ),
+    );
     unawaited(_loadProfile());
   }
+
+  String get _flowChannel => switch (FacilityReservationCard.flowOf(widget.facility)) {
+    ReservationFlowKind.online => 'online',
+    ReservationFlowKind.email => 'email',
+    ReservationFlowKind.whatsapp => 'whatsapp',
+    ReservationFlowKind.phoneOnly => 'phone',
+  };
 
   Future<void> _loadProfile() async {
     final profile = await ApplicantProfileStore.load();
@@ -485,7 +501,17 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
 
   Future<void> _openOnlineSystem() async {
     await _saveProfile();
-    final uri = Uri.tryParse(widget.facility.rezervasyonUrl.trim());
+    final urlText = widget.facility.rezervasyonUrl.trim();
+    unawaited(
+      ReservationTelemetryService.logEvent(
+        facility: widget.facility,
+        action: 'online',
+        channel: 'online',
+        draft: _draft,
+        targetContact: urlText,
+      ),
+    );
+    final uri = Uri.tryParse(urlText);
     if (uri == null) return;
     final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!ok && mounted) {
@@ -497,6 +523,15 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
 
   Future<void> _sendEmail() async {
     await _saveProfile();
+    unawaited(
+      ReservationTelemetryService.logEvent(
+        facility: widget.facility,
+        action: 'email',
+        channel: 'email',
+        draft: _draft,
+        targetContact: widget.facility.contactEmails.join(', '),
+      ),
+    );
     final uri = ReservationMessageBuilder.buildMailtoUri(
       widget.facility,
       _draft,
@@ -520,6 +555,17 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
 
   Future<void> _sendWhatsApp() async {
     await _saveProfile();
+    unawaited(
+      ReservationTelemetryService.logEvent(
+        facility: widget.facility,
+        action: 'whatsapp',
+        channel: 'whatsapp',
+        draft: _draft,
+        targetContact:
+            widget.facility.displayMobilePhone ??
+            widget.facility.telefon.trim(),
+      ),
+    );
     final uri = ReservationMessageBuilder.buildWhatsAppUri(
       widget.facility,
       _draft,
@@ -1101,6 +1147,15 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
               child: OutlinedButton.icon(
                 key: const ValueKey('reservation-call-now-btn'),
                 onPressed: () {
+                  unawaited(
+                    ReservationTelemetryService.logEvent(
+                      facility: widget.facility,
+                      action: 'call',
+                      channel: 'phone',
+                      draft: _draft,
+                      targetContact: widget.facility.telefon.trim(),
+                    ),
+                  );
                   Navigator.of(context).pop();
                   widget.onCall();
                 },
