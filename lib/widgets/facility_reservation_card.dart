@@ -578,7 +578,7 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
             const SizedBox(height: 4),
             Text(
               'Rotalink doğrudan rezervasyon almaz ve yer garantisi vermez. '
-              'Başvurunuz tesisin resmi kanalına iletilir; müsaitlik ve kesin onay yalnızca tesis tarafından verilir.',
+              'Başvurunuz tesise iletilir; müsaitlik ve kesin onay yalnızca tesis tarafından verilir.',
               style: TextStyle(
                 fontSize: 12,
                 height: 1.35,
