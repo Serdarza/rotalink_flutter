@@ -177,23 +177,6 @@ class FacilityReservationCard extends StatelessWidget {
                 color: AppColors.textMutedOf(context),
               ),
             ),
-            if (!unlocked) ...[
-              const SizedBox(height: 6),
-              Text(
-                canConsumeQuota
-                    ? (paidAccount
-                        ? 'Paketinizde bu dönem $remaining başvuru hakkınız kaldı.'
-                        : 'Ücretsiz $remaining tesis deneme hakkınız var; Gümüş, Altın ve Platin paketlere dahildir.')
-                    : (paidAccount
-                        ? 'Bu dönemki başvuru hakkınız doldu. Paketinizi yükseltebilirsiniz.'
-                        : 'Gümüş, Altın ve Platin paketlerde fiyat hakkınız kadar başvuru dahildir.'),
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
-                ),
-              ),
-            ],
             const SizedBox(height: 10),
             FilledButton.icon(
               key: const ValueKey('facility-reservation-cta'),

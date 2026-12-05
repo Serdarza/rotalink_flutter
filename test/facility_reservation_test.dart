@@ -138,12 +138,6 @@ void main() {
 
       FreeReservationQuota.instance.applyServerLimit(0);
       await tester.pump();
-      expect(
-        find.text(
-          'Gümüş, Altın ve Platin paketlerde fiyat hakkınız kadar başvuru dahildir.',
-        ),
-        findsOneWidget,
-      );
       expect(find.text('Pro ile Başvuruyu Aç'), findsOneWidget);
     });
 
