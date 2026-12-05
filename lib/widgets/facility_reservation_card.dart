@@ -264,7 +264,7 @@ class FacilityReservationCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'Rotalink doğrudan rezervasyon yapmaz ve yer garantisi vermez; '
-                    'yalnızca tesisin resmi başvuru kanalına yönlendirir. Kesin onay tesis tarafından verilir.',
+                    'yalnızca tesisin resmi kanalına yönlendirir. Kesin onay tesis tarafından verilir.',
                     style: TextStyle(
                       fontSize: 11.5,
                       height: 1.35,
