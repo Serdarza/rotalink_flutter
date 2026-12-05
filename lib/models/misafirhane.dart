@@ -103,7 +103,24 @@ class Misafirhane {
   bool get hasContactEmail => contactEmails.isNotEmpty;
 
   /// Türkiye GSM numarasını `905XXXXXXXXX` biçiminde döndürür; sabit hat/geçersizse null.
+  /// Birden fazla numara tek alanda yazılmışsa (`/`, `,`, `;`, boşluk) içinden GSM'i seçer.
   static String? parseTurkishMobileE164(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return null;
+    for (final segment in trimmed.split(RegExp(r'[/,;|\n]+'))) {
+      final direct = _normalizeSingleTurkishMobile(segment);
+      if (direct != null) return direct;
+    }
+    final multiMatch = RegExp(
+      r'(?:^|[^\d])((?:\+?90|0090|0)?\s*\(?5\d{2}\)?[\s\-\.]*\d{3}[\s\-\.]*\d{2}[\s\-\.]*\d{2})(?=$|[^\d])',
+    ).firstMatch(trimmed);
+    if (multiMatch != null) {
+      return _normalizeSingleTurkishMobile(multiMatch.group(1) ?? '');
+    }
+    return null;
+  }
+
+  static String? _normalizeSingleTurkishMobile(String raw) {
     final digits = raw.replaceAll(RegExp(r'\D'), '');
     if (digits.startsWith('00905') && digits.length == 14) {
       return digits.substring(2);

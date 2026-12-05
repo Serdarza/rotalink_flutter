@@ -287,6 +287,8 @@ void main() {
     test('cep numarasi normalizasyonu ve WhatsApp URI uretimi calisir', () {
       expect(Misafirhane.parseTurkishMobileE164('0 (530) 637 88 68'), '905306378868');
       expect(Misafirhane.parseTurkishMobileE164('+90 505 318 17 02'), '905053181702');
+      expect(Misafirhane.parseTurkishMobileE164('(0266) 324 60 09 / 0505 318 10 40'), '905053181040');
+      expect(Misafirhane.parseTurkishMobileE164('(0324) 328 81 11 / (0554) 959 57 06'), '905549595706');
       expect(Misafirhane.parseTurkishMobileE164('0312 212 96 40'), isNull);
 
       const mobileFacility = Misafirhane(
