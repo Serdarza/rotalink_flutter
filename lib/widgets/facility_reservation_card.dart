@@ -759,7 +759,7 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
           key: const ValueKey('reservation-send-email-btn'),
           onPressed: _sendEmail,
           icon: const Icon(Icons.send_rounded, size: 18),
-          label: const Text('Kendi E-postamla Gönder'),
+          label: const Text('E-Posta Gönder'),
           style: FilledButton.styleFrom(
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
