@@ -141,7 +141,7 @@ abstract final class ReservationMessageBuilder {
     ReservationRequestDraft draft,
   ) {
     final e164 = facility.whatsAppPhoneE164 ?? '';
-    final text = buildQuickText(facility, draft);
+    final text = buildEmailBody(facility, draft);
     return Uri.parse('https://wa.me/$e164?text=${Uri.encodeComponent(text)}');
   }
 

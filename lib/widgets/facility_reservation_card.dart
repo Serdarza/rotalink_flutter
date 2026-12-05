@@ -515,18 +515,22 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
     }
   }
 
-  Future<void> _copyQuickText() async {
+  Future<void> _copyMessage(String text, String toast) async {
     await _saveProfile();
-    final text = ReservationMessageBuilder.buildQuickText(
-      widget.facility,
-      _draft,
-    );
     await Clipboard.setData(ClipboardData(text: text));
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('WhatsApp / dilekçe metni kopyalandı.')),
-    );
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(toast)));
   }
+
+  Future<void> _copyWhatsAppText() => _copyMessage(
+    ReservationMessageBuilder.buildEmailBody(widget.facility, _draft),
+    'WhatsApp başvuru metni kopyalandı.',
+  );
+
+  Future<void> _copyQuickText() => _copyMessage(
+    ReservationMessageBuilder.buildQuickText(widget.facility, _draft),
+    'WhatsApp / dilekçe metni kopyalandı.',
+  );
 
   Future<void> _scheduleReminder() async {
     final now = DateTime.now();
@@ -874,7 +878,7 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
   }
 
   Widget _buildWhatsAppFlow(Misafirhane f) {
-    final quickText = ReservationMessageBuilder.buildQuickText(f, _draft);
+    final messagePreview = ReservationMessageBuilder.buildEmailBody(f, _draft);
     final displayPhone = f.displayMobilePhone ?? f.telefon.trim();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -895,7 +899,7 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
             borderRadius: BorderRadius.circular(10),
           ),
           child: SelectableText(
-            quickText,
+            messagePreview,
             style: const TextStyle(fontSize: 12, height: 1.35),
           ),
         ),
@@ -914,7 +918,7 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
         const SizedBox(height: 8),
         OutlinedButton.icon(
           key: const ValueKey('reservation-copy-whatsapp-btn'),
-          onPressed: _copyQuickText,
+          onPressed: _copyWhatsAppText,
           icon: const Icon(Icons.copy_rounded, size: 18),
           label: const Text('Başvuru Metnini Kopyala'),
         ),

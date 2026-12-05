@@ -319,7 +319,10 @@ void main() {
       final waUri = ReservationMessageBuilder.buildWhatsAppUri(mobileFacility, draft);
       expect(waUri.host, 'wa.me');
       expect(waUri.path, '/905306378868');
-      expect(Uri.decodeFull(waUri.query), contains('Uluırmak Uygulama Oteli'));
+      final decodedWa = Uri.decodeFull(waUri.query);
+      expect(decodedWa, contains('Uluırmak Uygulama Oteli Müdürlüğüne'));
+      expect(decodedWa, contains('Başvuru Bilgileri:'));
+      expect(decodedWa, contains('\n'));
     });
 
     testWidgets('online yoksa ve cep numarasi varsa WhatsApp karti ve akisi gosterilir', (
