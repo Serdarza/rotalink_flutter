@@ -49,7 +49,7 @@ abstract final class ReservationAccess {
     return FreeReservationQuota.instance.contains(facilityId);
   }
 
-  /// Kalan başvuru/rezervasyon hakkı (sınırsızsa `null`).
+  /// Kalan başvuru hakkı (sınırsızsa `null`).
   static int? get remainingCount {
     if (isUnlimited) return null;
     final paid = _activePaidAccount;
@@ -57,6 +57,16 @@ abstract final class ReservationAccess {
       return FreeReservationQuota.instance.snapshotFor(paid).remaining;
     }
     return FreeReservationQuota.instance.remaining;
+  }
+
+  /// Toplam başvuru hakkı (sınırsızsa `null`).
+  static int? get totalCount {
+    if (isUnlimited) return null;
+    final paid = _activePaidAccount;
+    if (paid != null) {
+      return FreeReservationQuota.instance.snapshotFor(paid).total;
+    }
+    return FreeReservationQuota.limit;
   }
 
   /// Tesisi mevcut hakla (paket veya ücretsiz) açar.

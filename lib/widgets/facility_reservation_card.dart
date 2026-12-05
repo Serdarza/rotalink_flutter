@@ -78,6 +78,9 @@ class FacilityReservationCard extends StatelessWidget {
         : (overrideUnlocked!
               ? null
               : FreeReservationQuota.instance.remaining);
+    final total = overrideUnlocked == null
+        ? ReservationAccess.totalCount
+        : (overrideUnlocked! ? null : FreeReservationQuota.limit);
     final canConsumeQuota = !unlocked && (remaining ?? 0) > 0;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final border = AppColors.borderOf(context);
@@ -99,13 +102,16 @@ class FacilityReservationCard extends StatelessWidget {
             Icons.mark_email_read_outlined,
           ),
         };
+    final quotaSuffix = (remaining != null && total != null && total > 0)
+        ? ' ($remaining / $total)'
+        : (remaining != null ? ' ($remaining hak)' : '');
     final buttonLabel = unlocked
         ? unlockedLabel
         : canConsumeQuota
         ? (paidAccount
-            ? '$unlockedLabel ($remaining hak kaldı)'
-            : 'Ücretsiz Dene ($remaining hak)')
-        : (paidAccount ? 'Paketi Yükselt' : 'Pro ile Başvuruyu Aç');
+            ? '$unlockedLabel$quotaSuffix'
+            : 'Ücretsiz Dene$quotaSuffix')
+        : 'Hakkınız Bitti, Pro ile Devam Edin';
 
     return Padding(
       padding: const EdgeInsets.only(top: 10),
@@ -230,6 +236,19 @@ class FacilityReservationCard extends StatelessWidget {
                 ),
               ),
             ),
+            if (paidAccount && remaining != null && total != null && total > 0)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  'Kalan hak $remaining / $total',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textMutedOf(context),
+                  ),
+                ),
+              ),
             const SizedBox(height: 8),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,

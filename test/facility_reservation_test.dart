@@ -134,11 +134,11 @@ void main() {
         ),
       );
       expect(find.text('Online Rezervasyon Mevcut'), findsOneWidget);
-      expect(find.text('Ücretsiz Dene (1 hak)'), findsOneWidget);
+      expect(find.text('Ücretsiz Dene (1 / 1)'), findsOneWidget);
 
       FreeReservationQuota.instance.applyServerLimit(0);
       await tester.pump();
-      expect(find.text('Pro ile Başvuruyu Aç'), findsOneWidget);
+      expect(find.text('Hakkınız Bitti, Pro ile Devam Edin'), findsOneWidget);
     });
 
     test('Gumus paketi admin fiyat hakkini ceker ve donemde duser', () async {
