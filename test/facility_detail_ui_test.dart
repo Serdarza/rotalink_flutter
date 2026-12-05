@@ -583,6 +583,85 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
+
+  testWidgets(
+    'sivil fiyat null olan sartli tesiste Kalamaz yerine Sartli (teyit gerekli) gosterir',
+    (tester) async {
+      const dsi14 = Misafirhane(
+        isim: 'DSİ 14. Bölge Misafirhanesi',
+        il: 'İstanbul',
+        adres: 'Libadiye Caddesi No:54, Üsküdar / İstanbul',
+        telefon: '(0216) 325 63 20',
+        latitude: 41.0162,
+        longitude: 29.0575,
+        tip: 'DSİ Misafirhanesi',
+      );
+      FacilityPriceRepository.instance.applyJsonString(
+        jsonEncode({
+          'tesisler': [
+            {
+              'il': dsi14.il,
+              'isim': dsi14.isim,
+              'fiyat_sivil': null,
+              'fiyat_kamu_personeli': '800 – 1.200 TL',
+              'fiyat_kurum_personeli': '800 – 1.200 TL',
+              'gecerlilik': '2026 yılı',
+            },
+          ],
+        }),
+      );
+      await tester.pumpWidget(
+        app(
+          SingleChildScrollView(
+            child: FacilityOvernightPriceBox(
+              facility: dsi14,
+              detailPresentation: true,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Şartlı (teyit gerekli)'), findsOneWidget);
+      expect(find.text('Kalamaz'), findsNothing);
+
+      const artvinPolis = Misafirhane(
+        isim: 'Artvin Polisevi',
+        il: 'Artvin',
+        adres: 'Merkez',
+        telefon: '0466 212 00 00',
+        latitude: 41.18,
+        longitude: 41.82,
+        tip: 'Polisevi',
+      );
+      FacilityPriceRepository.instance.applyJsonString(
+        jsonEncode({
+          'tesisler': [
+            {
+              'il': artvinPolis.il,
+              'isim': artvinPolis.isim,
+              'fiyat_sivil': null,
+              'fiyat_kamu_personeli': '800 TL',
+              'fiyat_kurum_personeli': '600 TL',
+              'gecerlilik': '2026 yılı',
+            },
+          ],
+        }),
+      );
+      await tester.pumpWidget(
+        app(
+          SingleChildScrollView(
+            child: FacilityOvernightPriceBox(
+              facility: artvinPolis,
+              detailPresentation: true,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Kalamaz'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
 }
 
 Future<void> reveal(WidgetTester tester, Finder finder) async {

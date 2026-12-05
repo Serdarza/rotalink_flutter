@@ -10,6 +10,7 @@ import '../billing/premium_price_access.dart';
 import '../billing/price_access.dart';
 import '../billing/pro_service.dart';
 import '../constants/facility_pricing.dart';
+import '../constants/facility_stay_rules.dart';
 import '../data/facility_price_repository.dart';
 import '../models/facility_price_entry.dart';
 import '../models/facility_tariff.dart';
@@ -80,6 +81,16 @@ class _FacilityOvernightPriceBoxState extends State<FacilityOvernightPriceBox> {
 
   Misafirhane get _priced =>
       FacilityPriceRepository.instance.resolveFacility(widget.facility);
+
+  /// `fiyat_sivil` null iken tesis kuralı şartlı/açıksa yanlışlıkla "Kalamaz" yazmaz.
+  static String? _resolvedCivilValue(Misafirhane priced) {
+    if (priced.fiyatSivil != null) return priced.fiyatSivil;
+    return switch (FacilityStayRules.forFacility(priced).civilAccess) {
+      StayAccess.notAllowed => null,
+      StayAccess.conditional => 'Şartlı (teyit gerekli)',
+      StayAccess.allowed => 'Tesisle teyit',
+    };
+  }
 
   bool get _unlocked =>
       PriceAccess.unlockedFor(widget.facility.stableFacilityId);
@@ -372,7 +383,7 @@ class _FacilityOvernightPriceBoxState extends State<FacilityOvernightPriceBox> {
                 (
                   label: FacilityPricing.sivilLabel,
                   defined: priced.fiyatSivilDefined,
-                  value: priced.fiyatSivil,
+                  value: _resolvedCivilValue(priced),
                 ),
                 (
                   label: FacilityPricing.kamuLabel,
@@ -720,7 +731,7 @@ class _FacilityOvernightPriceBoxState extends State<FacilityOvernightPriceBox> {
                 _PriceRow(
                   label: FacilityPricing.sivilLabel,
                   defined: priced.fiyatSivilDefined,
-                  value: priced.fiyatSivil,
+                  value: _resolvedCivilValue(priced),
                   labelColor: labelColor,
                   valueColor: valueColor,
                   unavailableColor: unavailableColor,
@@ -823,13 +834,14 @@ class _FacilityOvernightPriceBoxState extends State<FacilityOvernightPriceBox> {
       return minimum == null ? value : formatTl(minimum);
     }
 
+    final sivilVal = _resolvedCivilValue(priced);
     final prices = <({String label, String value, bool unavailable})>[
       if (hasLegacy) ...[
         if (priced.fiyatSivilDefined)
           (
             label: FacilityPricing.sivilLabel,
-            value: summary(priced.fiyatSivil),
-            unavailable: priced.fiyatSivil == null,
+            value: summary(sivilVal),
+            unavailable: sivilVal == null,
           ),
         if (priced.fiyatKamuDefined)
           (
