@@ -191,7 +191,7 @@ void main() {
           ),
         ),
       );
-      expect(find.text('Hazır E-posta Başvurusu Mevcut'), findsOneWidget);
+      expect(find.text('Hazır E-posta ile Talep İlet'), findsOneWidget);
       expect(find.text('E-Posta İle Başvuru Talebi Oluştur'), findsOneWidget);
     });
 

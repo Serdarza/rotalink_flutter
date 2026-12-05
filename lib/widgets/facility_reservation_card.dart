@@ -95,7 +95,7 @@ class FacilityReservationCard extends StatelessWidget {
             Icons.open_in_new_rounded,
           ),
           ReservationFlowKind.email || ReservationFlowKind.phoneOnly => (
-            'Hazır E-posta Başvurusu Mevcut',
+            'Hazır E-posta ile Talep İlet',
             AppColors.primary,
             '',
             'E-Posta İle Başvuru Talebi Oluştur',
