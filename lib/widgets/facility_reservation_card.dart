@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -25,7 +24,7 @@ enum ReservationFlowKind { online, email, whatsapp, phoneOnly }
 ///
 /// Akıllı akışları destekler:
 /// 1. Online rezervasyon linki varsa: ön özet + resmi sisteme yönlendirme
-/// 2. Kurumsal e-posta varsa: hazır resmî başvuru metni + `mailto:` (+ varsa WhatsApp seçeneği + kopyalama)
+/// 2. Kurumsal e-posta varsa: hazır resmî başvuru metni + `mailto:` (+ varsa WhatsApp seçeneği)
 /// 3. Online yoksa ve tesis cep numarası varsa: hazır WhatsApp başvuru mesajı + `wa.me` yönlendirme
 class FacilityReservationCard extends StatelessWidget {
   const FacilityReservationCard({
@@ -535,29 +534,12 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'WhatsApp açılamadı. Başvuru metnini kopyalayıp doğrudan gönderebilirsiniz.',
+            'WhatsApp açılamadı. Cihazınızda WhatsApp yüklü olduğundan emin olun.',
           ),
         ),
       );
     }
   }
-
-  Future<void> _copyMessage(String text, String toast) async {
-    await _saveProfile();
-    await Clipboard.setData(ClipboardData(text: text));
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(toast)));
-  }
-
-  Future<void> _copyWhatsAppText() => _copyMessage(
-    ReservationMessageBuilder.buildEmailBody(widget.facility, _draft),
-    'WhatsApp başvuru metni kopyalandı.',
-  );
-
-  Future<void> _copyQuickText() => _copyMessage(
-    ReservationMessageBuilder.buildQuickText(widget.facility, _draft),
-    'WhatsApp / dilekçe metni kopyalandı.',
-  );
 
   Future<void> _scheduleReminder() async {
     final now = DateTime.now();
@@ -1067,13 +1049,6 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
             padding: const EdgeInsets.symmetric(vertical: 13),
           ),
         ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          key: const ValueKey('reservation-copy-whatsapp-btn'),
-          onPressed: _copyWhatsAppText,
-          icon: const Icon(Icons.copy_rounded, size: 18),
-          label: const Text('Başvuru Metnini Kopyala'),
-        ),
       ],
     );
   }
@@ -1120,18 +1095,6 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
           ),
         ),
         const SizedBox(height: 10),
-        FilledButton.icon(
-          key: const ValueKey('reservation-copy-quick-btn'),
-          onPressed: _copyQuickText,
-          icon: const Icon(Icons.copy_all_rounded, size: 18),
-          label: const Text('WhatsApp / Dilekçe Metnini Kopyala'),
-          style: FilledButton.styleFrom(
-            backgroundColor: AppColors.primary,
-            foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(vertical: 12),
-          ),
-        ),
-        const SizedBox(height: 8),
         Row(
           children: [
             Expanded(
