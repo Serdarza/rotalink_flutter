@@ -37,6 +37,7 @@ import '../services/nominatim_geocode_cache.dart';
 import '../services/place_resolver.dart';
 import '../services/place_suggestions.dart';
 import '../theme/app_colors.dart';
+import '../theme/ara_ui.dart';
 import '../utils/facility_phone_dialer.dart';
 import '../utils/il_ilce.dart';
 import '../utils/maps_launch.dart';
@@ -53,9 +54,16 @@ import '../widgets/province_count_icon.dart';
 /// yeni bir bölge gösterildiğinde sunucuda düşer. Aynı bölgede mesafe ve tür
 /// değiştirmek yeni hak açmaz. Sonuçsuz arama da hak düşürmez.
 class LocationDiscoveryScreen extends StatefulWidget {
-  const LocationDiscoveryScreen({super.key, required this.repository});
+  const LocationDiscoveryScreen({
+    super.key,
+    required this.repository,
+    this.onShowList,
+  });
 
   final FirebaseRotaRepository repository;
+
+  /// Konaklama sonuçlarından "Harita" seçildiyse listeye geri dönme callback'i.
+  final VoidCallback? onShowList;
 
   static bool Function()? tryConsumeBack;
 
@@ -2263,6 +2271,12 @@ class _LocationDiscoveryScreenState extends State<LocationDiscoveryScreen> {
                   right: 12,
                   child: _searchCard(context),
                 ),
+                if (widget.onShowList != null && !_suggestionsOpen)
+                  Positioned(
+                    top: topInset + 80,
+                    right: 12,
+                    child: _listMapToggle(context, widget.onShowList!),
+                  ),
                 if (_suggestionsOpen)
                   Positioned(
                     left: 12,
@@ -2281,7 +2295,7 @@ class _LocationDiscoveryScreenState extends State<LocationDiscoveryScreen> {
                   ),
                 if (_error != null && !_suggestionsOpen)
                   Positioned(
-                    top: topInset + 84,
+                    top: topInset + (widget.onShowList != null ? 132 : 84),
                     left: 16,
                     right: 16,
                     child: _mapNote(context, _error!),
@@ -2387,6 +2401,78 @@ class _LocationDiscoveryScreenState extends State<LocationDiscoveryScreen> {
           tooltip: tooltip,
           onPressed: onPressed,
           icon: child ?? Icon(icon, color: const Color(0xFF008C95)),
+        ),
+      ),
+    );
+  }
+
+  Widget _listMapToggle(BuildContext context, VoidCallback onShowList) {
+    final segments = [
+      (icon: Icons.view_list_rounded, label: 'Liste', selected: false, onTap: onShowList),
+      (icon: Icons.map_rounded, label: 'Harita', selected: true, onTap: null),
+    ];
+    return Material(
+      elevation: 3,
+      shadowColor: Colors.black26,
+      borderRadius: BorderRadius.circular(12),
+      color: AppColors.surfaceOf(context),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AraUi.secondaryActionBorderOf(context)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(2),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final seg in segments)
+                Semantics(
+                  button: true,
+                  selected: seg.selected,
+                  label: seg.label,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: seg.onTap,
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 38),
+                      padding: const EdgeInsets.symmetric(horizontal: 11),
+                      decoration: BoxDecoration(
+                        color: seg.selected
+                            ? AraUi.activeFill
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            seg.icon,
+                            size: 16,
+                            color: seg.selected
+                                ? AraUi.activeForeground
+                                : AraUi.inactiveForegroundOf(context),
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            seg.label,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: seg.selected
+                                  ? FontWeight.w700
+                                  : FontWeight.w600,
+                              color: seg.selected
+                                  ? AraUi.activeForeground
+                                  : AraUi.inactiveForegroundOf(context),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

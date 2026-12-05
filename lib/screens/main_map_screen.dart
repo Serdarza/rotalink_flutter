@@ -69,6 +69,7 @@ import '../widgets/weather_bottom_sheet.dart';
 import '../widgets/rotalink_app_drawer.dart';
 import '../widgets/rotalink_app_header.dart';
 import '../services/review_repository.dart';
+import 'location_discovery_screen.dart';
 import 'route_plan_screen.dart';
 import 'yorum_screen.dart';
 
@@ -511,10 +512,28 @@ class _MainMapScreenState extends ConsumerState<MainMapScreen>
     super.dispose();
   }
 
-  /// Liste (`true`) / Harita (`false`) görünümü. Arama, filtre, kategori ve
-  /// marker seçimi korunur; harita yalnızca açığa çıkar/gizlenir.
+  /// Liste (`true`) / Harita (`false`) görünümü.
+  /// Harita seçildiğinde alt sekmedeki güncel [LocationDiscoveryScreen]
+  /// açılır; listeden dönünce arama, filtre ve konum korunur.
   void _setSearchListVisible(bool showList) {
     if (!mounted || !_inlineTabbedSearchOpen) return;
+    if (!showList) {
+      FocusManager.instance.primaryFocus?.unfocus();
+      unawaited(
+        Navigator.of(context).push<void>(
+          MaterialPageRoute<void>(
+            settings: const RouteSettings(
+              name: RotalinkShellRoutes.locationDiscovery,
+            ),
+            builder: (routeContext) => LocationDiscoveryScreen(
+              repository: widget.repository,
+              onShowList: () => Navigator.of(routeContext).maybePop(),
+            ),
+          ),
+        ),
+      );
+      return;
+    }
     if (showList == isSheetVisible) return;
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => isSheetVisible = showList);

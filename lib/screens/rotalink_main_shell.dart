@@ -311,10 +311,13 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
     unawaited(() async {
       await _ensureMapReady();
       if (!_surfaceCurrent(epoch)) return;
-      await _revealAfterRoutePush(
-        _bodyNav?.pushNamed(RotalinkShellRoutes.locationDiscovery),
-        epoch: epoch,
-      );
+      final nav = _bodyNav;
+      final push =
+          nav != null &&
+              _currentRouteName(nav) == RotalinkShellRoutes.locationDiscovery
+          ? nav.pushReplacementNamed(RotalinkShellRoutes.locationDiscovery)
+          : nav?.pushNamed(RotalinkShellRoutes.locationDiscovery);
+      await _revealAfterRoutePush(push, epoch: epoch);
     }());
   }
 
