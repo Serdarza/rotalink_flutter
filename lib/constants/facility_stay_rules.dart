@@ -57,6 +57,9 @@ abstract final class FacilityStayRules {
         normalizeForSearch(m.isim).contains('giresunpolisevi')) {
       return _giresunPolisevi;
     }
+    if (isim.contains('uygulamaotel') || tip.contains('uygulamaotel')) {
+      return _uygulamaOteli;
+    }
     if (has('ogretmen')) {
       if (normalizeForSearch(m.il) == 'bilecik' &&
           normalizeForSearch(m.isim).contains('yenipazar')) {

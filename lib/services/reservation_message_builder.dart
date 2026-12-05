@@ -47,7 +47,6 @@ abstract final class ReservationMessageBuilder {
     Misafirhane facility,
     ReservationRequestDraft draft,
   ) {
-    final rule = FacilityStayRules.forFacility(facility);
     final facilityTitle = facility.isim.trim().isEmpty
         ? 'İlgili Tesis'
         : facility.isim.trim();
@@ -85,7 +84,7 @@ abstract final class ReservationMessageBuilder {
       ..writeln()
       ..writeln(
         'Müsaitlik, güncel gecelik ücret ve varsa gerekli belgeler '
-        '(${rule.authority}) hakkında geri dönüşünüzü rica eder, iyi çalışmalar dilerim.',
+        'hakkında geri dönüşünüzü rica eder, iyi çalışmalar dilerim.',
       )
       ..writeln()
       ..writeln('Saygılarımla,')
