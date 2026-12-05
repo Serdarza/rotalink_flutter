@@ -435,6 +435,10 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
       if (onMap && LocationDiscoveryScreen.tryConsumeBack?.call() == true) {
         return;
       }
+      if (onMap && _selected == RotalinkBottomNavItem.route) {
+        _goHome();
+        return;
+      }
       // Keşfet tam sayfa sekmedir; son rota kapanınca ana menüye dön.
       // Arama/favori/rota harita üstündedir — Yorum/karşılaştır kapanınca
       // listeyi bozma.
