@@ -417,7 +417,6 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
   final _noteCtrl = TextEditingController();
   bool _loadingProfile = true;
   bool _showEmailFormForOnline = false;
-  bool _mailtoFailed = false;
 
   @override
   void initState() {
@@ -510,35 +509,14 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
       launched = false;
     }
     if (!launched && mounted) {
-      setState(() => _mailtoFailed = true);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Varsayılan e-posta uygulaması açılamadı. Aşağıdan alıcı ve metni tek tıkla kopyalayabilirsiniz.',
+            'Varsayılan e-posta uygulaması açılamadı. Lütfen cihazınızda bir e-posta uygulaması kurulu olduğundan emin olun.',
           ),
         ),
       );
     }
-  }
-
-  Future<void> _copyEmailPayload() async {
-    await _saveProfile();
-    final to = widget.facility.contactEmails.join(', ');
-    final subject = ReservationMessageBuilder.buildEmailSubject(
-      widget.facility,
-      _draft,
-    );
-    final body = ReservationMessageBuilder.buildEmailBody(
-      widget.facility,
-      _draft,
-    );
-    await Clipboard.setData(
-      ClipboardData(text: 'Alıcı: $to\nKonu: $subject\n\n$body'),
-    );
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Alıcı adresi ve başvuru metni kopyalandı.')),
-    );
   }
 
   Future<void> _sendWhatsApp() async {
@@ -1037,17 +1015,6 @@ class _FacilityReservationSheetState extends State<_FacilityReservationSheet> {
             ),
           ),
         ],
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          key: const ValueKey('reservation-copy-email-btn'),
-          onPressed: _copyEmailPayload,
-          icon: const Icon(Icons.copy_rounded, size: 18),
-          label: Text(
-            _mailtoFailed
-                ? 'Alıcı Adresi ve Metni Kopyala (Önerilen)'
-                : 'Alıcı Adresi ve Metni Kopyala',
-          ),
-        ),
       ],
     );
   }
