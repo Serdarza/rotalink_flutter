@@ -272,7 +272,7 @@
     {
         "il":  "Ankara",
         "isim":  "İlksan Ankara Konukevi",
-        "rezervasyonUrl":  "https://ilkyatirimgrup.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "ilkyatirimgrupankara@ilkyatirimgrup.com.tr"
     },
     {
@@ -391,12 +391,6 @@
     },
     {
         "il":  "Antalya",
-        "isim":  "Antalya Sayıştay Başkanlığı Eğitim ve Dinlenme Tesisleri",
-        "rezervasyonUrl":  "https://manavgatkampbasvuru.sayistay.gov.tr",
-        "eposta":  ""
-    },
-    {
-        "il":  "Antalya",
         "isim":  "ATGV Antalya Eğitim ve Sosyal Tesisi",
         "rezervasyonUrl":  "",
         "eposta":  "info@atgvantalya.com"
@@ -494,7 +488,7 @@
     {
         "il":  "Balıkesir",
         "isim":  "Balıkesir Ayvalık Vilayetler Evi (VE Hotels)",
-        "rezervasyonUrl":  "https://www.vehotelsayvalik.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "info@vehotelayvalik.com"
     },
     {
@@ -776,7 +770,7 @@
     {
         "il":  "Çanakkale",
         "isim":  "Çanakkale 18 Mart Üniversitesi Dardanos Yerleşkesi ve Uygulama Oteli",
-        "rezervasyonUrl":  "https://www.dardanosyerleskesihotel.com",
+        "rezervasyonUrl":  "",
         "eposta":  "dardanos@comu.edu.tr"
     },
     {
@@ -982,12 +976,6 @@
         "isim":  "Akçakoca Öğretmen Evi",
         "rezervasyonUrl":  "https://www.akcakocaogretmenevi.com.tr",
         "eposta":  "akcakocaogretmenevi@hotmail.com"
-    },
-    {
-        "il":  "Düzce",
-        "isim":  "Ankara Büyükşehir Belediyesi Akçakoca Kampı",
-        "rezervasyonUrl":  "https://tatilkamplari.ankara.bel.tr",
-        "eposta":  ""
     },
     {
         "il":  "Düzce",
@@ -1238,7 +1226,7 @@
     {
         "il":  "Eskişehir",
         "isim":  "Eskişehir Osmangazi Üniversitesi Konukevi",
-        "rezervasyonUrl":  "https://otel.ogu.edu.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "esoguotel@ogu.edu.tr"
     },
     {
@@ -1544,19 +1532,19 @@
     {
         "il":  "İstanbul",
         "isim":  "Fatih Eminönü Cankurtaran Öğretmenevi (ASO)",
-        "rezervasyonUrl":  "https://cankurtaran.mebogretmenevi.com/booking/",
+        "rezervasyonUrl":  "",
         "eposta":  "cankurtaranogretmenevi34@gmail.com"
     },
     {
         "il":  "İstanbul",
         "isim":  "İlksan İstanbul Anadolu Yakası Eğitimciler Konukevi",
-        "rezervasyonUrl":  "https://ilkyatirimgrup.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "ilkyatirimgrupkartal@ilkyatirimgrup.com.tr"
     },
     {
         "il":  "İstanbul",
         "isim":  "İlksan Kartal Konukevi",
-        "rezervasyonUrl":  "https://ilkyatirimgrup.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "ilkyatirimgrupkartal@ilkyatirimgrup.com.tr"
     },
     {
@@ -1616,13 +1604,13 @@
     {
         "il":  "İstanbul",
         "isim":  "İstanbul Tapu Kadastro Vakfı Misafirhanesi",
-        "rezervasyonUrl":  "https://takavportal.org.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "info@takav.org.tr"
     },
     {
         "il":  "İstanbul",
         "isim":  "İstanbul Teknik Üniversitesi Maçka Oteli",
-        "rezervasyonUrl":  "https://itusosyaltesisleri.com",
+        "rezervasyonUrl":  "",
         "eposta":  "otel@itusosyaltesisleri.com"
     },
     {
@@ -1718,7 +1706,7 @@
     {
         "il":  "İzmir",
         "isim":  "İlksan İzmir Konukevi",
-        "rezervasyonUrl":  "https://ilkyatirimgrup.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "bilgi@ilkyatirimgrup.com.tr"
     },
     {
@@ -1808,7 +1796,7 @@
     {
         "il":  "İzmir",
         "isim":  "İzmir TAKAV Sosyal Tesisleri",
-        "rezervasyonUrl":  "https://takavportal.org.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "info@takav.org.tr"
     },
     {
@@ -1898,7 +1886,7 @@
     {
         "il":  "Karabük",
         "isim":  "Merkez Karabük Öğretmenevi",
-        "rezervasyonUrl":  "https://karabuk.mebogretmenevi.com/booking/",
+        "rezervasyonUrl":  "",
         "eposta":  "info@karabukogretmenevi.com.tr"
     },
     {
@@ -2024,7 +2012,7 @@
     {
         "il":  "Kayseri",
         "isim":  "Erciyes Üniversitesi Turizm Fakültesi Uygulama Oteli",
-        "rezervasyonUrl":  "https://otel.erciyes.edu.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "otel@erciyes.edu.tr"
     },
     {
@@ -2066,7 +2054,7 @@
     {
         "il":  "Kıbrıs",
         "isim":  "Girne Öğretmenevi",
-        "rezervasyonUrl":  "https://www.girneogretmenevi.com/index.php/on-rezervasyon/",
+        "rezervasyonUrl":  "",
         "eposta":  "girneogretmenevi@hotmail.com"
     },
     {
@@ -3200,7 +3188,7 @@
     {
         "il":  "Trabzon",
         "isim":  "Yol-İş Sendikası Trabzon Misafirhanesi",
-        "rezervasyonUrl":  "https://trabzon.yolisholiday.com.tr",
+        "rezervasyonUrl":  "",
         "eposta":  "trabzon@yolisholiday.com.tr"
     },
     {
