@@ -27,6 +27,7 @@ class Misafirhane {
     this.eposta = '',
     this.eposta2 = '',
     this.rezervasyonUrl = '',
+    this.whatsapp = '',
   });
 
   final String isim;
@@ -86,6 +87,9 @@ class Misafirhane {
   /// `tesisler_rezervasyon.json` veya master — resmi online rezervasyon URL'si.
   final String rezervasyonUrl;
 
+  /// `tesisler_rezervasyon.json` veya master — resmi WhatsApp / mobil rezervasyon numarası.
+  final String whatsapp;
+
   bool get hasOnlineReservation => rezervasyonUrl.trim().isNotEmpty;
 
   /// Tekil ve boş olmayan iletişim e-posta listesi (en fazla 2 adres).
@@ -139,7 +143,9 @@ class Misafirhane {
 
   /// Online rezervasyonu olmayan tesis için WhatsApp'a uygun cep numarası (`905XXXXXXXXX`).
   String? get whatsAppPhoneE164 =>
-      parseTurkishMobileE164(telefon) ?? parseTurkishMobileE164(telefon2);
+      parseTurkishMobileE164(whatsapp) ??
+      parseTurkishMobileE164(telefon) ??
+      parseTurkishMobileE164(telefon2);
 
   /// Online rezervasyon yoksa ve tesisin geçerli cep numarası varsa WhatsApp başvurusu sunulur.
   bool get hasWhatsAppReservation =>
@@ -174,6 +180,7 @@ class Misafirhane {
         eposta: eposta,
         eposta2: eposta2,
         rezervasyonUrl: rezervasyonUrl,
+        whatsapp: whatsapp,
       );
 
   Misafirhane copyWithPriceEntry(FacilityPriceEntry e) => Misafirhane(
@@ -198,6 +205,7 @@ class Misafirhane {
         eposta: eposta,
         eposta2: eposta2,
         rezervasyonUrl: rezervasyonUrl,
+        whatsapp: whatsapp,
       );
 
   Misafirhane copyWithImageUrls(List<String> urls) => Misafirhane(
@@ -222,6 +230,7 @@ class Misafirhane {
         eposta: eposta,
         eposta2: eposta2,
         rezervasyonUrl: rezervasyonUrl,
+        whatsapp: whatsapp,
       );
 
   Misafirhane copyWithAddress({String? adres, String? ilce}) => Misafirhane(
@@ -246,12 +255,14 @@ class Misafirhane {
         eposta: eposta,
         eposta2: eposta2,
         rezervasyonUrl: rezervasyonUrl,
+        whatsapp: whatsapp,
       );
 
   Misafirhane copyWithReservation({
     String? eposta,
     String? eposta2,
     String? rezervasyonUrl,
+    String? whatsapp,
   }) =>
       Misafirhane(
         isim: isim,
@@ -275,6 +286,7 @@ class Misafirhane {
         eposta: (eposta ?? this.eposta).trim(),
         eposta2: (eposta2 ?? this.eposta2).trim(),
         rezervasyonUrl: (rezervasyonUrl ?? this.rezervasyonUrl).trim(),
+        whatsapp: (whatsapp ?? this.whatsapp).trim(),
       );
 
   /// Yerel depolama (`favorites` prefs) için düz JSON.
@@ -291,6 +303,7 @@ class Misafirhane {
         if (eposta.isNotEmpty) 'eposta': eposta,
         if (eposta2.isNotEmpty) 'eposta2': eposta2,
         if (rezervasyonUrl.isNotEmpty) 'rezervasyonUrl': rezervasyonUrl,
+        if (whatsapp.isNotEmpty) 'whatsapp': whatsapp,
       };
 
   static Misafirhane? tryParse(dynamic raw) {
@@ -330,6 +343,11 @@ class Misafirhane {
       'reservation_url',
       'online_rezervasyon',
     ]);
+    final whatsapp = _str(m, const [
+      'whatsapp',
+      'whatsapp_tel',
+      'whatsapp_phone',
+    ]);
     if (isim.isEmpty && il.isEmpty) return null;
 
     return Misafirhane(
@@ -345,6 +363,7 @@ class Misafirhane {
       eposta: eposta,
       eposta2: eposta2,
       rezervasyonUrl: rezervasyonUrl,
+      whatsapp: whatsapp,
     );
   }
 

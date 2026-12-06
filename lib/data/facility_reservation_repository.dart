@@ -20,6 +20,7 @@ class FacilityReservationEntry {
     this.rezervasyonUrl = '',
     this.eposta = '',
     this.eposta2 = '',
+    this.whatsapp = '',
   });
 
   final String il;
@@ -27,9 +28,13 @@ class FacilityReservationEntry {
   final String rezervasyonUrl;
   final String eposta;
   final String eposta2;
+  final String whatsapp;
 
   bool get hasAny =>
-      rezervasyonUrl.isNotEmpty || eposta.isNotEmpty || eposta2.isNotEmpty;
+      rezervasyonUrl.isNotEmpty ||
+      eposta.isNotEmpty ||
+      eposta2.isNotEmpty ||
+      whatsapp.isNotEmpty;
 
   static String matchKey(String il, String isim) =>
       '${normalizeForSearch(il)}\u0001${normalizeForSearch(isim)}';
@@ -91,13 +96,18 @@ class FacilityReservationRepository {
     final url = e.rezervasyonUrl.isNotEmpty ? e.rezervasyonUrl : m.rezervasyonUrl;
     final mail = e.eposta.isNotEmpty ? e.eposta : m.eposta;
     final mail2 = e.eposta2.isNotEmpty ? e.eposta2 : m.eposta2;
-    if (url == m.rezervasyonUrl && mail == m.eposta && mail2 == m.eposta2) {
+    final wa = e.whatsapp.isNotEmpty ? e.whatsapp : m.whatsapp;
+    if (url == m.rezervasyonUrl &&
+        mail == m.eposta &&
+        mail2 == m.eposta2 &&
+        wa == m.whatsapp) {
       return m;
     }
     return m.copyWithReservation(
       rezervasyonUrl: url,
       eposta: mail,
       eposta2: mail2,
+      whatsapp: wa,
     );
   }
 
@@ -224,13 +234,18 @@ class FacilityReservationRepository {
             sanitized2.toLowerCase() != mail.toLowerCase()
         ? sanitized2
         : '';
-    if (url.isEmpty && mail.isEmpty && mail2.isEmpty) return null;
+    final rawWa = _str(m, const ['whatsapp', 'whatsapp_tel', 'whatsapp_phone']);
+    final wa = Misafirhane.parseTurkishMobileE164(rawWa) != null
+        ? rawWa.trim()
+        : '';
+    if (url.isEmpty && mail.isEmpty && mail2.isEmpty && wa.isEmpty) return null;
     return FacilityReservationEntry(
       il: il,
       isim: isim,
       rezervasyonUrl: url,
       eposta: mail,
       eposta2: mail2,
+      whatsapp: wa,
     );
   }
 

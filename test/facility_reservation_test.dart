@@ -126,6 +126,47 @@ void main() {
       );
       expect(single.contactEmails, ['aynisi@ornek.gov.tr']);
     });
+
+    test('whatsapp overlay alani iki sabit hat varken bile cep numarasini cozer', () {
+      FacilityReservationRepository.instance.loadFromRawJsonForTest('''
+      [
+        {
+          "il": "Adıyaman",
+          "isim": "Adıyaman Öğretmenevi",
+          "rezervasyonUrl": "",
+          "eposta": "",
+          "whatsapp": "0545 827 71 02"
+        },
+        {
+          "il": "Ankara",
+          "isim": "Sabit Hat Red Testi",
+          "rezervasyonUrl": "",
+          "eposta": "",
+          "whatsapp": "0312 111 22 33"
+        }
+      ]
+      ''');
+
+      expect(FacilityReservationRepository.instance.count, 1);
+      const base = Misafirhane(
+        isim: 'Adıyaman Öğretmenevi',
+        il: 'Adıyaman',
+        adres: 'Merkez',
+        telefon: '(0416) 2022468',
+        telefon2: '0416 214 24 11',
+        latitude: 37.76,
+        longitude: 38.27,
+        tip: 'Öğretmenevi',
+      );
+      final resolved = FacilityReservationRepository.instance.resolveFacility(
+        base,
+      );
+      expect(resolved.whatsapp, '0545 827 71 02');
+      expect(resolved.whatsAppPhoneE164, '905458277102');
+      expect(resolved.hasWhatsAppReservation, isTrue);
+      expect(resolved.telefon2, '0416 214 24 11');
+      expect(FacilityReservationRepository.instance.hasReservationFor(base), isTrue);
+    });
   });
 
   group('ReservationMessageBuilder & Reminder', () {
