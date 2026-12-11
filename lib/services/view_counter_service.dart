@@ -4,7 +4,16 @@ import 'package:flutter/foundation.dart';
 import 'review_repository.dart';
 
 /// Görüntülenme sayacı kategorileri (Firestore belge kimliğinin ön eki).
-enum ViewCategory { konaklama, kamp, gezi, yemek, hediyelik, sosyal }
+enum ViewCategory {
+  konaklama,
+  kamp,
+  gezi,
+  yemek,
+  hediyelik,
+  sosyal,
+  kampanya,
+  rehber,
+}
 
 /// Tüm kategoriler için ortak görüntülenme sayacı.
 ///
@@ -86,6 +95,20 @@ class ViewCounterService {
     } finally {
       _inFlight.remove(id);
     }
+  }
+
+  @visibleForTesting
+  void seedCacheForTest(String id, int count) {
+    _cache[id] = count;
+    changes.value++;
+  }
+
+  @visibleForTesting
+  void clearCacheForTest() {
+    _cache.clear();
+    _inFlight.clear();
+    _recordedThisSession.clear();
+    changes.value++;
   }
 
   /// 1248 → "1.248" (Türkçe binlik ayracı).

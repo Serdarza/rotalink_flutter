@@ -7,10 +7,12 @@ import 'package:url_launcher/url_launcher.dart';
 import '../data/firebase_rota_repository.dart';
 import '../data/guide_engagement_store.dart';
 import '../models/guide_item.dart';
+import '../services/view_counter_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/ara_ui.dart';
 import '../utils/main_map_search.dart';
 import '../utils/search_normalize.dart';
+import '../widgets/view_count_label.dart';
 
 /// Tekil rehber detay ekranı — 1 dakikalık özet, pratik maddeler,
 /// ilgili il misafirhane köprüsü ve kaydet/faydalı/paylaş eylemleri.
@@ -74,27 +76,42 @@ class GuideDetailScreen extends StatelessWidget {
       GuideEngagementStore.instance.savedIds,
       GuideEngagementStore.instance.likedIds,
     ]);
+    final viewId = ViewCounterService.keyFor(
+      ViewCategory.rehber,
+      '',
+      guide.id,
+    );
 
-    return Scaffold(
-      backgroundColor: pageBg,
-      appBar: AppBar(
-        title: Text(guide.effectiveBadge),
-        backgroundColor: cat.accentColor,
-        foregroundColor: Colors.white,
-        elevation: 0,
-      ),
-      body: ListenableBuilder(
-        listenable: listenable,
-        builder: (context, _) {
-          final saved = GuideEngagementStore.instance.isSaved(guide.id);
-          final liked = GuideEngagementStore.instance.isLiked(guide.id);
+    return ViewRecorder(
+      viewId: viewId,
+      child: Scaffold(
+        backgroundColor: pageBg,
+        appBar: AppBar(
+          title: Text(guide.effectiveBadge),
+          backgroundColor: cat.accentColor,
+          foregroundColor: Colors.white,
+          elevation: 0,
+        ),
+        body: ListenableBuilder(
+          listenable: listenable,
+          builder: (context, _) {
+            final saved = GuideEngagementStore.instance.isSaved(guide.id);
+            final liked = GuideEngagementStore.instance.isLiked(guide.id);
 
-          return ListView(
-            padding: const EdgeInsets.only(bottom: 28),
-            children: [
-              _HeroBanner(guide: guide),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+            return ListView(
+              padding: const EdgeInsets.only(bottom: 28),
+              children: [
+                _HeroBanner(guide: guide),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: ViewCountLabel(
+                    viewId: viewId,
+                    minCount: 10,
+                    topPadding: 10,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -162,9 +179,10 @@ class GuideDetailScreen extends StatelessWidget {
                   ],
                 ),
               ),
-            ],
-          );
-        },
+              ],
+            );
+          },
+        ),
       ),
     );
   }

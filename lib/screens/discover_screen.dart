@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../data/campaign_filter_prefs.dart';
 import '../data/campaign_repository.dart';
@@ -613,43 +614,63 @@ class _CampaignBadges extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
+    final dark = AppColors.isDark(context);
     final pct = insights.maxDiscountPercent;
     final left = insights.daysLeft(now);
     final badges = <Widget>[
+      if (insights.isFree)
+        _Badge(
+          text: 'Ücretsiz',
+          icon: Icons.verified_outlined,
+          fg: dark ? const Color(0xFF6EE7B7) : const Color(0xFF0F766E),
+          bg: dark
+              ? const Color(0xFF10B981).withValues(alpha: 0.22)
+              : const Color(0xFFE0F2F1),
+        ),
       if (pct != null)
         _Badge(
           text: '%$pct indirim',
           icon: Icons.local_offer_outlined,
-          fg: const Color(0xFF1B5E20),
-          bg: const Color(0xFFE8F5E9),
+          fg: dark ? const Color(0xFF86EFAC) : const Color(0xFF1B5E20),
+          bg: dark
+              ? const Color(0xFF22C55E).withValues(alpha: 0.20)
+              : const Color(0xFFE8F5E9),
         ),
       if (insights.isNew(now))
-        const _Badge(
+        _Badge(
           text: 'Yeni',
           icon: Icons.fiber_new_outlined,
-          fg: Color(0xFF0D47A1),
-          bg: Color(0xFFE3F2FD),
+          fg: dark ? const Color(0xFF93C5FD) : const Color(0xFF0D47A1),
+          bg: dark
+              ? const Color(0xFF3B82F6).withValues(alpha: 0.22)
+              : const Color(0xFFE3F2FD),
         ),
       if (left != null && left >= 0)
         left == 0
-            ? const _Badge(
+            ? _Badge(
                 text: 'Bugün son gün',
                 icon: Icons.timer_outlined,
-                fg: Color(0xFFB71C1C),
-                bg: Color(0xFFFFEBEE),
+                fg: dark ? const Color(0xFFFCA5A5) : const Color(0xFFB71C1C),
+                bg: dark
+                    ? const Color(0xFFEF4444).withValues(alpha: 0.22)
+                    : const Color(0xFFFFEBEE),
               )
             : left <= 7
             ? _Badge(
                 text: 'Son $left gün',
                 icon: Icons.timer_outlined,
-                fg: const Color(0xFFE65100),
-                bg: const Color(0xFFFFF3E0),
+                fg: dark ? const Color(0xFFFDBA74) : const Color(0xFFE65100),
+                bg: dark
+                    ? const Color(0xFFF97316).withValues(alpha: 0.22)
+                    : const Color(0xFFFFF3E0),
               )
             : _Badge(
                 text: 'Son gün ${_date(insights.endDate!)}',
                 icon: Icons.event_outlined,
-                fg: const Color(0xFF546E7A),
-                bg: const Color(0xFFF1F4F6),
+                fg: dark ? const Color(0xFFCBD5E1) : const Color(0xFF546E7A),
+                bg: dark
+                    ? const Color(0xFF64748B).withValues(alpha: 0.24)
+                    : const Color(0xFFF1F4F6),
               ),
     ];
     if (badges.isEmpty) return const SizedBox.shrink();
@@ -711,11 +732,42 @@ class _CampaignDiscoverCard extends StatelessWidget {
   final CampaignAudience audience;
   final VoidCallback onOpenDetail;
 
+  Future<void> _shareCampaign() async {
+    final buf = StringBuffer()..writeln(campaign.title);
+    if (campaign.organization.trim().isNotEmpty) {
+      buf.writeln('Kurum: ${campaign.organization.trim()}');
+    }
+    if ((campaign.linkUrl ?? '').trim().isNotEmpty) {
+      buf.writeln(campaign.linkUrl!.trim());
+    }
+    buf
+      ..writeln()
+      ..writeln('Rotalink Kampanyalar');
+    await Share.share(buf.toString().trim(), subject: campaign.title);
+  }
+
+  static String _formatDate(DateTime d) {
+    final l = d.toLocal();
+    return '${l.day.toString().padLeft(2, '0')}.${l.month.toString().padLeft(2, '0')}.${l.year}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final title = campaign.title;
-    final summary = campaign.summary;
-    final tags = campaign.tags;
+    final summary = campaign.summary.trim();
+    final insights = CampaignInsights.of(campaign);
+    final org = campaign.organization.trim();
+    final showOrg = org.isNotEmpty && foldTr(org) != foldTr(audience.label);
+    final metaLine = showOrg ? '${audience.label} · $org' : audience.label;
+    final visibleTags = campaign.tags
+        .where((t) {
+          final clean = t.trim();
+          if (clean.isEmpty) return false;
+          if (insights.isFree && foldTr(clean) == 'ucretsiz') return false;
+          return true;
+        })
+        .take(3)
+        .toList(growable: false);
     final icon = campaignSmartIconData(title, summary);
     final dark = AppColors.isDark(context);
     final tint = dark
@@ -765,29 +817,31 @@ class _CampaignDiscoverCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        audience.label,
+                        metaLine,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: tint,
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      _CampaignBadges(insights: CampaignInsights.of(campaign)),
-                      const SizedBox(height: 4),
-                      Text(
-                        summary,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                      if (tags.isNotEmpty) ...[
+                      _CampaignBadges(insights: insights),
+                      if (summary.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          summary,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                      if (visibleTags.isNotEmpty) ...[
                         const SizedBox(height: 10),
                         Wrap(
                           spacing: 6,
                           runSpacing: 6,
-                          children: tags
-                              .where((t) => t.trim().isNotEmpty)
-                              .take(3)
+                          children: visibleTags
                               .map(
                                 (t) => Container(
                                   padding: const EdgeInsets.symmetric(
@@ -818,17 +872,82 @@ class _CampaignDiscoverCard extends StatelessWidget {
                               .toList(),
                         ),
                       ],
-                      const SizedBox(height: 8),
-                      const Align(
-                        alignment: Alignment.centerRight,
-                        child: Text(
-                          AppStrings.campaignDetailCta,
-                          style: TextStyle(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 13,
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          if (campaign.createdAt != null)
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    Icons.schedule_rounded,
+                                    size: 13,
+                                    color: AppColors.textMutedOf(context),
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Flexible(
+                                    child: Text(
+                                      _formatDate(campaign.createdAt!),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.textMutedOf(context),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )
+                          else
+                            const Spacer(),
+                          Tooltip(
+                            message: 'Paylaş',
+                            child: InkWell(
+                              onTap: () => unawaited(_shareCampaign()),
+                              borderRadius: BorderRadius.circular(20),
+                              child: Padding(
+                                padding: const EdgeInsets.all(6),
+                                child: Icon(
+                                  Icons.share_rounded,
+                                  size: 17,
+                                  color: AppColors.textMutedOf(context),
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.primarySoftOf(context),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  AppStrings.campaignDetailCta,
+                                  style: TextStyle(
+                                    color: AppColors.primary,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 12.5,
+                                  ),
+                                ),
+                                SizedBox(width: 4),
+                                Icon(
+                                  Icons.arrow_forward_rounded,
+                                  size: 14,
+                                  color: AppColors.primary,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),

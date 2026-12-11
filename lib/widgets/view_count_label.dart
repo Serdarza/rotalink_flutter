@@ -25,12 +25,18 @@ class _ViewRecorderState extends State<ViewRecorder> {
   Widget build(BuildContext context) => widget.child;
 }
 
-/// Kart içi küçük "👁 1.248 kişi inceledi" satırı. Sayı 0 ise hiçbir şey çizmez.
+/// Kart içi küçük "👁 1.248 kişi inceledi" satırı. [minCount] altındaysa gizli kalır.
 class ViewCountLabel extends StatefulWidget {
-  const ViewCountLabel({super.key, required this.viewId, this.topPadding = 6});
+  const ViewCountLabel({
+    super.key,
+    required this.viewId,
+    this.topPadding = 6,
+    this.minCount = 1,
+  });
 
   final String viewId;
   final double topPadding;
+  final int minCount;
 
   @override
   State<ViewCountLabel> createState() => _ViewCountLabelState();
@@ -72,7 +78,7 @@ class _ViewCountLabelState extends State<ViewCountLabel> {
 
   @override
   Widget build(BuildContext context) {
-    if (_count < 1) return const SizedBox.shrink();
+    if (_count < widget.minCount) return const SizedBox.shrink();
     return Padding(
       padding: EdgeInsets.only(top: widget.topPadding),
       child: Row(

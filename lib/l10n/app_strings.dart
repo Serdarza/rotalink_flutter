@@ -102,6 +102,7 @@ abstract final class AppStrings {
   static const String routePlanInsufficientLocations =
       'Rota için yeterli konum bulunamadı.';
   static const String bottomDiscover = 'Kampanya';
+  static const String bottomExplore = 'Keşfet';
   static const String drawerSubtitle = 'Akıllı Seyahat Rehberiniz';
   static const String drawerVersionPrefix = 'Sürüm: ';
 

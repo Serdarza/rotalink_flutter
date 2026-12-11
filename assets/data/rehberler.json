@@ -11,7 +11,7 @@
       "aktif": true,
       "yayinBaslangic": "2026-10-01",
       "yayinBitis": "2027-04-30",
-      "oncelik": 1,
+      "oncelik": 10,
       "resmiLink": "https://ebilet.tcddtasimacilik.gov.tr",
       "bagliIller": ["Kars", "Erzurum", "Erzincan", "Sivas"],
       "ozetKutular": [
@@ -38,7 +38,7 @@
       "aktif": true,
       "yayinBaslangic": "",
       "yayinBitis": "",
-      "oncelik": 2,
+      "oncelik": 10,
       "resmiLink": "",
       "bagliIller": ["Antalya", "Muğla", "İzmir", "Mersin", "İstanbul"],
       "ozetKutular": [
@@ -65,7 +65,7 @@
       "aktif": true,
       "yayinBaslangic": "",
       "yayinBitis": "",
-      "oncelik": 3,
+      "oncelik": 10,
       "resmiLink": "",
       "bagliIller": ["İstanbul", "Ankara", "İzmir", "Eskişehir"],
       "ozetKutular": [
@@ -91,7 +91,7 @@
       "aktif": true,
       "yayinBaslangic": "",
       "yayinBitis": "",
-      "oncelik": 4,
+      "oncelik": 10,
       "resmiLink": "",
       "bagliIller": ["Aydın", "Antalya", "İzmir", "Hatay"],
       "ozetKutular": [
@@ -117,7 +117,7 @@
       "aktif": true,
       "yayinBaslangic": "",
       "yayinBitis": "",
-      "oncelik": 5,
+      "oncelik": 10,
       "resmiLink": "https://muze.gov.tr",
       "bagliIller": ["İstanbul", "Nevşehir", "İzmir", "Antalya"],
       "ozetKutular": [

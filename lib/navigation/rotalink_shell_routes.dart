@@ -2,6 +2,7 @@
 abstract final class RotalinkShellRoutes {
   static const String home = '/';
   static const String discover = '/discover';
+  static const String exploreHub = '/explore-hub';
   static const String routePlan = '/route';
   static const String about = '/about';
   static const String settings = '/settings';

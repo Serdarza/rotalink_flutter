@@ -8,6 +8,7 @@ import 'package:rotalink_flutter/data/guide_engagement_store.dart';
 import 'package:rotalink_flutter/data/guide_repository.dart';
 import 'package:rotalink_flutter/models/guide_item.dart';
 import 'package:rotalink_flutter/models/misafirhane.dart';
+import 'package:rotalink_flutter/screens/explore_hub_screen.dart';
 import 'package:rotalink_flutter/screens/guide_detail_screen.dart';
 import 'package:rotalink_flutter/screens/guides_hub_screen.dart';
 import 'package:rotalink_flutter/widgets/home_guides_strip.dart';
@@ -116,14 +117,47 @@ void main() {
       expect(items.last.resmiLink, isEmpty);
     });
 
-    test('gomulu assets/data/rehberler.json dosyasi gecerli 5 rehber icerir', () {
+    test('gomulu assets/data/rehberler.json dosyasi gecerli 5 rehber icerir ve oncelik=10 tasir', () {
       final raw = File('assets/data/rehberler.json').readAsStringSync();
       final parsed = GuideItem.parseListFromRoot(jsonDecode(raw));
       expect(parsed.length, 5);
-      expect(
-        parsed.first.id,
-        'dogu-ekspresi-2026-2027',
-      );
+      expect(parsed.every((g) => g.oncelik == 10), isTrue);
+    });
+
+    test('oncelik verilmeyen yeni tarihli haber otomatik en basta yer alir', () {
+      GuideRepository.instance.loadFromRawJsonForTest('''
+      {
+        "rehberler": [
+          {
+            "id": "eski-baslangic",
+            "kategori": "rota",
+            "baslik": "Eski Rehber",
+            "guncellemeTarihi": "2026-12-11",
+            "oncelik": 10
+          },
+          {
+            "id": "yeni-haber",
+            "kategori": "belediye",
+            "baslik": "Yeni Haber",
+            "guncellemeTarihi": "2026-12-15"
+          },
+          {
+            "id": "sabitle",
+            "kategori": "kamu",
+            "baslik": "Sabit Duyuru",
+            "guncellemeTarihi": "2026-12-01",
+            "oncelik": 1
+          }
+        ]
+      }
+      ''');
+
+      final items = GuideRepository.instance.activeGuides();
+      expect(items.map((e) => e.id).toList(), [
+        'sabitle',
+        'yeni-haber',
+        'eski-baslangic',
+      ]);
     });
   });
 
@@ -286,6 +320,46 @@ void main() {
       await tester.pump();
       expect(GuideEngagementStore.instance.isLiked('dogu'), isTrue);
       expect(find.text('Faydalı ✓'), findsOneWidget);
+    });
+
+    testWidgets('ExploreHubScreen 2 buyuk kart ve Son Eklenenler ile secim yaptirir', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(412, 915);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+
+      GuideRepository.instance.loadFromRawJsonForTest(sampleJson);
+      var openedCampaigns = 0;
+      var openedGuides = 0;
+      GuideItem? openedGuide;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ExploreHubScreen(
+            onOpenCampaigns: () => openedCampaigns++,
+            onOpenGuides: () => openedGuides++,
+            onOpenGuide: (g) => openedGuide = g,
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.text('Kampanyalar'), findsOneWidget);
+      expect(find.text('Rehberler & Ücretsiz İmkânlar'), findsOneWidget);
+      expect(find.text('SON EKLENENLER'), findsOneWidget);
+      expect(find.text('Doğu Ekspresi Rehberi'), findsOneWidget);
+
+      await tester.tap(find.text('Kampanyalar'));
+      expect(openedCampaigns, 1);
+
+      await tester.tap(find.text('Rehberler & Ücretsiz İmkânlar'));
+      expect(openedGuides, 1);
+
+      await tester.ensureVisible(find.text('Doğu Ekspresi Rehberi'));
+      await tester.tap(find.text('Doğu Ekspresi Rehberi'));
+      expect(openedGuide?.id, 'dogu');
     });
   });
 }

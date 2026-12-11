@@ -4,9 +4,11 @@ import '../data/firebase_rota_repository.dart';
 import '../data/guide_engagement_store.dart';
 import '../data/guide_repository.dart';
 import '../models/guide_item.dart';
+import '../services/view_counter_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/ara_ui.dart';
 import '../utils/search_normalize.dart';
+import '../widgets/view_count_label.dart';
 import 'guide_detail_screen.dart' show GuideDetailScreen;
 
 /// Kategori ve il filtreli "Rehberler & Ücretsiz İmkânlar" merkezi.
@@ -427,6 +429,15 @@ class _HubGuideCard extends StatelessWidget {
                   style: TextStyle(color: muted, fontSize: 13, height: 1.38),
                 ),
               ],
+              ViewCountLabel(
+                viewId: ViewCounterService.keyFor(
+                  ViewCategory.rehber,
+                  '',
+                  guide.id,
+                ),
+                minCount: 10,
+                topPadding: 6,
+              ),
               const SizedBox(height: 10),
               Row(
                 children: [

@@ -32,6 +32,7 @@ class CampaignInsights {
   CampaignInsights._({
     required this.audiences,
     required this.isUnionOffer,
+    required this.isFree,
     required this.maxDiscountPercent,
     required this.endDate,
     required this.createdAt,
@@ -51,6 +52,9 @@ class CampaignInsights {
 
   /// Sendika / konfederasyon üyelerine özel kampanya.
   final bool isUnionOffer;
+
+  /// Başlık veya etikette açıkça ücretsiz/bedava olarak belirtilen fırsat.
+  final bool isFree;
   final int? maxDiscountPercent;
 
   /// Bitiş günü (yerel tarih, saatsiz).
@@ -100,6 +104,7 @@ class CampaignInsights {
       isUnionOffer: _unionPattern.hasMatch(
         foldTr('${c.organization}\n${c.title}'),
       ),
+      isFree: _isFreeOffer(c),
       maxDiscountPercent: _maxDiscount(text),
       endDate: _endDate(text),
       createdAt: c.createdAt,
@@ -112,6 +117,20 @@ class CampaignInsights {
   static final RegExp _unionPattern = RegExp(
     r'sendika|konfederasyon|[a-z][\s-]sen\b',
   );
+  static final RegExp _freePositive = RegExp(r'\b(?:ucretsiz|bedava)\b');
+  static final RegExp _freeNegated = RegExp(r'(?:ucretsiz|bedava)\s+degil');
+
+  static bool _isFreeOffer(Campaign c) {
+    final title = foldTr(c.title);
+    if (_freeNegated.hasMatch(title)) return false;
+    if (_freePositive.hasMatch(title)) return true;
+    for (final tag in c.tags) {
+      final t = foldTr(tag);
+      if (_freeNegated.hasMatch(t)) return false;
+      if (_freePositive.hasMatch(t)) return true;
+    }
+    return false;
+  }
 
   static const Map<String, CampaignAudience> _tagMap = {
     'ogretmen': CampaignAudience.teacher,

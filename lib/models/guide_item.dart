@@ -83,7 +83,7 @@ class GuideItem {
     this.aktif = true,
     this.yayinBaslangic,
     this.yayinBitis,
-    this.oncelik = 100,
+    this.oncelik = 10,
   });
 
   final String id;
@@ -198,7 +198,7 @@ class GuideItem {
       aktif: m['aktif'] != false,
       yayinBaslangic: _parseDate(_str(m['yayinBaslangic'])),
       yayinBitis: _parseDate(_str(m['yayinBitis'])),
-      oncelik: _parseInt(m['oncelik'], fallback: 100),
+      oncelik: _parseInt(m['oncelik'], fallback: 10),
     );
   }
 

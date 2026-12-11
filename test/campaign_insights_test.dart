@@ -184,4 +184,30 @@ void main() {
       isFalse,
     );
   });
+
+  test('ücretsiz veya bedava fırsatları doğru tespit eder, olumsuzlukları eler', () {
+    final freeTitle = _c({
+      'baslik': 'ÜCRETSİZ Boğaz Turu – Üsküdar Belediyesi',
+      'etiketler': ['İstanbul', 'Gezi'],
+    });
+    expect(CampaignInsights.of(freeTitle).isFree, isTrue);
+
+    final freeTag = _c({
+      'baslik': '7/24 Kütüphane İkramı',
+      'etiketler': ['İstanbul', 'Ücretsiz'],
+    });
+    expect(CampaignInsights.of(freeTag).isFree, isTrue);
+
+    final paidDiscount = _c({
+      'baslik': 'Öğretmenlere %20 İndirim',
+      'etiketler': ['Öğretmen'],
+    });
+    expect(CampaignInsights.of(paidDiscount).isFree, isFalse);
+
+    final negated = _c({
+      'baslik': 'Hizmet ücretsiz değil, indirimlidir',
+      'etiketler': ['Kamu Personeli'],
+    });
+    expect(CampaignInsights.of(negated).isFree, isFalse);
+  });
 }

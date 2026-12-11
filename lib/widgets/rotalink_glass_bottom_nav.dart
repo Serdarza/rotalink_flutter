@@ -93,8 +93,8 @@ class RotalinkGlassBottomNav extends StatelessWidget {
                 ),
                 _NavSlot(
                   selected: selected == RotalinkBottomNavItem.discover,
-                  icon: Icons.card_giftcard_rounded,
-                  label: AppStrings.bottomDiscover,
+                  icon: Icons.explore_rounded,
+                  label: AppStrings.bottomExplore,
                   onTap: onDiscover,
                   anchorKey: navTargetKeys[OnboardingTarget.navDiscover],
                 ),

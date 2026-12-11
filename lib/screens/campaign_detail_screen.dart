@@ -6,7 +6,9 @@ import 'package:url_launcher/url_launcher.dart';
 import '../constants/store_links.dart';
 import '../l10n/app_strings.dart';
 import '../models/campaign.dart';
+import '../services/view_counter_service.dart';
 import '../theme/app_colors.dart';
+import '../widgets/view_count_label.dart';
 
 /// Kotlin [CampaignDetailActivity].
 class CampaignDetailScreen extends StatefulWidget {
@@ -68,44 +70,52 @@ class _CampaignDetailScreenState extends State<CampaignDetailScreen> {
         20 +
         MediaQuery.viewPaddingOf(context).bottom +
         MediaQuery.viewInsetsOf(context).bottom;
+    final viewId = ViewCounterService.keyFor(
+      ViewCategory.kampanya,
+      '',
+      campaign.id.trim().isNotEmpty ? campaign.id : campaign.title,
+    );
 
-    return Scaffold(
-      backgroundColor: AppColors.backgroundMain,
-      appBar: AppBar(title: const Text('Kampanya')),
-      body: SafeArea(
-        top: false,
-        bottom: false,
-        child: ListView(
-          padding: EdgeInsets.fromLTRB(20, 20, 20, bottomPad),
-          children: [
-            Text(
-              campaign.title,
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textStrongOf(context),
-              ),
-            ),
-            if (campaign.organization.isNotEmpty) ...[
-              const SizedBox(height: 8),
+    return ViewRecorder(
+      viewId: viewId,
+      child: Scaffold(
+        backgroundColor: AppColors.backgroundMain,
+        appBar: AppBar(title: const Text('Kampanya')),
+        body: SafeArea(
+          top: false,
+          bottom: false,
+          child: ListView(
+            padding: EdgeInsets.fromLTRB(20, 20, 20, bottomPad),
+            children: [
               Text(
-                campaign.organization,
-                style: const TextStyle(
-                  fontSize: 15,
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w600,
+                campaign.title,
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textStrongOf(context),
                 ),
               ),
-            ],
-            const SizedBox(height: 12),
-            Text(
-              _dateText,
-              style: TextStyle(
-                color: AppColors.textMutedOf(context),
-                fontSize: 13,
+              if (campaign.organization.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  campaign.organization,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 12),
+              Text(
+                _dateText,
+                style: TextStyle(
+                  color: AppColors.textMutedOf(context),
+                  fontSize: 13,
+                ),
               ),
-            ),
-            const SizedBox(height: 16),
+              ViewCountLabel(viewId: viewId, minCount: 10, topPadding: 6),
+              const SizedBox(height: 16),
             Text(
               campaign.summary,
               style: TextStyle(
@@ -162,6 +172,7 @@ class _CampaignDetailScreenState extends State<CampaignDetailScreen> {
           ],
         ),
       ),
+    ),
     );
   }
 }

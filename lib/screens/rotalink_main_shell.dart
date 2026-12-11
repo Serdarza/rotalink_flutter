@@ -29,6 +29,7 @@ import 'about_screen.dart';
 import 'discover_screen.dart';
 import 'favorites_hub_screen.dart';
 import 'deferred_main_map.dart';
+import 'explore_hub_screen.dart';
 import 'guide_detail_screen.dart';
 import 'guides_hub_screen.dart';
 import 'home_dashboard_screen.dart';
@@ -103,7 +104,7 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
     }
     if (!mounted || _bodyNav == null) return;
     if (!CampaignPushService.consumePendingOpen()) return;
-    _openDiscoverTab();
+    _openCampaignsTab();
   }
 
   /// Web linki: içerik ana haritada açılır; alt menü de oraya döner.
@@ -324,7 +325,13 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
     }());
   }
 
-  void _openDiscoverTab() {
+  void _openDiscoverTab() =>
+      _openShellDiscoverRoute(RotalinkShellRoutes.exploreHub);
+
+  void _openCampaignsTab() =>
+      _openShellDiscoverRoute(RotalinkShellRoutes.discover);
+
+  void _openShellDiscoverRoute(String routeName) {
     _returnToSearchHubOnSearchBack = false;
     final epoch = _bumpSurface();
     unawaited(RotalinkSystemUi.applyEdgeToEdge());
@@ -332,11 +339,11 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
     final nav = _bodyNav;
     if (nav != null && nav.canPop()) {
       // Rota gibi üst sayfa varken önce ana rotaya inmek, geçiş animasyonunda
-      // ana ekranı gösterir. Üst sayfanın yerine Kampanya konur.
-      nav.pushReplacementNamed(RotalinkShellRoutes.discover);
+      // ana ekranı gösterir. Üst sayfanın yerine Keşfet/Kampanya konur.
+      nav.pushReplacementNamed(routeName);
     } else {
       nav?.pushNamedAndRemoveUntil(
-        RotalinkShellRoutes.discover,
+        routeName,
         (route) => route.settings.name == RotalinkShellRoutes.home,
       );
     }
@@ -573,8 +580,30 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
       case RotalinkShellRoutes.discover:
         return MaterialPageRoute<void>(
           settings: settings,
-          builder: (_) =>
-              DiscoverScreen(embeddedInShell: true, showBackButton: false),
+          builder: (_) => DiscoverScreen(
+            embeddedInShell: true,
+            showBackButton: settings.arguments == true,
+          ),
+        );
+      case RotalinkShellRoutes.exploreHub:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => ExploreHubScreen(
+            onOpenCampaigns: () => unawaited(
+              _bodyNav?.pushNamed(
+                RotalinkShellRoutes.discover,
+                arguments: true,
+              ),
+            ),
+            onOpenGuides: () =>
+                unawaited(_bodyNav?.pushNamed(RotalinkShellRoutes.guides)),
+            onOpenGuide: (guide) => unawaited(
+              _bodyNav?.pushNamed(
+                RotalinkShellRoutes.guideDetail,
+                arguments: guide,
+              ),
+            ),
+          ),
         );
       case RotalinkShellRoutes.about:
         return MaterialPageRoute<void>(

@@ -1,7 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rotalink_flutter/deeplink/deep_link_target.dart';
 import 'package:rotalink_flutter/services/calendar_event_service.dart';
 import 'package:rotalink_flutter/services/view_counter_service.dart';
+import 'package:rotalink_flutter/widgets/view_count_label.dart';
 
 void main() {
   test('Türkçe sayı biçimi', () {
@@ -49,5 +51,40 @@ void main() {
       CalendarEventService.notesFor(),
       contains(CalendarEventService.appLink),
     );
+  });
+
+  testWidgets('ViewCountLabel minCount altindayken gizlenir, ulasinca gorunur', (
+    tester,
+  ) async {
+    addTearDown(ViewCounterService.instance.clearCacheForTest);
+    final idBelow = ViewCounterService.keyFor(
+      ViewCategory.rehber,
+      '',
+      'dogu-9',
+    );
+    final idAt = ViewCounterService.keyFor(
+      ViewCategory.kampanya,
+      '',
+      'kamp-10',
+    );
+    expect(idBelow, isNot(equals(idAt)));
+
+    ViewCounterService.instance.seedCacheForTest(idBelow, 9);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: ViewCountLabel(viewId: idBelow, minCount: 10)),
+      ),
+    );
+    await tester.pump();
+    expect(find.textContaining('kişi inceledi'), findsNothing);
+
+    ViewCounterService.instance.seedCacheForTest(idAt, 10);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: ViewCountLabel(viewId: idAt, minCount: 10)),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('10 kişi inceledi'), findsOneWidget);
   });
 }
