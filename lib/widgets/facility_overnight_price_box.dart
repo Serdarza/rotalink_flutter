@@ -414,11 +414,11 @@ class _FacilityOvernightPriceBoxState extends State<FacilityOvernightPriceBox> {
     final isDark = brightness == Brightness.dark;
 
     final surface = isDark
-        ? Colors.white.withValues(alpha: 0.06)
-        : const Color(0xFFF3F8F9);
-    final border = isDark
-        ? Colors.white.withValues(alpha: 0.10)
-        : AppColors.primary.withValues(alpha: 0.12);
+        ? const Color(0xFF132620)
+        : const Color(0xFFF1FAF5);
+    final border = const Color(0xFF1E8E68).withValues(
+      alpha: isDark ? 0.30 : 0.24,
+    );
     final labelColor = isDark
         ? Colors.white.withValues(alpha: 0.62)
         : AppColors.textStrongOf(context).withValues(alpha: 0.58);
@@ -805,21 +805,31 @@ class _FacilityOvernightPriceBoxState extends State<FacilityOvernightPriceBox> {
           (label: range.label, value: formatTl(range.min), unavailable: false),
     ];
     final canCalculate = StayCostCalculator.isAvailable(tariff);
+    final isDark = AppColors.isDark(context);
+    final priceBg = isDark
+        ? const Color(0xFF132620)
+        : const Color(0xFFF1FAF5);
+    final priceBorder = const Color(0xFF1E8E68).withValues(
+      alpha: isDark ? 0.30 : 0.24,
+    );
+    final walletColor =
+        isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D);
+
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.surfaceOf(context),
+        color: priceBg,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.borderOf(context)),
+        border: Border.all(color: priceBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.account_balance_wallet_outlined,
-                color: AppColors.primary,
+                color: walletColor,
                 size: 24,
               ),
               const SizedBox(width: 8),

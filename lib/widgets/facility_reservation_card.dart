@@ -86,7 +86,12 @@ class FacilityReservationCard extends StatelessWidget {
         : (overrideUnlocked! ? null : FreeReservationQuota.limit);
     final canConsumeQuota = !unlocked && (remaining ?? 0) > 0;
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final border = AppColors.borderOf(context);
+    final cardBg = dark ? const Color(0xFF261E14) : const Color(0xFFFFF8EE);
+    final cardBorder = const Color(0xFFE65100).withValues(
+      alpha: dark ? 0.34 : 0.26,
+    );
+    final accentOrange =
+        dark ? const Color(0xFFFFB74D) : const Color(0xFFE65100);
 
     final (badgeText, badgeColor, subtitle, unlockedLabel, buttonIcon) =
         switch (flow) {
@@ -131,9 +136,9 @@ class FacilityReservationCard extends StatelessWidget {
       padding: const EdgeInsets.only(top: 10),
       child: DecoratedBox(
         decoration: BoxDecoration(
-        color: AppColors.surfaceOf(context),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: border),
+        color: cardBg,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: cardBorder),
       ),
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -152,7 +157,7 @@ class FacilityReservationCard extends StatelessWidget {
                     Icon(
                       Icons.event_note_rounded,
                       size: 19,
-                      color: AppColors.primary,
+                      color: accentOrange,
                     ),
                     const SizedBox(width: 7),
                     const Flexible(
@@ -246,7 +251,7 @@ class FacilityReservationCard extends StatelessWidget {
               ),
               label: Text(buttonLabel),
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.primary,
+                backgroundColor: const Color(0xFFE65100),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 11),
                 shape: RoundedRectangleBorder(

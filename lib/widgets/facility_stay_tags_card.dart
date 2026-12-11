@@ -56,9 +56,11 @@ class _FacilityStayTagsCardState extends State<FacilityStayTagsCard> {
 
         return DecoratedBox(
           decoration: BoxDecoration(
-            color: AppColors.surfaceOf(context),
+            color: isDark ? const Color(0xFF132429) : const Color(0xFFF1F8FA),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppColors.borderOf(context)),
+            border: Border.all(
+              color: AppColors.primary.withValues(alpha: isDark ? 0.35 : 0.24),
+            ),
             boxShadow: isDark
                 ? null
                 : [
@@ -166,7 +168,7 @@ class _FacilityStayTagsCardState extends State<FacilityStayTagsCard> {
                               vertical: 5,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.fieldFillOf(context),
+                              color: AppColors.surfaceOf(context),
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
                                 color: AppColors.borderOf(context),
@@ -208,7 +210,7 @@ class _TagSummaryPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final bg = votedByMe
         ? AppColors.primarySoftOf(context)
-        : AppColors.fieldFillOf(context);
+        : AppColors.surfaceOf(context);
     final border = votedByMe
         ? AppColors.primary.withValues(alpha: 0.45)
         : AppColors.borderOf(context);
