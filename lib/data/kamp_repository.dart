@@ -170,7 +170,7 @@ class KampRepository {
     }
   }
 
-  @visibleForTesting
+  /// Harici/arka plan JSON içeriğini belleğe uygular.
   void applyJsonString(String json) {
     final root = jsonDecode(json);
     if (root is! Map) return;

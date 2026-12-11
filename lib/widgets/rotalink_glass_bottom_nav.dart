@@ -18,6 +18,7 @@ class RotalinkGlassBottomNav extends StatelessWidget {
     required this.onRoutePlan,
     required this.onDiscover,
     this.navTargetKeys = const {},
+    this.favoritesHasBadge = false,
   });
 
   final RotalinkBottomNavItem selected;
@@ -27,6 +28,7 @@ class RotalinkGlassBottomNav extends StatelessWidget {
   final VoidCallback onRoutePlan;
   final VoidCallback onDiscover;
   final Map<OnboardingTarget, GlobalKey> navTargetKeys;
+  final bool favoritesHasBadge;
 
   static const _barHeight = 64.0;
   static const _iconSize = 24.0;
@@ -76,6 +78,7 @@ class RotalinkGlassBottomNav extends StatelessWidget {
                   label: AppStrings.bottomFavorites,
                   onTap: onFavorites,
                   anchorKey: navTargetKeys[OnboardingTarget.navFavorites],
+                  showBadge: favoritesHasBadge,
                 ),
                 _NavSlot(
                   selected: selected == RotalinkBottomNavItem.search,
@@ -114,6 +117,7 @@ class _NavSlot extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.anchorKey,
+    this.showBadge = false,
   });
 
   final bool selected;
@@ -121,6 +125,7 @@ class _NavSlot extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
   final GlobalKey? anchorKey;
+  final bool showBadge;
 
   @override
   Widget build(BuildContext context) {
@@ -150,10 +155,32 @@ class _NavSlot extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    icon,
-                    color: color,
-                    size: RotalinkGlassBottomNav._iconSize,
+                  Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Icon(
+                        icon,
+                        color: color,
+                        size: RotalinkGlassBottomNav._iconSize,
+                      ),
+                      if (showBadge)
+                        Positioned(
+                          right: -3,
+                          top: -2,
+                          child: Container(
+                            width: 8.5,
+                            height: 8.5,
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: AppColors.surfaceOf(context),
+                                width: 1.4,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 4),
                   Text(

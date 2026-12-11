@@ -16,6 +16,7 @@ import '../screens/holidays_screen.dart';
 import '../navigation/rotalink_shell_routes.dart';
 import 'announcement_notification_scheduler.dart';
 import 'campaign_push_service.dart';
+import 'facility_follow_notifier.dart';
 
 /// Arka planda bildirime tıklanınca (ayrı isolate); [pragma] zorunlu.
 @pragma('vm:entry-point')
@@ -84,6 +85,10 @@ class HolidayNotificationScheduler {
     }
     if (details.payload == CampaignPushService.localPayload) {
       await CampaignPushService.markPendingOpenInPrefs();
+      return;
+    }
+    if (details.payload == FacilityFollowNotifier.notificationPayload) {
+      await FacilityFollowNotifier.markPendingOpenInPrefs();
       return;
     }
     final route = _announcementRoute(details.payload);
@@ -156,6 +161,14 @@ class HolidayNotificationScheduler {
         importance: Importance.high,
       ),
     );
+    await android?.createNotificationChannel(
+      const AndroidNotificationChannel(
+        FacilityFollowNotifier.channelId,
+        FacilityFollowNotifier.channelName,
+        description: FacilityFollowNotifier.channelDescription,
+        importance: Importance.high,
+      ),
+    );
 
     final launch = await _plugin.getNotificationAppLaunchDetails();
     if (launch?.didNotificationLaunchApp == true) {
@@ -172,6 +185,8 @@ class HolidayNotificationScheduler {
       final route = _announcementRoute(payload);
       if (payload == CampaignPushService.localPayload) {
         CampaignPushService.requestOpen();
+      } else if (payload == FacilityFollowNotifier.notificationPayload) {
+        FacilityFollowNotifier.requestOpen();
       } else if (route != null) {
         await _setPendingRoute(route);
       } else if (payload == payloadOpenHolidays) {
@@ -272,6 +287,10 @@ class HolidayNotificationScheduler {
     }
     if (r.payload == CampaignPushService.localPayload) {
       CampaignPushService.requestOpen();
+      return;
+    }
+    if (r.payload == FacilityFollowNotifier.notificationPayload) {
+      FacilityFollowNotifier.requestOpen();
       return;
     }
     final route = _announcementRoute(r.payload);

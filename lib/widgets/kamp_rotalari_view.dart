@@ -6,12 +6,14 @@ import 'package:latlong2/latlong.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/facility_follow_store.dart';
 import '../data/kamp_repository.dart';
 import '../services/view_counter_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/ara_ui.dart';
 import '../utils/maps_launch.dart';
 import 'ara_action_button.dart';
+import 'facility_follow_button.dart';
 import 'rotalink_tile_layer.dart';
 import 'view_count_label.dart';
 
@@ -698,6 +700,7 @@ class _KampKart extends StatelessWidget {
                             ),
                           ),
                         ),
+                        CampFollowButton(camp: item, compactIconOnly: true),
                         IconButton(
                           onPressed: onFavorite,
                           tooltip: isFavorite
@@ -1051,6 +1054,7 @@ class _KampHarita extends StatelessWidget {
 }
 
 Future<void> showKampDetay(BuildContext context, KampAlani k) {
+  unawaited(FacilityFollowStore.instance.markRead(FacilityFollowStore.campId(k)));
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -1281,6 +1285,8 @@ class _KampDetaySheet extends StatelessWidget {
                     ),
                   ),
                 ),
+                const SizedBox(height: 10),
+                CampFollowButton(camp: item),
                 if (item.kaynakUrl != null || item.web != null) ...[
                   const SizedBox(height: 8),
                   Row(

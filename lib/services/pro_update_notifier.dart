@@ -20,6 +20,7 @@ import '../models/misafirhane.dart';
 import '../utils/best_value_facility.dart';
 import '../widgets/facility_tariff_view.dart' show formatTl;
 import 'announcement_notification_scheduler.dart';
+import 'facility_follow_notifier.dart';
 
 const _taskName = 'com.serdarza.rotalink.proUpdates';
 
@@ -36,6 +37,11 @@ void rotalinkBackgroundDispatcher() {
       await ProUpdateNotifier.runCheck();
     } catch (e, st) {
       debugPrint('[ProUpdateNotifier] kontrol hatası: $e\n$st');
+    }
+    try {
+      await FacilityFollowNotifier.runBackgroundCheck();
+    } catch (e, st) {
+      debugPrint('[FacilityFollowNotifier] arka plan kontrol hatası: $e\n$st');
     }
     return true;
   });

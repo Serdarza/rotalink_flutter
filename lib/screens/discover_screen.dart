@@ -920,11 +920,11 @@ class _CampaignDiscoverCard extends StatelessWidget {
                           const SizedBox(width: 6),
                           Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 5,
+                              horizontal: 11,
+                              vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.primarySoftOf(context),
+                              color: const Color(0xFFE65100),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: const Row(
@@ -933,8 +933,8 @@ class _CampaignDiscoverCard extends StatelessWidget {
                                 Text(
                                   AppStrings.campaignDetailCta,
                                   style: TextStyle(
-                                    color: AppColors.primary,
-                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w800,
                                     fontSize: 12.5,
                                   ),
                                 ),
@@ -942,7 +942,7 @@ class _CampaignDiscoverCard extends StatelessWidget {
                                 Icon(
                                   Icons.arrow_forward_rounded,
                                   size: 14,
-                                  color: AppColors.primary,
+                                  color: Colors.white,
                                 ),
                               ],
                             ),

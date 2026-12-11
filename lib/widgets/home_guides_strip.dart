@@ -253,12 +253,23 @@ class _HomeGuideCard extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            const Text(
-                              'Aç →',
-                              style: TextStyle(
-                                color: AppColors.primary,
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w800,
+                            const SizedBox(width: 6),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFE65100),
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: const Text(
+                                'Aç →',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                             ),
                           ],

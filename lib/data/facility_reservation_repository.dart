@@ -111,6 +111,12 @@ class FacilityReservationRepository {
     );
   }
 
+  /// Arka plan görevi veya harici yükleme için ham `tesisler_rezervasyon.json`
+  /// içeriğini belleğe alır; mevcut önbellek akışını bozmaz.
+  void applyJsonString(String raw) {
+    _applyDecoded(jsonDecode(raw));
+  }
+
   @visibleForTesting
   void loadFromRawJsonForTest(String raw) {
     _applyDecoded(jsonDecode(raw));

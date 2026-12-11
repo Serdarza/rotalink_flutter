@@ -136,23 +136,27 @@ class GuideDetailScreen extends StatelessWidget {
                       const SizedBox(height: 12),
                     ],
                     if (guide.resmiLink.isNotEmpty) ...[
-                      OutlinedButton.icon(
+                      FilledButton.icon(
                         onPressed: () => unawaited(_openOfficialLink(context)),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: cat.accentColor,
-                          backgroundColor: surface,
-                          side: BorderSide(
-                            color: cat.accentColor.withValues(alpha: 0.45),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: const Color(0xFFE65100),
+                          foregroundColor: Colors.white,
+                          elevation: 2,
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 14,
+                            horizontal: 16,
                           ),
-                          padding: const EdgeInsets.symmetric(vertical: 13),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
-                        icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                        icon: const Icon(Icons.open_in_new_rounded, size: 19),
                         label: const Text(
                           'Resmi Kaynağı Aç',
-                          style: TextStyle(fontWeight: FontWeight.w700),
+                          style: TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 12),

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../billing/pro_service.dart';
 import '../data/app_rating_prefs.dart';
+import '../data/facility_follow_store.dart';
 import '../data/firebase_rota_repository.dart';
 import '../data/recent_search_store.dart';
 import '../data/pro_support_banner_prefs.dart';
@@ -18,6 +19,7 @@ import '../navigation/rotalink_shell_routes.dart';
 import '../navigation/rotalink_shell_scope.dart';
 import '../navigator_keys.dart';
 import '../services/campaign_push_service.dart';
+import '../services/facility_follow_notifier.dart';
 import '../theme/system_ui.dart';
 import '../widgets/app_rating_dialog.dart';
 import '../widgets/pro_support_banner.dart';
@@ -58,6 +60,7 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   bool _showDashboard = true;
   bool _showSearchHub = false;
   bool _showFavoritesHub = false;
+  FavoritesHubTab _favoritesInitialTab = FavoritesHubTab.favorites;
   bool _returnToSearchHubOnSearchBack = false;
   int _surfaceEpoch = 0;
 
@@ -84,11 +87,26 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
     ProService.instance.isPro.addListener(_onProChanged);
     DeepLinkService.instance.pending.addListener(_onDeepLink);
     CampaignPushService.openRequests.addListener(_onCampaignNotificationOpen);
+    FacilityFollowNotifier.openRequests.addListener(_onFollowedNotificationOpen);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _scheduleProSupportBanner();
       // Uygulama kapalıyken kampanya bildirimine dokunulduysa istek zaten bekliyordur.
       _onCampaignNotificationOpen();
+      _onFollowedNotificationOpen();
+      unawaited(_checkFollowedPendingOpen());
     });
+  }
+
+  void _onFollowedNotificationOpen() {
+    if (!FacilityFollowNotifier.consumePendingOpen() || !mounted) return;
+    _openFollowedTab();
+  }
+
+  Future<void> _checkFollowedPendingOpen() async {
+    final hadPending = await FacilityFollowNotifier.consumePendingOpenInPrefs();
+    if (hadPending && mounted) {
+      _openFollowedTab();
+    }
   }
 
   /// "Yeni kampanya" bildirimine dokunuldu (kapalı / arka plan / ön plan):
@@ -174,6 +192,9 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
     CampaignPushService.openRequests.removeListener(
       _onCampaignNotificationOpen,
     );
+    FacilityFollowNotifier.openRequests.removeListener(
+      _onFollowedNotificationOpen,
+    );
     _feedbackPage.dispose();
     _navBridge.dispose();
     super.dispose();
@@ -215,11 +236,20 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   void _openMap() => _openRoutePlan();
 
   void _openFavorites() {
+    _openFavoritesWithTab(FavoritesHubTab.favorites);
+  }
+
+  void _openFollowedTab() {
+    _openFavoritesWithTab(FavoritesHubTab.followed);
+  }
+
+  void _openFavoritesWithTab(FavoritesHubTab tab) {
     _bumpSurface();
     _returnToSearchHubOnSearchBack = false;
     unawaited(RotalinkSystemUi.applyEdgeToEdge());
     setState(() {
       _selected = RotalinkBottomNavItem.favorites;
+      _favoritesInitialTab = tab;
       _showSearchHub = false;
       _showFavoritesHub = true;
     });
@@ -822,17 +852,23 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
                         onBack: _goHome,
                         onOpenMap: _openFavoritesOnMap,
                         onExplore: _openMap,
+                        onOpenFacilityQuery: _submitSearchQuery,
+                        initialTab: _favoritesInitialTab,
                       ),
                     ),
                 ],
               ),
-              bottomNavigationBar: RotalinkGlassBottomNav(
-                selected: _selected,
-                onHome: _goHome,
-                onFavorites: _openFavorites,
-                onSearch: _openSearch,
-                onRoutePlan: _openRoutePlan,
-                onDiscover: _openDiscoverTab,
+              bottomNavigationBar: ValueListenableBuilder<int>(
+                valueListenable: FacilityFollowStore.instance.unreadCount,
+                builder: (context, unreadFollows, _) => RotalinkGlassBottomNav(
+                  selected: _selected,
+                  onHome: _goHome,
+                  onFavorites: _openFavorites,
+                  onSearch: _openSearch,
+                  onRoutePlan: _openRoutePlan,
+                  onDiscover: _openDiscoverTab,
+                  favoritesHasBadge: unreadFollows > 0,
+                ),
               ),
             ),
             if (_showProSupportBanner)

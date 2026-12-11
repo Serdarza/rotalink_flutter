@@ -15,6 +15,7 @@ import '../billing/price_access.dart';
 import '../utils/geo_helpers.dart';
 import '../utils/safe_map_coordinates.dart';
 import 'facility_detail_action.dart';
+import 'facility_follow_button.dart';
 import 'facility_weather_badge.dart';
 import 'view_count_label.dart';
 import 'facility_compare_widgets.dart';
@@ -22,6 +23,7 @@ import 'facility_info_error_report.dart';
 import 'facility_overnight_price_box.dart';
 import 'facility_reservation_card.dart';
 import 'facility_stay_eligibility_card.dart';
+import 'facility_stay_tags_card.dart';
 
 /// Tesis listesinden açılan profesyonel detay kartı (Geri ile listeye dönüş).
 class FacilityDetailCard extends StatelessWidget {
@@ -109,6 +111,8 @@ class FacilityDetailCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         'Rotalink',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.headlineSmall
                             ?.copyWith(
                               fontSize: 23,
@@ -282,6 +286,8 @@ class FacilityDetailCard extends StatelessWidget {
                       facility: m,
                       onCall: onCall,
                     ),
+                    const SizedBox(height: 10),
+                    FacilityStayTagsCard(facility: m),
                     const SizedBox(height: 10),
                     FacilityStayEligibilityCard(facility: m, compact: true),
                     if (showInfoReport) ...[
@@ -459,6 +465,14 @@ class _FacilityHero extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 10),
                   child: weather,
                 ),
+              const SizedBox(height: 8),
+              Divider(
+                height: 1,
+                thickness: 1,
+                color: Colors.white.withValues(alpha: 0.18),
+              ),
+              const SizedBox(height: 7),
+              FacilityFollowButton(facility: facility),
             ],
           );
         },
