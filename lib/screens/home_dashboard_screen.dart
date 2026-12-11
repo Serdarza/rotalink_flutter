@@ -4,7 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../billing/pro_service.dart';
 import '../data/firebase_rota_repository.dart';
+import '../data/guide_engagement_store.dart';
+import '../data/guide_repository.dart';
 import '../data/hediyelik_repository.dart';
+import '../models/guide_item.dart';
 import '../models/misafirhane.dart';
 import '../data/kamp_repository.dart';
 import '../data/recent_search_store.dart';
@@ -19,6 +22,7 @@ import '../widgets/rotalink_app_header.dart';
 import '../widgets/map_weather_chip.dart';
 import '../widgets/nationwide_price_sheet.dart';
 import '../widgets/weather_bottom_sheet.dart';
+import '../widgets/home_guides_strip.dart';
 import '../widgets/home_photo_discover_card.dart';
 import '../widgets/winter_discover_home_card.dart';
 
@@ -39,6 +43,8 @@ class HomeDashboardScreen extends StatefulWidget {
     required this.onOpenDiscover,
     required this.onOpenNamedRoute,
     required this.onOpenKami,
+    this.onOpenGuides,
+    this.onOpenGuide,
   });
 
   final FirebaseRotaRepository repository;
@@ -51,6 +57,8 @@ class HomeDashboardScreen extends StatefulWidget {
   final VoidCallback onOpenDiscover;
   final ValueChanged<String> onOpenNamedRoute;
   final VoidCallback onOpenKami;
+  final VoidCallback? onOpenGuides;
+  final ValueChanged<GuideItem>? onOpenGuide;
 
   @override
   State<HomeDashboardScreen> createState() => _HomeDashboardScreenState();
@@ -70,6 +78,8 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(HediyelikRepository.instance.ensureLoaded());
       unawaited(KampRepository.instance.ensureLoaded());
+      unawaited(GuideRepository.instance.ensureLocalDataReady());
+      unawaited(GuideEngagementStore.instance.ensureLoaded());
     });
   }
 
@@ -155,6 +165,26 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                           onTap: () => widget.onOpenNamedRoute(
                             RotalinkShellRoutes.winterDiscover,
                           ),
+                        ),
+                        HomeGuidesStrip(
+                          onOpenAll: () {
+                            final cb = widget.onOpenGuides;
+                            if (cb != null) {
+                              cb();
+                            } else {
+                              widget.onOpenNamedRoute(RotalinkShellRoutes.guides);
+                            }
+                          },
+                          onOpenGuide: (guide) {
+                            final cb = widget.onOpenGuide;
+                            if (cb != null) {
+                              cb(guide);
+                            } else {
+                              widget.onOpenNamedRoute(
+                                RotalinkShellRoutes.guideDetail,
+                              );
+                            }
+                          },
                         ),
                         const SizedBox(height: 24),
                         const _SectionTitle(title: 'Hızlı işlemler'),

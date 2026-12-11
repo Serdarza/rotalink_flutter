@@ -11,6 +11,7 @@ import '../data/pro_support_banner_prefs.dart';
 import '../deeplink/deep_link_service.dart';
 import '../deeplink/deep_link_target.dart';
 import '../kami/kami_page.dart';
+import '../models/guide_item.dart';
 import '../models/route_plan_outcome.dart';
 import '../navigation/main_map_nav_bridge.dart';
 import '../navigation/rotalink_shell_routes.dart';
@@ -28,6 +29,8 @@ import 'about_screen.dart';
 import 'discover_screen.dart';
 import 'favorites_hub_screen.dart';
 import 'deferred_main_map.dart';
+import 'guide_detail_screen.dart';
+import 'guides_hub_screen.dart';
 import 'home_dashboard_screen.dart';
 import 'holidays_screen.dart';
 import 'kis_kesfet_screen.dart';
@@ -543,11 +546,17 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
     );
   }
 
-  Future<void> _openDashboardRoute(String routeName) async {
+  Future<void> _openDashboardRoute(
+    String routeName, {
+    Object? arguments,
+  }) async {
     final nav = _bodyNav;
     if (nav == null) return;
     final epoch = _bumpSurface();
-    await _revealAfterRoutePush(nav.pushNamed(routeName), epoch: epoch);
+    await _revealAfterRoutePush(
+      nav.pushNamed(routeName, arguments: arguments),
+      epoch: epoch,
+    );
     if (!_surfaceCurrent(epoch) || _selected != RotalinkBottomNavItem.home) {
       return;
     }
@@ -604,6 +613,37 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const KisKesfetScreen(),
+        );
+      case RotalinkShellRoutes.guides:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => GuidesHubScreen(
+            repository: widget.repository,
+            onOpenProvince: _submitSearchQuery,
+            onOpenSuggestion: () =>
+                unawaited(_bodyNav?.pushNamed(RotalinkShellRoutes.suggestion)),
+          ),
+        );
+      case RotalinkShellRoutes.guideDetail:
+        final guide = settings.arguments as GuideItem?;
+        if (guide == null) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => GuidesHubScreen(
+              repository: widget.repository,
+              onOpenProvince: _submitSearchQuery,
+              onOpenSuggestion: () =>
+                  unawaited(_bodyNav?.pushNamed(RotalinkShellRoutes.suggestion)),
+            ),
+          );
+        }
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => GuideDetailScreen(
+            guide: guide,
+            repository: widget.repository,
+            onOpenProvince: _submitSearchQuery,
+          ),
         );
       case RotalinkShellRoutes.suggestion:
         return MaterialPageRoute<void>(
@@ -725,6 +765,15 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
                         onOpenDiscover: _openDiscoverTab,
                         onOpenNamedRoute: (route) =>
                             unawaited(_openDashboardRoute(route)),
+                        onOpenGuides: () => unawaited(
+                          _openDashboardRoute(RotalinkShellRoutes.guides),
+                        ),
+                        onOpenGuide: (guide) => unawaited(
+                          _openDashboardRoute(
+                            RotalinkShellRoutes.guideDetail,
+                            arguments: guide,
+                          ),
+                        ),
                         onOpenKami: () => unawaited(_openKami()),
                       ),
                     ),

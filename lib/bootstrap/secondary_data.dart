@@ -5,11 +5,13 @@ import '../data/facility_address_repository.dart';
 import '../data/facility_price_repository.dart';
 import '../data/facility_reservation_repository.dart';
 import '../data/gezi_yemek_repository.dart';
+import '../data/guide_engagement_store.dart';
+import '../data/guide_repository.dart';
 import '../data/hediyelik_repository.dart';
 import '../data/kamp_repository.dart';
 import '../data/sosyal_menu_repository.dart';
 
-/// Fiyat, adres, gezi ve kampanya verisi; ana ekranı bekletmeden yüklenir.
+/// Fiyat, adres, gezi, kampanya ve rehber verisi; ana ekranı bekletmeden yüklenir.
 Future<void> warmSecondaryData() async {
   await Future.wait<void>([
     CampaignRepository.instance.ensureLocalDataReady(),
@@ -18,6 +20,8 @@ Future<void> warmSecondaryData() async {
     FacilityReservationRepository.instance.ensureLocalDataReady(),
     GeziYemekRepository.instance.ensureLocalDataReady(),
     SosyalMenuRepository.instance.ensureLocalDataReady(),
+    GuideRepository.instance.ensureLocalDataReady(),
+    GuideEngagementStore.instance.ensureLoaded(),
     KampRepository.instance.ensureLoaded(),
     HediyelikRepository.instance.ensureLoaded(),
   ]);

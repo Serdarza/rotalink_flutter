@@ -1,0 +1,136 @@
+{
+  "rehberler": [
+    {
+      "id": "dogu-ekspresi-2026-2027",
+      "kategori": "rota",
+      "baslik": "Doğu Ekspresi 2026–2027 Rehberi",
+      "altBaslik": "Ankara–Kars hattında Ana Hat ile Turistik Doğu Ekspresi farkı, bilet takibi ve güzergah üzerindeki kamu misafirhaneleri.",
+      "rozet": "Özel Rota",
+      "ucretsizMi": false,
+      "guncellemeTarihi": "2026-12-11",
+      "aktif": true,
+      "yayinBaslangic": "2026-10-01",
+      "yayinBitis": "2027-04-30",
+      "oncelik": 1,
+      "resmiLink": "https://ebilet.tcddtasimacilik.gov.tr",
+      "bagliIller": ["Kars", "Erzurum", "Erzincan", "Sivas"],
+      "ozetKutular": [
+        { "etiket": "Hat", "deger": "Ankara ↔ Kars" },
+        { "etiket": "Tren Tipi", "deger": "Ana Hat & Turistik" },
+        { "etiket": "Bilet Kanalı", "deger": "TCDD Taşımacılık" },
+        { "etiket": "Öne Çıkan İl", "deger": "Kars, Erzurum, Erzincan" }
+      ],
+      "maddeler": [
+        "Ana Hat Doğu Ekspresi düzenli sefer yapar; pulman ve örtülü kuşetli vagon seçenekleriyle çok daha ekonomik seyahat imkânı sunar.",
+        "Turistik Doğu Ekspresi ise seçili istasyonlarda gezi amaçlı uzun duruşlar yapar ve ayrı fiyatlandırmaya tabidir.",
+        "Kış yoğunluğunda biletler satışa açıldığı anda hızla tükendiği için TCDD Taşımacılık resmi e-bilet kanalı üzerinden duyuru ve satış saatlerini takip edin.",
+        "Kars ve Erzurum'da sezonluk yoğunluk arttığından konaklama için kamu misafirhanelerini erken tarihte aramanız önerilir."
+      ]
+    },
+    {
+      "id": "belediye-ucretsiz-halk-plajlari",
+      "kategori": "belediye",
+      "baslik": "Belediyelerin Ücretsiz Halk Plajları",
+      "altBaslik": "Girişi ücretsiz olan, duş, soyunma kabini ve uygun fiyatlı belediye sosyal tesisleri bulunan kıyı noktaları.",
+      "rozet": "Ücretsiz Hizmet",
+      "ucretsizMi": true,
+      "guncellemeTarihi": "2026-12-11",
+      "aktif": true,
+      "yayinBaslangic": "",
+      "yayinBitis": "",
+      "oncelik": 2,
+      "resmiLink": "",
+      "bagliIller": ["Antalya", "Muğla", "İzmir", "Mersin", "İstanbul"],
+      "ozetKutular": [
+        { "etiket": "Giriş", "deger": "Ücretsiz" },
+        { "etiket": "İşletme", "deger": "Büyükşehir / İlçe Bel." },
+        { "etiket": "Temel İmkan", "deger": "Duş, WC, Kabin" },
+        { "etiket": "İpucu", "deger": "Erken saatler daha sakin" }
+      ],
+      "maddeler": [
+        "Birçok kıyı büyükşehir ve ilçe belediyesi halk plajlarında giriş ücreti almadan duş, soyunma kabini ve cankurtaran hizmeti sunar.",
+        "Bazı belediye plajlarında şezlong ve şemsiye ücretsiz ya da belediye sosyal tesisi üzerinden uygun tarifeyle sağlanır; gitmeden ilgili belediyenin duyurularını kontrol edin.",
+        "Belediye sosyal tesis büfelerinde su ve temel yiyecekler piyasa ortalamasının altında sunulur.",
+        "Konaklama için kıyı illerindeki uygulama otelleri, öğretmenevleri ve DSİ/Karayolları misafirhanelerini Rotalink'ten inceleyebilirsiniz."
+      ]
+    },
+    {
+      "id": "kent-lokantalari-sosyal-imkanlar",
+      "kategori": "belediye",
+      "baslik": "Kent Lokantaları & Belediye Sosyal İmkânları",
+      "altBaslik": "Seyahat ve görev günlerinde uygun fiyatlı öğün, ücretsiz belediye kütüphanesi ve şehir içi ücretsiz ring imkânları.",
+      "rozet": "Belediye",
+      "ucretsizMi": false,
+      "guncellemeTarihi": "2026-12-11",
+      "aktif": true,
+      "yayinBaslangic": "",
+      "yayinBitis": "",
+      "oncelik": 3,
+      "resmiLink": "",
+      "bagliIller": ["İstanbul", "Ankara", "İzmir", "Eskişehir"],
+      "ozetKutular": [
+        { "etiket": "Hizmet", "deger": "Uygun Öğün & Kütüphane" },
+        { "etiket": "İşletme", "deger": "Belediye Sosyal Tesisleri" },
+        { "etiket": "Kullanım", "deger": "Hafta içi öğle yoğun" },
+        { "etiket": "Ek İmkân", "deger": "Ücretsiz Wi-Fi / Çalışma" }
+      ],
+      "maddeler": [
+        "Birçok il ve ilçe belediyesi merkez noktalarda uygun fiyatlı günlük sıcak yemek sunan kent lokantaları işletmektedir.",
+        "Öğle saatlerinde yoğunluk ve günlük porsiyon sınırı olabildiği için açılış saatine yakın gitmek avantaj sağlar.",
+        "Belediyelere ait halk kütüphaneleri, etüt merkezleri ve kültür evleri seyahat sırasında ücretsiz dinlenme ve çalışma alanı olarak değerlendirilebilir."
+      ]
+    },
+    {
+      "id": "kamu-yaz-kampi-basvuru-rehberi",
+      "kategori": "kamu",
+      "baslik": "Kamu Yaz ve Eğitim Kampları Başvuru Rehberi",
+      "altBaslik": "Kurumların kendi resmi başvuru portalları üzerinden dönemlik konaklama başvurusu yapılan eğitim ve dinlenme kampları.",
+      "rozet": "Kamu İmkânı",
+      "ucretsizMi": false,
+      "guncellemeTarihi": "2026-12-11",
+      "aktif": true,
+      "yayinBaslangic": "",
+      "yayinBitis": "",
+      "oncelik": 4,
+      "resmiLink": "",
+      "bagliIller": ["Aydın", "Antalya", "İzmir", "Hatay"],
+      "ozetKutular": [
+        { "etiket": "Başvuru", "deger": "Resmi Kurum Portalları" },
+        { "etiket": "Dönem", "deger": "Bahar / Yaz Takvimi" },
+        { "etiket": "Öncelik", "deger": "Kurum / Kamu / Emekli" },
+        { "etiket": "Rotalink", "deger": "Doğrudan Resmi Link" }
+      ],
+      "maddeler": [
+        "TCDD Arsuz, TKİ Didim, Tarım ve Orman Bakanlığı Foça ile Sayıştay Manavgat gibi kamplarda başvurular kurumların resmi portalları üzerinden alınır.",
+        "Kurum personeli ve emekliler kendi dönem takviminde başvurur; boş kalan kontenjanlarda diğer kamu çalışanları veya misafir gruplar için imkân açılabilir.",
+        "Başvuru tarihleri ve kontenjan şartları her yıl kurum genelgeleriyle belirlendiği için resmi portal duyurularını kontrol etmek önemlidir."
+      ]
+    },
+    {
+      "id": "muzekart-ucretsiz-giris-haklari",
+      "kategori": "kamu",
+      "baslik": "MüzeKart ve Ücretsiz Kültür İmkânları",
+      "altBaslik": "Kültür ve Turizm Bakanlığı'na bağlı müze ve ören yerlerinde ücretsiz veya indirimli giriş hakları.",
+      "rozet": "Kültür Hakkı",
+      "ucretsizMi": true,
+      "guncellemeTarihi": "2026-12-11",
+      "aktif": true,
+      "yayinBaslangic": "",
+      "yayinBitis": "",
+      "oncelik": 5,
+      "resmiLink": "https://muze.gov.tr",
+      "bagliIller": ["İstanbul", "Nevşehir", "İzmir", "Antalya"],
+      "ozetKutular": [
+        { "etiket": "Kapsam", "deger": "Bakanlık Müze & Ören" },
+        { "etiket": "Ücretsiz Grup", "deger": "Öğretmen, 18 yaş altı, 65+" },
+        { "etiket": "Resmi Kanal", "deger": "muze.gov.tr" },
+        { "etiket": "İpucu", "deger": "Özel müzeler hariçtir" }
+      ],
+      "maddeler": [
+        "Kültür ve Turizm Bakanlığı'na bağlı müze ve ören yerlerinde 18 yaş altı, 65 yaş üstü ve MEB'e bağlı öğretmenler kimlik/belge ibrazıyla ücretsiz giriş hakkına sahiptir.",
+        "Güncel ücretsiz/indirimli giriş şartları ve kapsam dışı özel bölümler gitmeden önce muze.gov.tr üzerinden doğrulanmalıdır.",
+        "Şehir dışı kültür gezilerinde müze rotanızı öğretmenevi veya kamu misafirhanesi bulunan merkezlere göre planlamak konaklama maliyetini düşürür."
+      ]
+    }
+  ]
+}
