@@ -10,6 +10,7 @@ import '../models/guide_item.dart';
 import '../services/view_counter_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/ara_ui.dart';
+import '../utils/action_link_parser.dart';
 import '../utils/main_map_search.dart';
 import '../utils/search_normalize.dart';
 import '../widgets/view_count_label.dart';
@@ -39,13 +40,20 @@ class GuideDetailScreen extends StatelessWidget {
     return list.where((m) => normalizeForSearch(m.il) == target).length;
   }
 
-  Future<void> _openOfficialLink(BuildContext context) async {
-    final uri = Uri.tryParse(guide.resmiLink);
-    if (uri == null) return;
-    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+  Future<void> _openOfficialLink(
+    BuildContext context,
+    ParsedActionLink link,
+  ) async {
+    final ok = await launchUrl(link.uri, mode: LaunchMode.externalApplication);
     if (!ok && context.mounted) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        const SnackBar(content: Text('Resmi bağlantı açılamadı')),
+        SnackBar(
+          content: Text(
+            link.kind == ActionLinkKind.phone
+                ? 'Arama ekranı açılamadı'
+                : 'Resmi bağlantı açılamadı',
+          ),
+        ),
       );
     }
   }
@@ -81,6 +89,7 @@ class GuideDetailScreen extends StatelessWidget {
       '',
       guide.id,
     );
+    final actionLink = ActionLinkParser.parse(guide.resmiLink);
 
     return ViewRecorder(
       viewId: viewId,
@@ -135,29 +144,11 @@ class GuideDetailScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                     ],
-                    if (guide.resmiLink.isNotEmpty) ...[
-                      FilledButton.icon(
-                        onPressed: () => unawaited(_openOfficialLink(context)),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: const Color(0xFFE65100),
-                          foregroundColor: Colors.white,
-                          elevation: 2,
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 14,
-                            horizontal: 16,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        icon: const Icon(Icons.open_in_new_rounded, size: 19),
-                        label: const Text(
-                          'Resmi Kaynağı Aç',
-                          style: TextStyle(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
+                    if (actionLink != null) ...[
+                      _OfficialActionButton(
+                        link: actionLink,
+                        onPressed: () =>
+                            unawaited(_openOfficialLink(context, actionLink)),
                       ),
                       const SizedBox(height: 12),
                     ],
@@ -649,6 +640,58 @@ class _ActionButton extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _OfficialActionButton extends StatelessWidget {
+  const _OfficialActionButton({
+    required this.link,
+    required this.onPressed,
+  });
+
+  final ParsedActionLink link;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final (bg, icon, label) = switch (link.kind) {
+      ActionLinkKind.phone => (
+        const Color(0xFF1E8E3E),
+        Icons.call_rounded,
+        'Hemen Ara (${link.displayLabel})',
+      ),
+      ActionLinkKind.email => (
+        const Color(0xFFE65100),
+        Icons.mail_outline_rounded,
+        'E-posta Gönder (${link.displayLabel})',
+      ),
+      ActionLinkKind.web => (
+        const Color(0xFFE65100),
+        Icons.open_in_new_rounded,
+        'Resmi Kaynağı Aç',
+      ),
+    };
+
+    return FilledButton.icon(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        backgroundColor: bg,
+        foregroundColor: Colors.white,
+        elevation: 2,
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+      ),
+      icon: Icon(icon, size: 19),
+      label: Text(
+        label,
+        style: const TextStyle(
+          fontSize: 14.5,
+          fontWeight: FontWeight.w800,
         ),
       ),
     );

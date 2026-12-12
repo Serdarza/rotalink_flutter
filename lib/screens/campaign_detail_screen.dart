@@ -8,6 +8,7 @@ import '../l10n/app_strings.dart';
 import '../models/campaign.dart';
 import '../services/view_counter_service.dart';
 import '../theme/app_colors.dart';
+import '../utils/action_link_parser.dart';
 import '../widgets/view_count_label.dart';
 
 /// Kotlin [CampaignDetailActivity].
@@ -30,18 +31,8 @@ class _CampaignDetailScreenState extends State<CampaignDetailScreen> {
     return 'Tarih: ${fmt.format(d)}';
   }
 
-  Future<void> _openLink() async {
-    final url = campaign.linkUrl?.trim();
-    if (url == null || url.isEmpty) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Bağlantı yok.')));
-      }
-      return;
-    }
-    final uri = Uri.tryParse(url);
-    if (uri == null) {
+  Future<void> _openLink(ParsedActionLink? actionLink) async {
+    if (actionLink == null) {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
@@ -49,11 +40,20 @@ class _CampaignDetailScreenState extends State<CampaignDetailScreen> {
       }
       return;
     }
-    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    final ok = await launchUrl(
+      actionLink.uri,
+      mode: LaunchMode.externalApplication,
+    );
     if (!ok && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Bağlantı açılamadı.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            actionLink.kind == ActionLinkKind.phone
+                ? 'Arama ekranı açılamadı.'
+                : 'Bağlantı açılamadı.',
+          ),
+        ),
+      );
     }
   }
 
@@ -75,6 +75,7 @@ class _CampaignDetailScreenState extends State<CampaignDetailScreen> {
       '',
       campaign.id.trim().isNotEmpty ? campaign.id : campaign.title,
     );
+    final actionLink = ActionLinkParser.parse(campaign.linkUrl);
 
     return ViewRecorder(
       viewId: viewId,
@@ -136,35 +137,11 @@ class _CampaignDetailScreenState extends State<CampaignDetailScreen> {
               ),
             ],
             const SizedBox(height: 28),
-            if (campaign.linkUrl != null &&
-                campaign.linkUrl!.trim().isNotEmpty) ...[
-              FilledButton.icon(
-                onPressed: _openLink,
-                icon: const Icon(Icons.open_in_new),
-                label: Text(
-                  campaign.isRotalinkPromotion
-                      ? 'E-posta ile iletişime geç'
-                      : AppStrings.campaignOpenLink,
-                ),
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFFE65100),
-                  foregroundColor: Colors.white,
-                  elevation: 2,
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 14,
-                    horizontal: 16,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  textStyle: const TextStyle(
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
+            if (actionLink != null) ...[
+              _buildCampaignActionButton(actionLink),
               const SizedBox(height: 6),
-              if (!campaign.isRotalinkPromotion)
+              if (!campaign.isRotalinkPromotion &&
+                  actionLink.kind == ActionLinkKind.web)
                 const Text(
                   'Bu bağlantı üçüncü taraf bir kaynağa aittir. '
                   'Rotalink bu kurumla bağlantılı değildir.',
@@ -185,6 +162,44 @@ class _CampaignDetailScreenState extends State<CampaignDetailScreen> {
         ),
       ),
     ),
+    );
+  }
+
+  Widget _buildCampaignActionButton(ParsedActionLink actionLink) {
+    final (bg, icon, label) = switch (actionLink.kind) {
+      ActionLinkKind.phone => (
+        const Color(0xFF1E8E3E),
+        Icons.call_rounded,
+        'Hemen Ara (${actionLink.displayLabel})',
+      ),
+      ActionLinkKind.email => (
+        const Color(0xFFE65100),
+        Icons.mail_outline_rounded,
+        campaign.isRotalinkPromotion
+            ? 'E-posta ile iletişime geç'
+            : 'E-posta Gönder (${actionLink.displayLabel})',
+      ),
+      ActionLinkKind.web => (
+        const Color(0xFFE65100),
+        Icons.open_in_new,
+        campaign.isRotalinkPromotion
+            ? 'E-posta ile iletişime geç'
+            : AppStrings.campaignOpenLink,
+      ),
+    };
+
+    return FilledButton.icon(
+      onPressed: () => _openLink(actionLink),
+      icon: Icon(icon),
+      label: Text(label),
+      style: FilledButton.styleFrom(
+        backgroundColor: bg,
+        foregroundColor: AppColors.white,
+        elevation: 2,
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        textStyle: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800),
+      ),
     );
   }
 }

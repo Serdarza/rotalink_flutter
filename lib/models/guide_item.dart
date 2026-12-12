@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../utils/action_link_parser.dart';
+
 /// Rehberler & Ücretsiz İmkânlar kategori türleri.
 enum GuideCategory {
   rota,
@@ -192,7 +194,7 @@ class GuideItem {
       ucretsizMi: m['ucretsizMi'] == true,
       ozetKutular: List<GuideFact>.unmodifiable(ozetKutular),
       maddeler: maddeler,
-      resmiLink: _sanitizeHttpUrl(_str(m['resmiLink'])),
+      resmiLink: ActionLinkParser.sanitize(_str(m['resmiLink'])),
       bagliIller: bagliIller,
       guncellemeTarihi: _str(m['guncellemeTarihi']),
       aktif: m['aktif'] != false,
@@ -233,16 +235,5 @@ class GuideItem {
       }
     }
     return DateTime.tryParse(raw);
-  }
-
-  static String _sanitizeHttpUrl(String value) {
-    final trimmed = value.trim();
-    if (trimmed.isEmpty) return '';
-    final uri = Uri.tryParse(trimmed);
-    if (uri == null || !uri.hasScheme) return '';
-    final scheme = uri.scheme.toLowerCase();
-    if (scheme != 'http' && scheme != 'https') return '';
-    if (uri.host.isEmpty) return '';
-    return trimmed;
   }
 }
