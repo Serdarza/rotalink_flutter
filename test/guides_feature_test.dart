@@ -117,10 +117,11 @@ void main() {
       expect(items.last.resmiLink, isEmpty);
     });
 
-    test('gomulu assets/data/rehberler.json dosyasi gecerli 5 rehber icerir ve oncelik=10 tasir', () {
+    test('gomulu assets/data/rehberler.json dosyasi gecerli 4 rehber icerir ve oncelik=10 tasir', () {
       final raw = File('assets/data/rehberler.json').readAsStringSync();
       final parsed = GuideItem.parseListFromRoot(jsonDecode(raw));
-      expect(parsed.length, 5);
+      expect(parsed.length, 4);
+      expect(parsed.any((g) => g.id == 'belediye-ucretsiz-halk-plajlari'), isFalse);
       expect(parsed.every((g) => g.oncelik == 10), isTrue);
     });
 

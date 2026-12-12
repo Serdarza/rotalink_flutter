@@ -28,33 +28,6 @@
       ]
     },
     {
-      "id": "belediye-ucretsiz-halk-plajlari",
-      "kategori": "belediye",
-      "baslik": "Belediyelerin Ücretsiz Halk Plajları",
-      "altBaslik": "Girişi ücretsiz olan, duş, soyunma kabini ve uygun fiyatlı belediye sosyal tesisleri bulunan kıyı noktaları.",
-      "rozet": "Ücretsiz Hizmet",
-      "ucretsizMi": true,
-      "guncellemeTarihi": "2026-12-11",
-      "aktif": true,
-      "yayinBaslangic": "",
-      "yayinBitis": "",
-      "oncelik": 10,
-      "resmiLink": "",
-      "bagliIller": ["Antalya", "Muğla", "İzmir", "Mersin", "İstanbul"],
-      "ozetKutular": [
-        { "etiket": "Giriş", "deger": "Ücretsiz" },
-        { "etiket": "İşletme", "deger": "Büyükşehir / İlçe Bel." },
-        { "etiket": "Temel İmkan", "deger": "Duş, WC, Kabin" },
-        { "etiket": "İpucu", "deger": "Erken saatler daha sakin" }
-      ],
-      "maddeler": [
-        "Birçok kıyı büyükşehir ve ilçe belediyesi halk plajlarında giriş ücreti almadan duş, soyunma kabini ve cankurtaran hizmeti sunar.",
-        "Bazı belediye plajlarında şezlong ve şemsiye ücretsiz ya da belediye sosyal tesisi üzerinden uygun tarifeyle sağlanır; gitmeden ilgili belediyenin duyurularını kontrol edin.",
-        "Belediye sosyal tesis büfelerinde su ve temel yiyecekler piyasa ortalamasının altında sunulur.",
-        "Konaklama için kıyı illerindeki uygulama otelleri, öğretmenevleri ve DSİ/Karayolları misafirhanelerini Rotalink'ten inceleyebilirsiniz."
-      ]
-    },
-    {
       "id": "kent-lokantalari-sosyal-imkanlar",
       "kategori": "belediye",
       "baslik": "Kent Lokantaları & Belediye Sosyal İmkânları",
