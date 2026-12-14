@@ -40,6 +40,29 @@ class BudgetTripQuery {
   final double? fuelTlPerKm;
 }
 
+/// Aynı ilde bütçeye uyan her bir tesis seçeneği.
+class BudgetFacilityOption {
+  const BudgetFacilityOption({
+    required this.facility,
+    required this.perPersonNightPrice,
+    required this.stayCost,
+    required this.oneWayRoadKm,
+    required this.roundTripFuelCost,
+    required this.estimatedTotal,
+    required this.hasReservationChannel,
+    required this.isConfirmedPrice,
+  });
+
+  final Misafirhane facility;
+  final double perPersonNightPrice;
+  final double stayCost;
+  final int? oneWayRoadKm;
+  final double roundTripFuelCost;
+  final double estimatedTotal;
+  final bool hasReservationChannel;
+  final bool isConfirmedPrice;
+}
+
 class BudgetTripPackage {
   const BudgetTripPackage({
     required this.province,
@@ -50,7 +73,7 @@ class BudgetTripPackage {
     required this.roundTripFuelCost,
     required this.estimatedTotal,
     required this.remainingBudget,
-    required this.otherFacilitiesInProvince,
+    this.otherFacilities = const [],
     required this.geziHighlights,
     required this.yemekHighlights,
     required this.relatedGuides,
@@ -67,7 +90,8 @@ class BudgetTripPackage {
   final double roundTripFuelCost;
   final double estimatedTotal;
   final double remainingBudget;
-  final int otherFacilitiesInProvince;
+  final List<BudgetFacilityOption> otherFacilities;
+  int get otherFacilitiesInProvince => otherFacilities.length;
   final List<String> geziHighlights;
   final List<String> yemekHighlights;
   final List<GuideItem> relatedGuides;
@@ -259,6 +283,21 @@ abstract final class BudgetTripPlanner {
       });
 
       final best = list.first;
+      final others = list
+          .skip(1)
+          .map(
+            (c) => BudgetFacilityOption(
+              facility: c.facility,
+              perPersonNightPrice: c.perPersonNightPrice,
+              stayCost: c.stayCost,
+              oneWayRoadKm: c.oneWayRoadKm,
+              roundTripFuelCost: c.roundTripFuelCost,
+              estimatedTotal: c.estimatedTotal,
+              hasReservationChannel: c.hasReservationChannel,
+              isConfirmedPrice: c.isConfirmedPrice,
+            ),
+          )
+          .toList(growable: false);
       packages.add(
         BudgetTripPackage(
           province: best.facility.il.trim(),
@@ -269,7 +308,7 @@ abstract final class BudgetTripPlanner {
           roundTripFuelCost: best.roundTripFuelCost,
           estimatedTotal: best.estimatedTotal,
           remainingBudget: math.max(0, query.totalBudgetTl - best.estimatedTotal),
-          otherFacilitiesInProvince: math.max(0, list.length - 1),
+          otherFacilities: List<BudgetFacilityOption>.unmodifiable(others),
           geziHighlights: List<String>.unmodifiable(
             geziByIl[ilNorm] ?? const [],
           ),

@@ -330,28 +330,95 @@ class _PremiumHero extends StatelessWidget {
           'Rotalink Pro',
           style: TextStyle(
             color: Colors.white,
-            fontSize: 26,
+            fontSize: 25,
             height: 1.1,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        SizedBox(height: 8),
-        Text(
-          'Reklamsız Rotalink, sizin desteğinizle büyüyor! 💚',
-          style: TextStyle(
-            color: Color(0xFFE7F6F8),
-            fontSize: 15,
-            height: 1.4,
             fontWeight: FontWeight.w800,
           ),
         ),
         SizedBox(height: 6),
         Text(
-          'Pro aboneliğiniz yalnızca ayrıcalıklı özelliklere erişim değil, Rotalink\'in gelişimine ve hizmetlerini sürdürebilmesine verdiğiniz değerli bir destektir.',
-          style: TextStyle(color: Color(0xFFE7F6F8), fontSize: 15, height: 1.4),
+          'Reklamsız Rotalink, sizin desteğinizle büyüyor',
+          style: TextStyle(
+            color: Color(0xFFE7F6F8),
+            fontSize: 14,
+            height: 1.35,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        SizedBox(height: 12),
+        _HeroBenefitRow(
+          icon: Icons.auto_awesome_rounded,
+          title: 'Bütçeme Göre Tatil',
+          detail:
+              'Bütçenize uygun tüm şehir paketlerini konaklama ve güncel yakıt hesabıyla görün.',
+        ),
+        SizedBox(height: 8),
+        _HeroBenefitRow(
+          icon: Icons.payments_rounded,
+          title: 'Gerçek Tesis Tarifeleri',
+          detail: '81 ilde kamu ve sivil güncel konaklama ücretlerini karşılaştırın.',
+        ),
+        SizedBox(height: 8),
+        _HeroBenefitRow(
+          icon: Icons.near_me_rounded,
+          title: 'Yakınımdaki Tesisler & Rezervasyon',
+          detail:
+              'Konumunuza en yakın tesisleri bulun, resmî iletişim kanallarına hızla ulaşın.',
+        ),
+        SizedBox(height: 8),
+        _HeroBenefitRow(
+          icon: Icons.verified_rounded,
+          title: '%100 Reklamsız Deneyim',
+          detail:
+              'Aboneliğiniz tüm özelliklerin kilidini açar ve Rotalink\'in reklamsız kalmasına destek olur.',
         ),
       ],
     ),
+  );
+}
+
+class _HeroBenefitRow extends StatelessWidget {
+  const _HeroBenefitRow({
+    required this.icon,
+    required this.title,
+    required this.detail,
+  });
+
+  final IconData icon;
+  final String title;
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(top: 2),
+        child: Icon(icon, size: 17, color: const Color(0xFFFFD54F)),
+      ),
+      const SizedBox(width: 9),
+      Expanded(
+        child: RichText(
+          text: TextSpan(
+            style: const TextStyle(
+              color: Color(0xFFE7F6F8),
+              fontSize: 13,
+              height: 1.35,
+            ),
+            children: [
+              TextSpan(
+                text: '$title: ',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              TextSpan(text: detail),
+            ],
+          ),
+        ),
+      ),
+    ],
   );
 }
 

@@ -49,6 +49,26 @@ class BudgetTripWizardScreen extends StatefulWidget {
   State<BudgetTripWizardScreen> createState() => _BudgetTripWizardScreenState();
 }
 
+/// Kullanıcının sihirbazdaki son seçimlerini oturum boyunca saklar;
+/// tesis detayından Geri ile dönünce seçimler sıfırlanmaz.
+class BudgetTripWizardSession {
+  static String departure = 'Ankara';
+  static int nights = 2;
+  static int adults = 2;
+  static double budgetTl = 5000;
+  static BestValueBasis profile = BestValueBasis.kamu;
+  static BudgetTransportMode transport = BudgetTransportMode.car;
+
+  static void reset() {
+    departure = 'Ankara';
+    nights = 2;
+    adults = 2;
+    budgetTl = 5000;
+    profile = BestValueBasis.kamu;
+    transport = BudgetTransportMode.car;
+  }
+}
+
 class _BudgetTripWizardScreenState extends State<BudgetTripWizardScreen> {
   static const _quickDepartures = ['Ankara', 'İstanbul', 'İzmir', 'Bursa'];
   static const _budgetPresets = [3500.0, 5000.0, 7500.0, 10000.0, 15000.0];
@@ -57,12 +77,24 @@ class _BudgetTripWizardScreenState extends State<BudgetTripWizardScreen> {
 
   late final Stream<RotaDataState> _dataStream;
 
-  String _departure = 'Ankara';
-  int _nights = 2;
-  int _adults = 2;
-  double _budgetTl = 5000;
-  BestValueBasis _profile = BestValueBasis.kamu;
-  BudgetTransportMode _transport = BudgetTransportMode.car;
+  String get _departure => BudgetTripWizardSession.departure;
+  set _departure(String v) => BudgetTripWizardSession.departure = v;
+
+  int get _nights => BudgetTripWizardSession.nights;
+  set _nights(int v) => BudgetTripWizardSession.nights = v;
+
+  int get _adults => BudgetTripWizardSession.adults;
+  set _adults(int v) => BudgetTripWizardSession.adults = v;
+
+  double get _budgetTl => BudgetTripWizardSession.budgetTl;
+  set _budgetTl(double v) => BudgetTripWizardSession.budgetTl = v;
+
+  BestValueBasis get _profile => BudgetTripWizardSession.profile;
+  set _profile(BestValueBasis v) => BudgetTripWizardSession.profile = v;
+
+  BudgetTransportMode get _transport => BudgetTripWizardSession.transport;
+  set _transport(BudgetTransportMode v) =>
+      BudgetTripWizardSession.transport = v;
 
   @override
   void initState() {
@@ -92,6 +124,25 @@ class _BudgetTripWizardScreenState extends State<BudgetTripWizardScreen> {
     );
     if (next != null) {
       await repo.updateUserSettings(next);
+    }
+  }
+
+  Future<void> _openProvinceFacilities(BudgetTripPackage pkg) async {
+    final picked = await showModalBottomSheet<Misafirhane>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => _ProvinceFacilitiesSheet(
+        package: pkg,
+        nights: _nights,
+        adults: _adults,
+        transport: _transport,
+      ),
+    );
+    if (picked != null && mounted) {
+      widget.onOpenFacility(picked);
     }
   }
 
@@ -263,6 +314,14 @@ class _BudgetTripWizardScreenState extends State<BudgetTripWizardScreen> {
                           transport: _transport,
                           onOpenFacility: () =>
                               widget.onOpenFacility(result.packages.first.facility),
+                          onShowOtherFacilities:
+                              result.packages.first.otherFacilities.isEmpty
+                              ? null
+                              : () => unawaited(
+                                  _openProvinceFacilities(
+                                    result.packages.first,
+                                  ),
+                                ),
                           onShare: () =>
                               unawaited(_sharePackage(result.packages.first)),
                           onOpenGuide: widget.onOpenGuide,
@@ -298,6 +357,14 @@ class _BudgetTripWizardScreenState extends State<BudgetTripWizardScreen> {
                                   onOpenFacility: () => widget.onOpenFacility(
                                     result.packages[i].facility,
                                   ),
+                                  onShowOtherFacilities:
+                                      result.packages[i].otherFacilities.isEmpty
+                                      ? null
+                                      : () => unawaited(
+                                          _openProvinceFacilities(
+                                            result.packages[i],
+                                          ),
+                                        ),
                                   onShare: () => unawaited(
                                     _sharePackage(result.packages[i]),
                                   ),
@@ -923,6 +990,7 @@ class _HeroFreePackageCard extends StatelessWidget {
     required this.transport,
     required this.onOpenFacility,
     required this.onShare,
+    this.onShowOtherFacilities,
     this.onOpenGuide,
   });
 
@@ -933,6 +1001,7 @@ class _HeroFreePackageCard extends StatelessWidget {
   final BudgetTransportMode transport;
   final VoidCallback onOpenFacility;
   final VoidCallback onShare;
+  final VoidCallback? onShowOtherFacilities;
   final ValueChanged<GuideItem>? onOpenGuide;
 
   @override
@@ -1034,9 +1103,46 @@ class _HeroFreePackageCard extends StatelessWidget {
                   text: '$departure → ~${package.oneWayRoadKm} km',
                 ),
               if (package.otherFacilitiesInProvince > 0)
-                _WhiteMeta(
-                  icon: Icons.apartment_rounded,
-                  text: '+${package.otherFacilitiesInProvince} uygun tesis daha',
+                GestureDetector(
+                  onTap: onShowOtherFacilities,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.35),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.apartment_rounded,
+                          size: 13,
+                          color: Colors.white,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '+${package.otherFacilitiesInProvince} tesis daha gör',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(width: 2),
+                        const Icon(
+                          Icons.chevron_right_rounded,
+                          size: 15,
+                          color: Colors.white,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
             ],
           ),
@@ -1354,61 +1460,75 @@ class _ProLockedPackagesCard extends StatelessWidget {
           for (final pkg in lockedPackages.take(4))
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 11,
-                  vertical: 9,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceOf(context),
+              child: Material(
+                color: AppColors.surfaceOf(context),
+                shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.borderOf(context)),
+                  side: BorderSide(color: AppColors.borderOf(context)),
                 ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            pkg.province,
-                            style: TextStyle(
-                              color: strong,
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            BudgetTripPlanner.maskedFacilityName(pkg.facility),
-                            style: TextStyle(
-                              color: muted,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: onOpenPro,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 11,
+                      vertical: 9,
                     ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
+                    child: Row(
                       children: [
-                        Text(
-                          '~${formatTl(pkg.estimatedTotal)}',
-                          style: const TextStyle(
-                            color: Color(0xFF15803D),
-                            fontSize: 14,
-                            fontWeight: FontWeight.w900,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                pkg.province,
+                                style: TextStyle(
+                                  color: strong,
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                BudgetTripPlanner.maskedFacilityName(
+                                  pkg.facility,
+                                ),
+                                style: TextStyle(
+                                  color: muted,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        if (pkg.oneWayRoadKm != null)
-                          Text(
-                            '~${pkg.oneWayRoadKm} km',
-                            style: TextStyle(color: muted, fontSize: 11),
-                          ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              '~${formatTl(pkg.estimatedTotal)}',
+                              style: const TextStyle(
+                                color: Color(0xFF15803D),
+                                fontSize: 14,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            if (pkg.oneWayRoadKm != null)
+                              Text(
+                                '~${pkg.oneWayRoadKm} km',
+                                style: TextStyle(color: muted, fontSize: 11),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(width: 6),
+                        const Icon(
+                          Icons.lock_open_rounded,
+                          size: 16,
+                          color: Color(0xFFE65100),
+                        ),
                       ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -1445,7 +1565,7 @@ class _ProLockedPackagesCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'Tek seyahat için bile alabilirsiniz · İstediğiniz an mağazadan 1 tıkla iptal',
+            'Aylık veya yıllık Rotalink Pro ile tüm şehir paketlerini sınırsız görün',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: muted,
@@ -1468,6 +1588,7 @@ class _UnlockedPackageCard extends StatelessWidget {
     required this.transport,
     required this.onOpenFacility,
     required this.onShare,
+    this.onShowOtherFacilities,
     this.onOpenGuide,
   });
 
@@ -1478,107 +1599,330 @@ class _UnlockedPackageCard extends StatelessWidget {
   final BudgetTransportMode transport;
   final VoidCallback onOpenFacility;
   final VoidCallback onShare;
+  final VoidCallback? onShowOtherFacilities;
   final ValueChanged<GuideItem>? onOpenGuide;
 
   @override
   Widget build(BuildContext context) {
     final strong = AppColors.textStrongOf(context);
     final muted = AppColors.textMutedOf(context);
+    final isDark = AppColors.isDark(context);
 
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceOf(context),
+    return Material(
+      color: AppColors.surfaceOf(context),
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.borderOf(context)),
+        side: BorderSide(color: AppColors.borderOf(context)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onOpenFacility,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: AppColors.primarySoftOf(context),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  '#$rank · ${package.province}',
-                  style: const TextStyle(
-                    color: AppColors.primary,
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-              const Spacer(),
-              Text(
-                '~${formatTl(package.estimatedTotal)}',
-                style: const TextStyle(
-                  color: Color(0xFF15803D),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            package.facility.isim.trim(),
-            style: TextStyle(
-              color: strong,
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            transport == BudgetTransportMode.car && package.oneWayRoadKm != null
-                ? 'Konaklama ${formatTl(package.stayCost)} + Yakıt ~${formatTl(package.roundTripFuelCost)} (~${package.oneWayRoadKm} km)'
-                : '$adults kişi × $nights gece konaklama: ${formatTl(package.stayCost)}',
-            style: TextStyle(color: muted, fontSize: 12),
-          ),
-          if (package.geziHighlights.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(
-              'Gezilecek: ${package.geziHighlights.join(" · ")}',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: muted,
-                fontSize: 11.5,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton(
-                  onPressed: onOpenFacility,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(11),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.primarySoftOf(context),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      '#$rank · ${package.province}',
+                      style: const TextStyle(
+                        color: AppColors.primary,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
-                  child: const Text(
-                    'Tesisi İncele',
-                    style: TextStyle(fontWeight: FontWeight.w800),
-                  ),
+                  if (package.remainingBudget >= 100)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? const Color(0xFF132C1E)
+                            : const Color(0xFFE8F7EE),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        '${formatTl(package.remainingBudget)} cebinde kalır',
+                        style: TextStyle(
+                          color: isDark
+                              ? const Color(0xFF86EFAC)
+                              : const Color(0xFF15803D),
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                package.facility.isim.trim(),
+                style: TextStyle(
+                  color: strong,
+                  fontSize: 15.5,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
-              const SizedBox(width: 8),
-              IconButton(
-                onPressed: onShare,
-                tooltip: 'Planı paylaş',
-                icon: const Icon(Icons.share_rounded, color: AppColors.primary),
+              if (package.facility.tip.trim().isNotEmpty ||
+                  package.oneWayRoadKm != null ||
+                  package.otherFacilitiesInProvince > 0) ...[
+                const SizedBox(height: 4),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    if (package.facility.tip.trim().isNotEmpty ||
+                        package.oneWayRoadKm != null)
+                      Text(
+                        [
+                          if (package.facility.tip.trim().isNotEmpty)
+                            package.facility.tip.trim(),
+                          if (package.oneWayRoadKm != null)
+                            '~${package.oneWayRoadKm} km',
+                        ].join(' · '),
+                        style: TextStyle(
+                          color: muted,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    if (package.otherFacilitiesInProvince > 0)
+                      GestureDetector(
+                        onTap: onShowOtherFacilities,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.primarySoftOf(context),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                '+${package.otherFacilitiesInProvince} tesis daha gör',
+                                style: const TextStyle(
+                                  color: AppColors.primary,
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const Icon(
+                                Icons.chevron_right_rounded,
+                                size: 15,
+                                color: AppColors.primary,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+              const SizedBox(height: 10),
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppColors.fieldFillOf(context),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.borderOf(context)),
+                ),
+                child: Column(
+                  children: [
+                    _SurfaceCostRow(
+                      label: 'Konaklama ($adults kişi × $nights gece)',
+                      value: formatTl(package.stayCost),
+                    ),
+                    if (transport == BudgetTransportMode.car &&
+                        package.oneWayRoadKm != null) ...[
+                      const SizedBox(height: 4),
+                      _SurfaceCostRow(
+                        label:
+                            'Tahmini gidiş-dönüş yakıt (~${package.oneWayRoadKm! * 2} km)',
+                        value: '~${formatTl(package.roundTripFuelCost)}',
+                      ),
+                    ],
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Divider(
+                        height: 1,
+                        color: AppColors.borderOf(context),
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'Tahmini Toplam',
+                            style: TextStyle(
+                              color: strong,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          '~${formatTl(package.estimatedTotal)}',
+                          style: const TextStyle(
+                            color: Color(0xFF15803D),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              if (package.geziHighlights.isNotEmpty ||
+                  package.relatedGuides.isNotEmpty ||
+                  package.campCount > 0) ...[
+                const SizedBox(height: 9),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final spot in package.geziHighlights)
+                      _SurfaceTagChip(icon: Icons.place_outlined, label: spot),
+                    for (final guide in package.relatedGuides)
+                      GestureDetector(
+                        onTap: onOpenGuide == null
+                            ? null
+                            : () => onOpenGuide!(guide),
+                        child: _SurfaceTagChip(
+                          icon: Icons.card_giftcard_rounded,
+                          label: guide.effectiveBadge,
+                        ),
+                      ),
+                    if (package.campCount > 0)
+                      _SurfaceTagChip(
+                        icon: Icons.terrain_rounded,
+                        label: '${package.campCount} kamp alanı',
+                      ),
+                  ],
+                ),
+              ],
+              const SizedBox(height: 11),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: onOpenFacility,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(11),
+                        ),
+                      ),
+                      child: const Text(
+                        'Tesisi İncele',
+                        style: TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton(
+                    onPressed: onShare,
+                    tooltip: 'Planı paylaş',
+                    icon: const Icon(
+                      Icons.share_rounded,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ],
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SurfaceCostRow extends StatelessWidget {
+  const _SurfaceCostRow({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: TextStyle(
+              color: AppColors.textMutedOf(context),
+              fontSize: 11.5,
+            ),
+          ),
+        ),
+        Text(
+          value,
+          style: TextStyle(
+            color: AppColors.textStrongOf(context),
+            fontSize: 12,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SurfaceTagChip extends StatelessWidget {
+  const _SurfaceTagChip({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.primarySoftOf(context),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 12.5, color: AppColors.primary),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: AppColors.primary,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
         ],
       ),
@@ -2113,6 +2457,168 @@ class _FuelSettingsSheetState extends State<_FuelSettingsSheet> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ProvinceFacilitiesSheet extends StatelessWidget {
+  const _ProvinceFacilitiesSheet({
+    required this.package,
+    required this.nights,
+    required this.adults,
+    required this.transport,
+  });
+
+  final BudgetTripPackage package;
+  final int nights;
+  final int adults;
+  final BudgetTransportMode transport;
+
+  @override
+  Widget build(BuildContext context) {
+    final strong = AppColors.textStrongOf(context);
+    final muted = AppColors.textMutedOf(context);
+    final border = AppColors.borderOf(context);
+
+    final allOptions = <BudgetFacilityOption>[
+      BudgetFacilityOption(
+        facility: package.facility,
+        perPersonNightPrice: package.perPersonNightPrice,
+        stayCost: package.stayCost,
+        oneWayRoadKm: package.oneWayRoadKm,
+        roundTripFuelCost: package.roundTripFuelCost,
+        estimatedTotal: package.estimatedTotal,
+        hasReservationChannel: package.hasReservationChannel,
+        isConfirmedPrice: package.isConfirmedPrice,
+      ),
+      ...package.otherFacilities,
+    ];
+
+    return Container(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.78,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceOf(context),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 10),
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: border,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${package.province} — Bütçene Uygun Tesisler (${allOptions.length})',
+                    style: TextStyle(
+                      color: strong,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    'Herhangi bir tesise dokunarak telefon, yol tarifi, rezervasyon ve tüm detayları görebilirsiniz.',
+                    style: TextStyle(color: muted, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+            Divider(height: 1, color: border),
+            Flexible(
+              child: ListView.separated(
+                shrinkWrap: true,
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+                itemCount: allOptions.length,
+                separatorBuilder: (_, _) => const SizedBox(height: 10),
+                itemBuilder: (context, idx) {
+                  final opt = allOptions[idx];
+                  return Material(
+                    color: AppColors.fieldFillOf(context),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      side: BorderSide(color: border),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: () => Navigator.of(context).pop(opt.facility),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    opt.facility.isim.trim(),
+                                    style: TextStyle(
+                                      color: strong,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    transport == BudgetTransportMode.car &&
+                                            opt.oneWayRoadKm != null
+                                        ? 'Konaklama ${formatTl(opt.stayCost)} + Yakıt ~${formatTl(opt.roundTripFuelCost)}'
+                                        : '$adults kişi × $nights gece: ${formatTl(opt.stayCost)}',
+                                    style: TextStyle(color: muted, fontSize: 12),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  '~${formatTl(opt.estimatedTotal)}',
+                                  style: const TextStyle(
+                                    color: Color(0xFF15803D),
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                const Text(
+                                  'İncele ›',
+                                  style: TextStyle(
+                                    color: AppColors.primary,
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
         ),
       ),
     );

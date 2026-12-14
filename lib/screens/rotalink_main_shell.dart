@@ -63,6 +63,7 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   bool _showFavoritesHub = false;
   FavoritesHubTab _favoritesInitialTab = FavoritesHubTab.favorites;
   bool _returnToSearchHubOnSearchBack = false;
+  bool _returnToBudgetTripOnBack = false;
   int _surfaceEpoch = 0;
 
   Timer? _proSupportTimer;
@@ -516,6 +517,15 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
         if (handler != null) {
           await handler();
           if (!mounted) return;
+          if (_returnToBudgetTripOnBack &&
+              !(_navBridge.hasActiveOverlay?.call() ?? false)) {
+            _returnToBudgetTripOnBack = false;
+            setState(() {
+              _selected = RotalinkBottomNavItem.home;
+            });
+            unawaited(_openDashboardRoute(RotalinkShellRoutes.budgetTrip));
+            return;
+          }
           if (_returnToSearchHubOnSearchBack &&
               !(_navBridge.hasActiveOverlay?.call() ?? false)) {
             _returnToSearchHubOnSearchBack = false;
@@ -679,11 +689,15 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
           settings: settings,
           builder: (_) => BudgetTripWizardScreen(
             repository: widget.repository,
-            onOpenFacility: (facility) => unawaited(
-              _openMapSurface(() async {
-                await _navBridge.openFacility?.call(context, facility);
-              }, selected: RotalinkBottomNavItem.search),
-            ),
+            onOpenFacility: (facility) {
+              _returnToSearchHubOnSearchBack = false;
+              _returnToBudgetTripOnBack = true;
+              unawaited(
+                _openMapSurface(() async {
+                  await _navBridge.openFacility?.call(context, facility);
+                }, selected: RotalinkBottomNavItem.search),
+              );
+            },
             onOpenPro: () =>
                 unawaited(_bodyNav?.pushNamed(RotalinkShellRoutes.pro)),
             onOpenGuide: (guide) => unawaited(

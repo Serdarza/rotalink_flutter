@@ -209,6 +209,7 @@ List<KampAlani> _sampleCamps() => [
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+    BudgetTripWizardSession.reset();
     FuelPriceRepository.instance.resetForTest();
     FacilityPriceRepository.instance.applyJsonString(_samplePricesJson());
     FacilityReservationRepository.instance.applyJsonString('{"tesisler":[]}');
@@ -217,6 +218,7 @@ void main() {
   });
 
   tearDown(() {
+    BudgetTripWizardSession.reset();
     FuelPriceRepository.instance.resetForTest();
     FacilityPriceRepository.instance.applyJsonString('{"tesisler":[]}');
     FacilityReservationRepository.instance.applyJsonString('{"tesisler":[]}');
@@ -516,7 +518,7 @@ void main() {
       await tester.tap(find.byType(BudgetTripHomeCard));
       await tester.pump();
       expect(tapped, 1);
-      expect(find.text('Bütçemi Söyle, Tatilimi Çiz'), findsOneWidget);
+      expect(find.text('Bütçeme Göre Tatil'), findsOneWidget);
     });
 
     testWidgets('yakıt türü seçici alt penceresi LPG seçip maliyeti günceller', (
@@ -552,6 +554,53 @@ void main() {
 
       expect(FuelPriceRepository.instance.userSettings.value.fuelType, FuelType.lpg);
       expect(find.textContaining('LPG ·'), findsOneWidget);
+    });
+
+    testWidgets('+N tesis daha gör tıklanınca o ildeki diğer tesisleri açar', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 900);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+
+      BudgetTripWizardSession.budgetTl = 7500;
+      Misafirhane? opened;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildRotalinkTheme(),
+          home: BudgetTripWizardScreen(
+            repository: _StubRepository(_sampleData()),
+            onOpenFacility: (m) => opened = m,
+            onOpenPro: () {},
+            overrideProForTest: true,
+          ),
+        ),
+      );
+      await tester.pump();
+
+      final listScroll = find
+          .descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      final moreFinder = find.text('+1 tesis daha gör');
+      await tester.scrollUntilVisible(
+        moreFinder,
+        250,
+        scrollable: listScroll,
+      );
+      await tester.ensureVisible(moreFinder);
+      await tester.pump();
+
+      await tester.tap(moreFinder);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Eskişehir Polisevi'), findsOneWidget);
+      await tester.tap(find.text('Eskişehir Polisevi'));
+      await tester.pumpAndSettle();
+      expect(opened?.isim, 'Eskişehir Polisevi');
     });
   });
 

@@ -58,46 +58,10 @@ class BudgetTripHomeCard extends StatelessWidget {
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 7,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFFFC107),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: const Text(
-                              'YENİ',
-                              style: TextStyle(
-                                color: Color(0xFF142124),
-                                fontSize: 10,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 0.3,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Flexible(
-                            child: Text(
-                              'Yol + Misafirhane Paketi',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.9),
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 5),
                       const Text(
-                        'Bütçemi Söyle, Tatilimi Çiz',
+                        'Bütçeme Göre Tatil',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -109,13 +73,14 @@ class BudgetTripHomeCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        'Çıkış ili, gece ve bütçeni seç; bütçeyi aşmayan şehirleri anında gör.',
-                        maxLines: 2,
+                        'Konaklama + yakıt planı',
+                        maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.88),
-                          fontSize: 12,
-                          height: 1.3,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w500,
+                          height: 1.25,
                         ),
                       ),
                     ],

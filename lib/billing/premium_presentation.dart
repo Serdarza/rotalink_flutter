@@ -16,15 +16,29 @@ import 'free_reservation_quota.dart';
 
 /// Presentation of the future plans, not an entitlement or quota authority.
 enum PremiumPlan {
-  silver('Gümüş', 'rotalink_silver_monthly', 7, 3, false, 'Tek seyahat için'),
-  gold('Altın', 'rotalink_gold_monthly', 25, 7, false, 'Detaylı karşılaştırma'),
+  silver(
+    'Gümüş',
+    'rotalink_silver_monthly',
+    7,
+    3,
+    false,
+    'Aylık başlangıç paketi',
+  ),
+  gold(
+    'Altın',
+    'rotalink_gold_monthly',
+    25,
+    7,
+    false,
+    'En çok tercih edilen · Geniş karşılaştırma',
+  ),
   platinum(
     'Platin',
     'rotalink_platinum_yearly',
     null,
     12,
     true,
-    'Yıl boyu kullanım',
+    'Yıl boyu sınırsız fiyat & tüm bütçe rotaları',
   ),
   legacyPlatinum(
     'Platin',
