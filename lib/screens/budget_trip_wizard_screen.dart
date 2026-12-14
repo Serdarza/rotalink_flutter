@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../billing/premium_account_bridge.dart';
+import '../billing/premium_presentation.dart';
 import '../billing/price_access.dart';
 import '../billing/pro_service.dart';
 import '../constants/store_links.dart';
@@ -59,6 +61,7 @@ class BudgetTripWizardSession {
   static int adults = 2;
   static double budgetTl = 5000;
   static BestValueBasis profile = BestValueBasis.kamu;
+  static PublicInstitution institution = PublicInstitution.genelKamu;
   static BudgetTransportMode transport = BudgetTransportMode.car;
 
   static void reset() {
@@ -67,6 +70,7 @@ class BudgetTripWizardSession {
     adults = 2;
     budgetTl = 5000;
     profile = BestValueBasis.kamu;
+    institution = PublicInstitution.genelKamu;
     transport = BudgetTransportMode.car;
   }
 }
@@ -94,9 +98,15 @@ class _BudgetTripWizardScreenState extends State<BudgetTripWizardScreen> {
   BestValueBasis get _profile => BudgetTripWizardSession.profile;
   set _profile(BestValueBasis v) => BudgetTripWizardSession.profile = v;
 
+  PublicInstitution get _institution => BudgetTripWizardSession.institution;
+  set _institution(PublicInstitution v) =>
+      BudgetTripWizardSession.institution = v;
+
   BudgetTransportMode get _transport => BudgetTripWizardSession.transport;
   set _transport(BudgetTransportMode v) =>
       BudgetTripWizardSession.transport = v;
+
+  static const _prefInstitutionKey = 'rotalink_budget_institution_v1';
 
   @override
   void initState() {
@@ -109,6 +119,37 @@ class _BudgetTripWizardScreenState extends State<BudgetTripWizardScreen> {
     unawaited(GuideRepository.instance.ensureLocalDataReady());
     unawaited(KampRepository.instance.ensureLoaded());
     unawaited(FuelPriceRepository.instance.ensureLoaded());
+    unawaited(_loadSavedInstitution());
+  }
+
+  Future<void> _loadSavedInstitution() async {
+    if (_institution != PublicInstitution.genelKamu) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = prefs.getString(_prefInstitutionKey);
+      if (saved == null || !mounted) return;
+      final parsed = PublicInstitution.fromId(saved);
+      if (parsed != _institution) {
+        setState(() => _institution = parsed);
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _pickInstitution() async {
+    final picked = await showModalBottomSheet<PublicInstitution>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => _InstitutionPickerSheet(selected: _institution),
+    );
+    if (picked == null || !mounted) return;
+    setState(() => _institution = picked);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_prefInstitutionKey, picked.id);
+    } catch (_) {}
   }
 
   Future<void> _openFuelSettings() async {
@@ -148,8 +189,14 @@ class _BudgetTripWizardScreenState extends State<BudgetTripWizardScreen> {
     }
   }
 
-  bool get _isProUnlocked =>
-      widget.overrideProForTest ?? PriceAccess.unlocked;
+  bool get _isProUnlocked {
+    if (widget.overrideProForTest != null) return widget.overrideProForTest!;
+    if (PriceAccess.unlocked) return true;
+    final account = ServerPremiumAccountBridge.instance.account;
+    if (account?.plan == null) return false;
+    return account!.status == PremiumSubscriptionStatus.active ||
+        account.status == PremiumSubscriptionStatus.renewalOff;
+  }
 
   Future<void> _pickDepartureProvince(List<String> provinces) async {
     if (provinces.isEmpty) return;
@@ -248,6 +295,7 @@ class _BudgetTripWizardScreenState extends State<BudgetTripWizardScreen> {
                     adults: _adults,
                     totalBudgetTl: _budgetTl,
                     profile: _profile,
+                    institution: _institution,
                     transport: _transport,
                     fuelTlPerKm: fuelTlPerKm,
                   );
@@ -273,6 +321,7 @@ class _BudgetTripWizardScreenState extends State<BudgetTripWizardScreen> {
                         adults: _adults,
                         budgetTl: _budgetTl,
                         profile: _profile,
+                        institution: _institution,
                         transport: _transport,
                         fuelSettings: fuelSettings,
                         fuelUnitPrice: fuelUnitPrice,
@@ -289,6 +338,7 @@ class _BudgetTripWizardScreenState extends State<BudgetTripWizardScreen> {
                         onChangeAdults: (a) => setState(() => _adults = a),
                         onChangeBudget: (b) => setState(() => _budgetTl = b),
                         onChangeProfile: (p) => setState(() => _profile = p),
+                        onPickInstitution: () => unawaited(_pickInstitution()),
                         onChangeTransport: (t) =>
                             setState(() => _transport = t),
                         onEditFuel: () => unawaited(_openFuelSettings()),
@@ -418,6 +468,7 @@ class _WizardControlsCard extends StatelessWidget {
     required this.adults,
     required this.budgetTl,
     required this.profile,
+    required this.institution,
     required this.transport,
     required this.fuelSettings,
     required this.fuelUnitPrice,
@@ -432,6 +483,7 @@ class _WizardControlsCard extends StatelessWidget {
     required this.onChangeAdults,
     required this.onChangeBudget,
     required this.onChangeProfile,
+    required this.onPickInstitution,
     required this.onChangeTransport,
     required this.onEditFuel,
   });
@@ -442,6 +494,7 @@ class _WizardControlsCard extends StatelessWidget {
   final int adults;
   final double budgetTl;
   final BestValueBasis profile;
+  final PublicInstitution institution;
   final BudgetTransportMode transport;
   final FuelUserSettings fuelSettings;
   final double fuelUnitPrice;
@@ -456,6 +509,7 @@ class _WizardControlsCard extends StatelessWidget {
   final ValueChanged<int> onChangeAdults;
   final ValueChanged<double> onChangeBudget;
   final ValueChanged<BestValueBasis> onChangeProfile;
+  final VoidCallback onPickInstitution;
   final ValueChanged<BudgetTransportMode> onChangeTransport;
   final VoidCallback onEditFuel;
 
@@ -607,6 +661,69 @@ class _WizardControlsCard extends StatelessWidget {
               ),
             ],
           ),
+          if (profile == BestValueBasis.kamu) ...[
+            const SizedBox(height: 10),
+            InkWell(
+              onTap: onPickInstitution,
+              borderRadius: BorderRadius.circular(12),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.fieldFillOf(context),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: AppColors.primary.withValues(alpha: 0.24),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.badge_rounded,
+                      size: 16,
+                      color: AppColors.primary,
+                    ),
+                    const SizedBox(width: 7),
+                    Expanded(
+                      child: Text(
+                        'Kurumum: ${institution.label}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: strong,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.primarySoftOf(context),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Text(
+                        institution == PublicInstitution.genelKamu
+                            ? 'Seç'
+                            : 'Değiştir',
+                        style: const TextStyle(
+                          color: AppColors.primary,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
           if (transport == BudgetTransportMode.car) ...[
             const SizedBox(height: 10),
             InkWell(
@@ -1081,6 +1198,11 @@ class _HeroFreePackageCard extends StatelessWidget {
                 _WhiteMeta(
                   icon: Icons.bed_rounded,
                   text: package.facility.tip.trim(),
+                ),
+              if (package.usedInstitutionTariff)
+                const _WhiteMeta(
+                  icon: Icons.verified_user_rounded,
+                  text: 'Kurum tarifesi',
                 ),
               if (package.oneWayRoadKm != null)
                 _WhiteMeta(
@@ -1650,7 +1772,7 @@ class _ProLockedPackagesCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'Aylık veya yıllık Pro ile tüm şehir paketlerini sınırsız görün',
+            'Seçtiğiniz Pro paketi kapsamındaki tesis haklarınızla detayları inceleyin',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: muted,
@@ -1780,6 +1902,7 @@ class _UnlockedPackageCard extends StatelessWidget {
                         [
                           if (package.facility.tip.trim().isNotEmpty)
                             package.facility.tip.trim(),
+                          if (package.usedInstitutionTariff) 'Kurum tarifesi',
                           if (package.oneWayRoadKm != null)
                             '~${package.oneWayRoadKm} km',
                         ].join(' · '),
@@ -2234,6 +2357,124 @@ class _ProvincePickerSheetState extends State<_ProvincePickerSheet> {
                           )
                         : null,
                     onTap: () => Navigator.of(context).pop(il),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _InstitutionPickerSheet extends StatefulWidget {
+  const _InstitutionPickerSheet({required this.selected});
+
+  final PublicInstitution selected;
+
+  @override
+  State<_InstitutionPickerSheet> createState() =>
+      _InstitutionPickerSheetState();
+}
+
+class _InstitutionPickerSheetState extends State<_InstitutionPickerSheet> {
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final normQ = normalizeForSearch(_query);
+    final filtered = normQ.isEmpty
+        ? PublicInstitution.values
+        : PublicInstitution.values
+              .where((i) => normalizeForSearch(i.label).contains(normQ))
+              .toList(growable: false);
+    final strong = AppColors.textStrongOf(context);
+    final muted = AppColors.textMutedOf(context);
+    final border = AppColors.borderOf(context);
+
+    return Container(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.78,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceOf(context),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            const SizedBox(height: 10),
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: border,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 12, 18, 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'Kurumumu Seç',
+                    style: TextStyle(
+                      color: strong,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    'Kendi kurumunuzun tesislerinde Kurum Personeli tarifesi, diğer tesislerde Kamu tarifesi uygulanır.',
+                    style: TextStyle(color: muted, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+              child: TextField(
+                onChanged: (v) => setState(() => _query = v),
+                decoration: InputDecoration(
+                  hintText: 'Kurum ara (ör. MEB, Polis, TSK, DSİ)…',
+                  prefixIcon: const Icon(
+                    Icons.search_rounded,
+                    color: AppColors.primary,
+                  ),
+                  filled: true,
+                  fillColor: AppColors.fieldFillOf(context),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: ListView.builder(
+                itemCount: filtered.length,
+                itemBuilder: (context, idx) {
+                  final inst = filtered[idx];
+                  final isSel = inst == widget.selected;
+                  return ListTile(
+                    title: Text(
+                      inst.label,
+                      style: TextStyle(
+                        fontWeight: isSel ? FontWeight.w800 : FontWeight.w600,
+                        color: isSel ? AppColors.primary : strong,
+                      ),
+                    ),
+                    trailing: isSel
+                        ? const Icon(
+                            Icons.check_rounded,
+                            color: AppColors.primary,
+                          )
+                        : null,
+                    onTap: () => Navigator.of(context).pop(inst),
                   );
                 },
               ),

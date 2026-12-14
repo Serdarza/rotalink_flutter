@@ -16,6 +16,15 @@ class FacilityNightPrice {
   bool get confirmed => dogrulama?.isConfirmed == true;
 }
 
+/// Tarifesi olan tesis için tek kişi / bir gecelik en düşük kurum personeli tutarı.
+FacilityNightPrice? singleNightKurumPriceFor(Misafirhane m) {
+  final tariff = FacilityPriceRepository.instance.lookup(m.il, m.isim)?.tarife;
+  if (tariff == null) return null;
+  final amount = _singleNightPrice(tariff, _kurumCategory);
+  if (amount == null) return null;
+  return FacilityNightPrice(amount: amount, dogrulama: tariff.dogrulama);
+}
+
 /// Tarifesi olan tesis için tek kişi / bir gecelik en düşük tutar.
 /// Ek yatak, çocuk, öğrenci, aylık, grup gibi satırlar ve oda başı
 /// (tek kişilik olmayan) fiyatlar kıyasa girmez.
@@ -178,6 +187,16 @@ bool _sivilCategory(TariffCategory c) =>
 
 bool _kamuCategory(TariffCategory c) =>
     _norm('${c.id} ${c.ad}').contains('kamu');
+
+bool _kurumCategory(TariffCategory c) {
+  final n = _norm('${c.id} ${c.ad}');
+  if (n.contains('sivil') || n.contains('diger kamu')) return false;
+  return n.contains('kurum') ||
+      n.contains('mensup') ||
+      n.contains('meb') ||
+      n.contains('ogretmen') ||
+      n.contains('personel') && !n.contains('kamu');
+}
 
 String _norm(String s) =>
     s.trim().split(RegExp(r'\s+')).map(normalizeForSearch).join(' ');

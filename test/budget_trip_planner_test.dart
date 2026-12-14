@@ -149,24 +149,28 @@ String _samplePricesJson() {
       {
         'il': 'Eskişehir',
         'isim': 'Eskişehir Öğretmenevi',
+        'fiyat_kurum_personeli': '380 TL',
         'fiyat_kamu_personeli': '500 TL',
         'fiyat_sivil': '700 TL',
       },
       {
         'il': 'Eskişehir',
         'isim': 'Eskişehir Polisevi',
+        'fiyat_kurum_personeli': '420 TL',
         'fiyat_kamu_personeli': '650 TL',
         'fiyat_sivil': '900 TL',
       },
       {
         'il': 'Bolu',
         'isim': 'Bolu Öğretmenevi',
+        'fiyat_kurum_personeli': '430 TL',
         'fiyat_kamu_personeli': '550 TL',
         'fiyat_sivil': '750 TL',
       },
       {
         'il': 'Karabük',
         'isim': 'Safranbolu Orduevi',
+        'fiyat_kurum_personeli': '350 TL',
         'fiyat_kamu_personeli': '400 TL',
         'fiyat_sivil': '400 TL',
       },
@@ -601,6 +605,99 @@ void main() {
       await tester.tap(find.text('Eskişehir Polisevi'));
       await tester.pumpAndSettle();
       expect(opened?.isim, 'Eskişehir Polisevi');
+    });
+
+    testWidgets('Kamu seçiliyken Kurumum seçicisi görünür, Sivilde gizlenir', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 900);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildRotalinkTheme(),
+          home: BudgetTripWizardScreen(
+            repository: _StubRepository(_sampleData()),
+            onOpenFacility: (_) {},
+            onOpenPro: () {},
+            overrideProForTest: false,
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.textContaining('Kurumum:'), findsOneWidget);
+      await tester.tap(find.text('Seç'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Kurumumu Seç'), findsOneWidget);
+      await tester.tap(find.text('MEB / Öğretmen'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Kurumum: MEB / Öğretmen'), findsOneWidget);
+      expect(find.text('Kurum tarifesi'), findsWidgets);
+
+      // Sivil seçilince Kurumum satırı gizlenmeli.
+      await tester.tap(find.text('Sivil'));
+      await tester.pump();
+      expect(find.textContaining('Kurumum:'), findsNothing);
+    });
+  });
+
+  group('PublicInstitution kurum tarifesi eşleştirmesi', () {
+    test('MEB seçilince yalnızca öğretmenevinde kurum fiyatı, polisevinde kamu fiyatı uygulanır', () {
+      final result = BudgetTripPlanner.buildPlan(
+        query: const BudgetTripQuery(
+          departureProvince: 'Ankara',
+          nights: 2,
+          adults: 2,
+          totalBudgetTl: 5000,
+          profile: BestValueBasis.kamu,
+          institution: PublicInstitution.meb,
+          transport: BudgetTransportMode.lodgingOnly,
+        ),
+        data: _sampleData(),
+        activeGuides: const [],
+        camps: const [],
+      );
+
+      final eski = result.packages.firstWhere((p) => p.province == 'Eskişehir');
+      // Eskişehir Öğretmenevi: 380 TL (kurum) * 2 * 2 = 1520 TL
+      expect(eski.perPersonNightPrice, 380);
+      expect(eski.stayCost, 1520);
+      expect(eski.usedInstitutionTariff, isTrue);
+
+      // Aynı ildeki Eskişehir Polisevi öğretmene kendi kurum fiyatını (420) vermez; kamu fiyatından (650) hesaplar!
+      final polisevi = eski.otherFacilities.single;
+      expect(polisevi.perPersonNightPrice, 650);
+      expect(polisevi.usedInstitutionTariff, isFalse);
+
+      // Orduevi MEB personeline kapalı kalmaya devam eder.
+      expect(result.packages.any((p) => p.province == 'Karabük'), isFalse);
+    });
+
+    test('TSK seçilince orduevi açılır ve kurum tarifesi uygulanır', () {
+      final result = BudgetTripPlanner.buildPlan(
+        query: const BudgetTripQuery(
+          departureProvince: 'Ankara',
+          nights: 2,
+          adults: 2,
+          totalBudgetTl: 5000,
+          profile: BestValueBasis.kamu,
+          institution: PublicInstitution.tsk,
+          transport: BudgetTransportMode.lodgingOnly,
+        ),
+        data: _sampleData(),
+        activeGuides: const [],
+        camps: const [],
+      );
+
+      final karabuk = result.packages.firstWhere((p) => p.province == 'Karabük');
+      expect(karabuk.facility.isim, 'Safranbolu Orduevi');
+      expect(karabuk.perPersonNightPrice, 350);
+      expect(karabuk.usedInstitutionTariff, isTrue);
     });
   });
 

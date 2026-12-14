@@ -18,6 +18,93 @@ import '../utils/search_normalize.dart';
 
 enum BudgetTransportMode { car, lodgingOnly }
 
+/// Kamu personeli kullanıcının kendi kurumu.
+///
+/// Yalnızca eşleşen kurum tesislerinde `Kurum Personeli` tarifesi (ve kuruma
+/// özel konaklama hakkı) uygulanır; diğer tüm tesislerde `Kamu` tarifesi
+/// kullanılmaya devam eder.
+enum PublicInstitution {
+  genelKamu('Genel Kamu (Tüm kurumlar)', 'Genel Kamu', []),
+  meb('MEB / Öğretmen', 'MEB / Öğretmen', ['ogretmen', 'meb', 'uygulamaotel']),
+  emniyet('Emniyet / Polis', 'Emniyet', ['polis', 'emniyet']),
+  tsk('TSK / Jandarma / MSB', 'TSK / Jandarma', [
+    'ordu',
+    'jandarma',
+    'msb',
+    'askeri',
+    'sahilguvenlik',
+  ]),
+  adalet('Adalet Bakanlığı / Yargı', 'Adalet / Yargı', [
+    'hakim',
+    'adalet',
+    'adliye',
+    'sayistay',
+  ]),
+  saglik('Sağlık Bakanlığı', 'Sağlık', ['saglik', 'hekim', 'hastane']),
+  universite('Üniversite / Akademik', 'Üniversite', ['universite']),
+  dsi('DSİ (Devlet Su İşleri)', 'DSİ', ['dsi', 'devletsu']),
+  karayollari('Karayolları (KGM)', 'Karayolları', ['karayol', 'kgm']),
+  orman('Orman (OGM)', 'Orman', ['orman', 'ogm']),
+  maliye('Hazine ve Maliye', 'Maliye', [
+    'maliye',
+    'defterdar',
+    'vergi',
+    'gib',
+  ]),
+  cevre('Çevre, Şehircilik ve İklim', 'Çevre & Şehircilik', [
+    'cevre',
+    'sehircilik',
+    'tapu',
+    'tkgm',
+  ]),
+  enerji('Enerji (TEİAŞ / TEDAŞ / EÜAŞ)', 'Enerji', [
+    'teias',
+    'tedas',
+    'euas',
+    'botas',
+    'tpao',
+  ]),
+  dhmi('DHMİ (Havalimanları)', 'DHMİ', ['dhmi', 'havaliman']),
+  tcdd('TCDD (Demiryolları)', 'TCDD', ['tcdd', 'demiryol']),
+  ptt('PTT', 'PTT', ['ptt']),
+  diyanet('Diyanet İşleri', 'Diyanet', ['diyanet', 'muftuluk']),
+  belediye('Belediye / İl Özel İdaresi', 'Belediye', [
+    'belediye',
+    'ozelidare',
+  ]),
+  tarimMeteoroloji('Tarım & Meteoroloji', 'Tarım & Meteoroloji', [
+    'meteoroloji',
+    'tarim',
+    'tigem',
+    'tmo',
+  ]);
+
+  const PublicInstitution(this.label, this.shortLabel, this.keywords);
+
+  final String label;
+  final String shortLabel;
+  final List<String> keywords;
+
+  String get id => name;
+
+  bool matchesFacility(Misafirhane m) {
+    if (this == PublicInstitution.genelKamu || keywords.isEmpty) return false;
+    final tip = normalizeForSearch(m.tip);
+    final isim = normalizeForSearch(m.isim);
+    for (final kw in keywords) {
+      if (tip.contains(kw) || isim.contains(kw)) return true;
+    }
+    return false;
+  }
+
+  static PublicInstitution fromId(String? raw) {
+    for (final v in PublicInstitution.values) {
+      if (v.name == raw) return v;
+    }
+    return PublicInstitution.genelKamu;
+  }
+}
+
 class BudgetTripQuery {
   const BudgetTripQuery({
     required this.departureProvince,
@@ -25,6 +112,7 @@ class BudgetTripQuery {
     required this.adults,
     required this.totalBudgetTl,
     required this.profile,
+    this.institution = PublicInstitution.genelKamu,
     this.transport = BudgetTransportMode.car,
     this.fuelTlPerKm,
   });
@@ -34,6 +122,7 @@ class BudgetTripQuery {
   final int adults;
   final double totalBudgetTl;
   final BestValueBasis profile;
+  final PublicInstitution institution;
   final BudgetTransportMode transport;
 
   /// Belirtilmezse [FuelPriceRepository.instance.effectiveTlPerKm] kullanılır.
@@ -51,6 +140,7 @@ class BudgetFacilityOption {
     required this.estimatedTotal,
     required this.hasReservationChannel,
     required this.isConfirmedPrice,
+    this.usedInstitutionTariff = false,
   });
 
   final Misafirhane facility;
@@ -61,6 +151,7 @@ class BudgetFacilityOption {
   final double estimatedTotal;
   final bool hasReservationChannel;
   final bool isConfirmedPrice;
+  final bool usedInstitutionTariff;
 }
 
 class BudgetTripPackage {
@@ -80,6 +171,7 @@ class BudgetTripPackage {
     required this.campCount,
     required this.hasReservationChannel,
     required this.isConfirmedPrice,
+    this.usedInstitutionTariff = false,
   });
 
   final String province;
@@ -98,6 +190,7 @@ class BudgetTripPackage {
   final int campCount;
   final bool hasReservationChannel;
   final bool isConfirmedPrice;
+  final bool usedInstitutionTariff;
 }
 
 class BudgetTripPlanResult {
@@ -195,9 +288,20 @@ abstract final class BudgetTripPlanner {
       if (ilNorm.isEmpty) continue;
       if (depNorm.isNotEmpty && ilNorm == depNorm) continue;
 
-      if (!_isEligibleForProfile(raw, query.profile)) continue;
+      final ownsFacility =
+          query.profile == BestValueBasis.kamu &&
+          query.institution.matchesFacility(raw);
 
-      final priceInfo = _resolveNightPrice(raw, query.profile, priceRepo);
+      if (!_isEligibleForProfile(raw, query.profile, ownsFacility: ownsFacility)) {
+        continue;
+      }
+
+      final priceInfo = _resolveNightPrice(
+        raw,
+        query.profile,
+        priceRepo,
+        ownsFacility: ownsFacility,
+      );
       if (priceInfo == null || priceInfo.amount <= 0) continue;
 
       final stayCost = priceInfo.amount * query.adults * query.nights;
@@ -255,6 +359,7 @@ abstract final class BudgetTripPlanner {
               facility: resolvedRez,
               perPersonNightPrice: priceInfo.amount,
               isConfirmedPrice: priceInfo.confirmed,
+              usedInstitutionTariff: priceInfo.usedInstitutionTariff,
               stayCost: stayCost,
               oneWayRoadKm: oneWayKm,
               roundTripFuelCost: fuelCost,
@@ -295,6 +400,7 @@ abstract final class BudgetTripPlanner {
               estimatedTotal: c.estimatedTotal,
               hasReservationChannel: c.hasReservationChannel,
               isConfirmedPrice: c.isConfirmedPrice,
+              usedInstitutionTariff: c.usedInstitutionTariff,
             ),
           )
           .toList(growable: false);
@@ -321,6 +427,7 @@ abstract final class BudgetTripPlanner {
           campCount: campCountByIl[ilNorm] ?? 0,
           hasReservationChannel: best.hasReservationChannel,
           isConfirmedPrice: best.isConfirmedPrice,
+          usedInstitutionTariff: best.usedInstitutionTariff,
         ),
       );
     }
@@ -367,38 +474,83 @@ abstract final class BudgetTripPlanner {
         : data.misafirhaneler;
   }
 
-  static bool _isEligibleForProfile(Misafirhane m, BestValueBasis profile) {
+  static bool _isEligibleForProfile(
+    Misafirhane m,
+    BestValueBasis profile, {
+    bool ownsFacility = false,
+  }) {
     final rule = FacilityStayRules.forFacility(m);
-    return switch (profile) {
-      BestValueBasis.sivil => rule.civilAccess != StayAccess.notAllowed,
-      BestValueBasis.kamu => rule.publicAccess != StayAccess.notAllowed,
-    };
+    if (profile == BestValueBasis.sivil) {
+      return rule.civilAccess != StayAccess.notAllowed;
+    }
+    if (ownsFacility) {
+      return rule.institutionAccess != StayAccess.notAllowed;
+    }
+    return rule.publicAccess != StayAccess.notAllowed;
   }
 
-  static ({double amount, bool confirmed})? _resolveNightPrice(
+  static ({double amount, bool confirmed, bool usedInstitutionTariff})?
+  _resolveNightPrice(
     Misafirhane m,
     BestValueBasis profile,
-    FacilityPriceRepository priceRepo,
-  ) {
+    FacilityPriceRepository priceRepo, {
+    bool ownsFacility = false,
+  }) {
     final entry = priceRepo.lookup(m.il, m.isim);
     if (entry == null) return null;
 
-    if (entry.tarife != null) {
-      final structured = singleNightPriceFor(m, profile);
-      if (structured != null && structured.amount > 0) {
-        return (amount: structured.amount, confirmed: structured.confirmed);
+    ({double amount, bool confirmed})? standardPrice() {
+      if (entry.tarife != null) {
+        final structured = singleNightPriceFor(m, profile);
+        if (structured != null && structured.amount > 0) {
+          return (amount: structured.amount, confirmed: structured.confirmed);
+        }
       }
+      final rawLegacy = profile == BestValueBasis.sivil
+          ? entry.fiyatSivil
+          : (entry.fiyatKamuPersoneli ?? entry.fiyatSivil);
+      if (rawLegacy == null || rawLegacy.trim().isEmpty) return null;
+      final parsed = minimumPriceAmount(rawLegacy);
+      if (parsed == null || parsed <= 0) return null;
+      return (
+        amount: parsed,
+        confirmed: entry.tarife?.dogrulama?.isConfirmed ?? false,
+      );
     }
 
-    final rawLegacy = profile == BestValueBasis.sivil
-        ? entry.fiyatSivil
-        : (entry.fiyatKamuPersoneli ?? entry.fiyatSivil);
-    if (rawLegacy == null || rawLegacy.trim().isEmpty) return null;
-    final parsed = minimumPriceAmount(rawLegacy);
-    if (parsed == null || parsed <= 0) return null;
+    ({double amount, bool confirmed})? kurumPrice() {
+      if (entry.tarife != null) {
+        final structured = singleNightKurumPriceFor(m);
+        if (structured != null && structured.amount > 0) {
+          return (amount: structured.amount, confirmed: structured.confirmed);
+        }
+      }
+      final rawKurum = entry.fiyatKurumPersoneli;
+      if (rawKurum == null || rawKurum.trim().isEmpty) return null;
+      final parsed = minimumPriceAmount(rawKurum);
+      if (parsed == null || parsed <= 0) return null;
+      return (
+        amount: parsed,
+        confirmed: entry.tarife?.dogrulama?.isConfirmed ?? false,
+      );
+    }
+
+    final std = standardPrice();
+    if (ownsFacility) {
+      final krm = kurumPrice();
+      if (krm != null && (std == null || krm.amount <= std.amount)) {
+        return (
+          amount: krm.amount,
+          confirmed: krm.confirmed,
+          usedInstitutionTariff: true,
+        );
+      }
+    }
+    if (std == null) return null;
     return (
-      amount: parsed,
-      confirmed: entry.tarife?.dogrulama?.isConfirmed ?? false,
+      amount: std.amount,
+      confirmed: std.confirmed,
+      usedInstitutionTariff: false,
     );
   }
 
@@ -439,6 +591,7 @@ class _ScoredCandidate {
     required this.facility,
     required this.perPersonNightPrice,
     required this.isConfirmedPrice,
+    required this.usedInstitutionTariff,
     required this.stayCost,
     required this.oneWayRoadKm,
     required this.roundTripFuelCost,
@@ -449,6 +602,7 @@ class _ScoredCandidate {
   final Misafirhane facility;
   final double perPersonNightPrice;
   final bool isConfirmedPrice;
+  final bool usedInstitutionTariff;
   final double stayCost;
   final int? oneWayRoadKm;
   final double roundTripFuelCost;
