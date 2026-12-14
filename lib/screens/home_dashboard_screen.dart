@@ -152,15 +152,11 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                           ilOptionsSorted: iller,
                           onSubmitted: _submitSearch,
                         ),
-                        const SizedBox(height: 16),
-                        const _SectionTitle(title: 'Ne arıyorsunuz?'),
                         const SizedBox(height: 12),
-                        _CategoryGrid(
+                        _KonaklamaHeroAndChips(
                           data: data,
                           onSelected: widget.onOpenCategory,
                         ),
-                        const SizedBox(height: 16),
-                        _MapDiscoverCard(onTap: widget.onOpenMap),
                         const SizedBox(height: 12),
                         BudgetTripHomeCard(
                           onTap: () => widget.onOpenNamedRoute(
@@ -168,9 +164,23 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                           ),
                         ),
                         const SizedBox(height: 12),
-                        WinterDiscoverHomeCard(
-                          onTap: () => widget.onOpenNamedRoute(
+                        _DiscoverPairRow(
+                          onOpenMap: widget.onOpenMap,
+                          onOpenWinter: () => widget.onOpenNamedRoute(
                             RotalinkShellRoutes.winterDiscover,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        const _SectionTitle(title: 'Hızlı işlemler'),
+                        const SizedBox(height: 10),
+                        _QuickActions(
+                          onRoute: () => widget.onOpenNamedRoute(
+                            RotalinkShellRoutes.nearby,
+                          ),
+                          onPrice: () => unawaited(_openPriceBrowse(data)),
+                          onWeather: () => unawaited(_openWeather()),
+                          onHolidays: () => widget.onOpenNamedRoute(
+                            RotalinkShellRoutes.holidays,
                           ),
                         ),
                         HomeGuidesStrip(
@@ -193,20 +203,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                             }
                           },
                         ),
-                        const SizedBox(height: 24),
-                        const _SectionTitle(title: 'Hızlı işlemler'),
-                        const SizedBox(height: 12),
-                        _QuickActions(
-                          onRoute: () => widget.onOpenNamedRoute(
-                            RotalinkShellRoutes.nearby,
-                          ),
-                          onPrice: () => unawaited(_openPriceBrowse(data)),
-                          onWeather: () => unawaited(_openWeather()),
-                          onHolidays: () => widget.onOpenNamedRoute(
-                            RotalinkShellRoutes.holidays,
-                          ),
-                        ),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 20),
                         _RecentSearches(onSelect: widget.onSubmitQuery),
                       ],
                     ),
@@ -317,47 +314,11 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-class _CategoryGrid extends StatelessWidget {
-  const _CategoryGrid({required this.data, required this.onSelected});
+class _KonaklamaHeroAndChips extends StatelessWidget {
+  const _KonaklamaHeroAndChips({required this.data, required this.onSelected});
 
   final RotaDataState? data;
   final ValueChanged<int> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder<Map<String, List<HediyelikItem>>>(
-      valueListenable: HediyelikRepository.instance.byIl,
-      builder: (context, hediyelikByIl, _) {
-        return ValueListenableBuilder<List<KampAlani>>(
-          valueListenable: KampRepository.instance.items,
-          builder: (context, kampAlanlari, _) {
-            return _CategoryGridBody(
-              data: data,
-              onSelected: onSelected,
-              hediyelikCount: HediyelikRepository.instance
-                  .forIller(const {})
-                  .length,
-              kampCount: kampAlanlari.length,
-            );
-          },
-        );
-      },
-    );
-  }
-}
-
-class _CategoryGridBody extends StatelessWidget {
-  const _CategoryGridBody({
-    required this.data,
-    required this.onSelected,
-    required this.hediyelikCount,
-    required this.kampCount,
-  });
-
-  final RotaDataState? data;
-  final ValueChanged<int> onSelected;
-  final int hediyelikCount;
-  final int kampCount;
 
   @override
   Widget build(BuildContext context) {
@@ -368,202 +329,257 @@ class _CategoryGridBody extends StatelessWidget {
             aramaIcinTumTesisler: d.aramaIcinTumTesisler,
             misafirhaneler: d.misafirhaneler,
           ).length;
-    final items = [
-      (
-        'Konaklama',
-        'Kamu Misafirhaneleri',
-        Icons.bed_rounded,
-        konaklamaCount,
-        const Color(0xFF007B8F),
-        'assets/images/home_categories/konaklama.webp',
-      ),
-      (
-        'Gezi',
-        'Gezilecek yerler',
-        Icons.landscape_rounded,
-        data?.gezi.length,
-        const Color(0xFF2E7D32),
-        'assets/images/home_categories/gezi.webp',
-      ),
-      (
-        'Yemek',
-        'Yerel lezzetler',
-        Icons.restaurant_rounded,
-        data?.yemek.length,
-        const Color(0xFFE65100),
-        'assets/images/home_categories/yemek.webp',
-      ),
-      (
-        'Sosyal tesisler',
-        'Yakınındaki tesisler',
-        Icons.apartment_rounded,
-        data?.sosyal.length,
-        const Color(0xFF5E35B1),
-        'assets/images/home_categories/sosyal.webp',
-      ),
-      (
-        'Hediyelik',
-        'Yöresel ürünler',
-        Icons.card_giftcard_rounded,
-        hediyelikCount == 0 ? null : hediyelikCount,
-        const Color(0xFFAD1457),
-        'assets/images/home_categories/hediyelik.webp',
-      ),
-      (
-        'Kamp yerleri',
-        'Çadır ve karavan',
-        Icons.park_rounded,
-        kampCount == 0 ? null : kampCount,
-        const Color(0xFF558B2F),
-        'assets/images/home_categories/kamp.webp',
-      ),
+
+    const secondaryCategories = [
+      (1, 'Gezi', Icons.landscape_rounded, Color(0xFF2E7D32)),
+      (2, 'Yemek', Icons.restaurant_rounded, Color(0xFFE65100)),
+      (3, 'Sosyal', Icons.apartment_rounded, Color(0xFF5E35B1)),
+      (4, 'Hediyelik', Icons.card_giftcard_rounded, Color(0xFFAD1457)),
+      (5, 'Kamp', Icons.park_rounded, Color(0xFF558B2F)),
     ];
 
-    return GridView.builder(
-      itemCount: items.length,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisExtent:
-            128 +
-            (MediaQuery.textScalerOf(context).scale(14) - 14).clamp(0, 28) * 3,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-      ),
-      itemBuilder: (context, index) {
-        final item = items[index];
-        final categoryIcon = Container(
-          width: 30,
-          height: 30,
-          decoration: BoxDecoration(
-            color: item.$5,
-            shape: BoxShape.circle,
-            border: Border.all(color: Colors.white, width: 1.5),
-          ),
-          child: Icon(item.$3, color: Colors.white, size: 18),
-        );
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            final stackedIcon =
-                constraints.maxWidth < 155 ||
-                MediaQuery.textScalerOf(context).scale(14) > 17.5;
-            return Material(
-              color: item.$5,
-              borderRadius: BorderRadius.circular(18),
-              clipBehavior: Clip.antiAlias,
-              elevation: 0,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Image.asset(
-                    item.$6,
-                    fit: BoxFit.cover,
-                    cacheWidth: 640,
-                    excludeFromSemantics: true,
-                  ),
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        stops: [0, 0.32, 0.66, 1],
-                        colors: [
-                          Color(0x08000000),
-                          Color(0x18000000),
-                          Color(0x85000000),
-                          Color(0xE6000000),
-                        ],
-                      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Material(
+          color: const Color(0xFF005B6B),
+          borderRadius: BorderRadius.circular(20),
+          clipBehavior: Clip.antiAlias,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: Image.asset(
+                  'assets/images/home_categories/konaklama.webp',
+                  fit: BoxFit.cover,
+                  cacheWidth: 1024,
+                  excludeFromSemantics: true,
+                ),
+              ),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      stops: const [0, 0.58, 1],
+                      colors: [
+                        const Color(0xFF004754).withValues(alpha: 0.94),
+                        const Color(0xFF006B7D).withValues(alpha: 0.80),
+                        const Color(0xFF004E5C).withValues(alpha: 0.45),
+                      ],
                     ),
                   ),
-                  Material(
-                    type: MaterialType.transparency,
-                    child: InkWell(
-                      onTap: () => onSelected(index),
-                      borderRadius: BorderRadius.circular(18),
-                      child: Stack(
-                        children: [
-                          if (stackedIcon)
-                            Positioned(top: 10, left: 10, child: categoryIcon),
-                          if (item.$4 != null)
-                            Positioned(
-                              top: 9,
-                              right: 9,
-                              child: Container(
+                ),
+              ),
+              Material(
+                type: MaterialType.transparency,
+                child: InkWell(
+                  onTap: () => onSelected(0),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 5,
+                                  horizontal: 8,
+                                  vertical: 3,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(20),
+                                  color: Colors.white.withValues(alpha: 0.18),
+                                  borderRadius: BorderRadius.circular(14),
                                 ),
                                 child: Text(
-                                  '${item.$4}',
+                                  konaklamaCount != null && konaklamaCount > 0
+                                      ? '$konaklamaCount KAMU MİSAFİRHANESİ'
+                                      : '81 İLDE KAMU MİSAFİRHANELERİ',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
-                                    color: Color(0xFF142832),
-                                    fontSize: 11,
+                                    color: Colors.white,
+                                    fontSize: 10,
                                     fontWeight: FontWeight.w800,
-                                    height: 1.1,
+                                    letterSpacing: 0.2,
                                   ),
                                 ),
                               ),
-                            ),
-                          Positioned(
-                            left: 10,
-                            right: 10,
-                            bottom: 10,
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                if (!stackedIcon) ...[
-                                  categoryIcon,
-                                  const SizedBox(width: 7),
-                                ],
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        item.$1,
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: stackedIcon ? 12 : 14,
-                                          fontWeight: FontWeight.w800,
-                                          height: 1.1,
-                                          letterSpacing: -0.25,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 3),
-                                      Text(
-                                        item.$2,
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          color: Color(0xFFF5F7F8),
-                                          fontSize: 10.5,
-                                          fontWeight: FontWeight.w500,
-                                          height: 1.2,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                              const SizedBox(height: 6),
+                              const Text(
+                                'Konaklama',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 19,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: -0.3,
+                                  height: 1.15,
                                 ),
-                              ],
-                            ),
+                              ),
+                              const SizedBox(height: 3),
+                              const Text(
+                                'Öğretmenevi, polisevi, uygulama oteli',
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Color(0xFFEBF5F7),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  height: 1.25,
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                        const SizedBox(width: 10),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'İncele',
+                                style: TextStyle(
+                                  color: Color(0xFF005B6B),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                              SizedBox(width: 3),
+                              Icon(
+                                Icons.arrow_forward_rounded,
+                                size: 15,
+                                color: Color(0xFF005B6B),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
+                ),
               ),
-            );
-          },
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(
+            children: [
+              for (var i = 0; i < secondaryCategories.length; i++) ...[
+                if (i > 0) const SizedBox(width: 7),
+                _CompactCategoryChip(
+                  label: secondaryCategories[i].$2,
+                  icon: secondaryCategories[i].$3,
+                  color: secondaryCategories[i].$4,
+                  onTap: () => onSelected(secondaryCategories[i].$1),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CompactCategoryChip extends StatelessWidget {
+  const _CompactCategoryChip({
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.surfaceOf(context),
+      shape: StadiumBorder(side: BorderSide(color: AppColors.borderOf(context))),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 15, color: color),
+              const SizedBox(width: 5),
+              Text(
+                label,
+                style: TextStyle(
+                  color: AppColors.textStrongOf(context),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DiscoverPairRow extends StatelessWidget {
+  const _DiscoverPairRow({
+    required this.onOpenMap,
+    required this.onOpenWinter,
+  });
+
+  final VoidCallback onOpenMap;
+  final VoidCallback onOpenWinter;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final stack =
+            constraints.maxWidth < 300 ||
+            MediaQuery.textScalerOf(context).scale(14) > 20;
+        if (stack) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _MapDiscoverCard(onTap: onOpenMap, compactTile: true),
+              const SizedBox(height: 10),
+              WinterDiscoverHomeCard(onTap: onOpenWinter, compactTile: true),
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: _MapDiscoverCard(onTap: onOpenMap, compactTile: true),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: WinterDiscoverHomeCard(
+                onTap: onOpenWinter,
+                compactTile: true,
+              ),
+            ),
+          ],
         );
       },
     );
@@ -571,20 +587,24 @@ class _CategoryGridBody extends StatelessWidget {
 }
 
 class _MapDiscoverCard extends StatelessWidget {
-  const _MapDiscoverCard({required this.onTap});
+  const _MapDiscoverCard({required this.onTap, this.compactTile = false});
 
   final VoidCallback onTap;
+  final bool compactTile;
 
   @override
   Widget build(BuildContext context) {
     return HomePhotoDiscoverCard(
       title: 'Haritada keşfet',
-      subtitle: 'Yakınındaki yerleri ve tesisleri haritada görün.',
+      subtitle: compactTile
+          ? 'Tüm tesisleri haritada gör'
+          : 'Yakınındaki yerleri ve tesisleri haritada görün.',
       actionLabel: 'Haritayı aç',
       imageAsset: 'assets/images/home_discover/map.webp',
       icon: Icons.map_rounded,
       accent: const Color(0xFF007B8F),
       onTap: onTap,
+      compactTile: compactTile,
     );
   }
 }
