@@ -369,7 +369,7 @@ void main() {
       expect(openedFacility, isNotNull);
 
       // Diğer şehirler Pro kilitli kartta gösterilmeli ve Pro CTA tıklanabilmeli.
-      final proCta = find.text('Tüm Bütçe Rotalarını Aç (Rotalink Pro)');
+      final proCta = find.text('Tüm Bütçe Rotalarını Aç (Pro)');
       await tester.scrollUntilVisible(proCta, 250, scrollable: listScroll);
       await tester.ensureVisible(proCta);
       await tester.pump();
@@ -410,7 +410,7 @@ void main() {
         250,
         scrollable: listScroll,
       );
-      expect(find.text('Tüm Bütçe Rotalarını Aç (Rotalink Pro)'), findsNothing);
+      expect(find.text('Tüm Bütçe Rotalarını Aç (Pro)'), findsNothing);
       expect(rank2Finder, findsOneWidget);
     });
 

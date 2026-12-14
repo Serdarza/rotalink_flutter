@@ -1026,47 +1026,23 @@ class _HeroFreePackageCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFC107),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: const Text(
-                  'BÜTÇENE TAM UYGUN #1 · ÜCRETSİZ ÖNERİ',
-                  style: TextStyle(
-                    color: Color(0xFF142124),
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w900,
-                  ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFC107),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Text(
+                'BÜTÇENE TAM UYGUN #1 · ÜCRETSİZ ÖNERİ',
+                style: TextStyle(
+                  color: Color(0xFF142124),
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w900,
                 ),
               ),
-              if (package.remainingBudget >= 100)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 9,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.18),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    '${formatTl(package.remainingBudget)} cebinde kalır',
-                    style: const TextStyle(
-                      color: Color(0xFFB9F6CA),
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-            ],
+            ),
           ),
           const SizedBox(height: 12),
           Text(
@@ -1200,6 +1176,50 @@ class _HeroFreePackageCard extends StatelessWidget {
                     ),
                   ],
                 ),
+                if (package.remainingBudget >= 100) ...[
+                  const SizedBox(height: 9),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 11,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF16A34A).withValues(alpha: 0.28),
+                      borderRadius: BorderRadius.circular(11),
+                      border: Border.all(
+                        color: const Color(0xFF86EFAC).withValues(alpha: 0.55),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.savings_rounded,
+                          size: 18,
+                          color: Color(0xFF86EFAC),
+                        ),
+                        const SizedBox(width: 7),
+                        const Expanded(
+                          child: Text(
+                            'Bütçenden cebinde kalır',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          formatTl(package.remainingBudget),
+                          style: const TextStyle(
+                            color: Color(0xFF86EFAC),
+                            fontSize: 16.5,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -1410,6 +1430,10 @@ class _ProLockedPackagesCard extends StatelessWidget {
     final border = const Color(0xFFE65100).withValues(alpha: isDark ? 0.4 : 0.3);
     final strong = AppColors.textStrongOf(context);
     final muted = AppColors.textMutedOf(context);
+    final maxSavings = lockedPackages.fold<double>(
+      0,
+      (prev, p) => p.remainingBudget > prev ? p.remainingBudget : prev,
+    );
 
     return Container(
       padding: const EdgeInsets.all(15),
@@ -1513,7 +1537,18 @@ class _ProLockedPackagesCard extends StatelessWidget {
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
-                            if (pkg.oneWayRoadKm != null)
+                            if (pkg.remainingBudget >= 100)
+                              Text(
+                                '${formatTl(pkg.remainingBudget)} cebinde',
+                                style: TextStyle(
+                                  color: isDark
+                                      ? const Color(0xFF86EFAC)
+                                      : const Color(0xFF15803D),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              )
+                            else if (pkg.oneWayRoadKm != null)
                               Text(
                                 '~${pkg.oneWayRoadKm} km',
                                 style: TextStyle(color: muted, fontSize: 11),
@@ -1545,11 +1580,52 @@ class _ProLockedPackagesCard extends StatelessWidget {
                 ),
               ),
             ),
-          const SizedBox(height: 4),
+          if (maxSavings >= 200) ...[
+            const SizedBox(height: 2),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
+              decoration: BoxDecoration(
+                color: isDark
+                    ? const Color(0xFF132C1E)
+                    : const Color(0xFFE8F7EE),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: const Color(0xFF16A34A).withValues(alpha: 0.35),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.savings_rounded,
+                    size: 18,
+                    color: isDark
+                        ? const Color(0xFF86EFAC)
+                        : const Color(0xFF15803D),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'Diğer şehirlerde de ${formatTl(maxSavings)}’ye kadar bütçen cebinde kalır',
+                      style: TextStyle(
+                        color: isDark
+                            ? const Color(0xFFDCFCE7)
+                            : const Color(0xFF14532D),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        height: 1.3,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+          ] else
+            const SizedBox(height: 4),
           FilledButton.icon(
             onPressed: onOpenPro,
             icon: const Icon(Icons.workspace_premium_rounded, size: 19),
-            label: const Text('Tüm Bütçe Rotalarını Aç (Rotalink Pro)'),
+            label: const Text('Tüm Bütçe Rotalarını Aç (Pro)'),
             style: FilledButton.styleFrom(
               backgroundColor: const Color(0xFFE65100),
               foregroundColor: Colors.white,
@@ -1565,7 +1641,7 @@ class _ProLockedPackagesCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'Aylık veya yıllık Rotalink Pro ile tüm şehir paketlerini sınırsız görün',
+            'Aylık veya yıllık Pro ile tüm şehir paketlerini sınırsız görün',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: muted,

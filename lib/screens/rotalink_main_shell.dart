@@ -64,6 +64,7 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   FavoritesHubTab _favoritesInitialTab = FavoritesHubTab.favorites;
   bool _returnToSearchHubOnSearchBack = false;
   bool _returnToBudgetTripOnBack = false;
+  bool _budgetTripDetailWasOpen = false;
   int _surfaceEpoch = 0;
 
   Timer? _proSupportTimer;
@@ -76,7 +77,23 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   void initState() {
     super.initState();
     _navBridge.onDetailVisibilityChanged = () {
-      if (mounted) setState(() {});
+      if (!mounted) return;
+      final detailOpen = _navBridge.isFacilityDetailOpen?.call() ?? false;
+      if (_returnToBudgetTripOnBack) {
+        if (detailOpen) {
+          _budgetTripDetailWasOpen = true;
+        } else if (_budgetTripDetailWasOpen) {
+          _returnToBudgetTripOnBack = false;
+          _budgetTripDetailWasOpen = false;
+          _navBridge.resetToHome?.call();
+          setState(() {
+            _selected = RotalinkBottomNavItem.home;
+          });
+          unawaited(_openDashboardRoute(RotalinkShellRoutes.budgetTrip));
+          return;
+        }
+      }
+      setState(() {});
     };
     _navBridge.onExternalSurfaceChanged = (visible) {
       if (!mounted || _selected != RotalinkBottomNavItem.home) return;
@@ -224,6 +241,8 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   void _goHome() {
     _bumpSurface();
     _returnToSearchHubOnSearchBack = false;
+    _returnToBudgetTripOnBack = false;
+    _budgetTripDetailWasOpen = false;
     unawaited(RotalinkSystemUi.applyEdgeToEdge());
     setState(() {
       _selected = RotalinkBottomNavItem.home;
@@ -248,6 +267,8 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   void _openFavoritesWithTab(FavoritesHubTab tab) {
     _bumpSurface();
     _returnToSearchHubOnSearchBack = false;
+    _returnToBudgetTripOnBack = false;
+    _budgetTripDetailWasOpen = false;
     unawaited(RotalinkSystemUi.applyEdgeToEdge());
     setState(() {
       _selected = RotalinkBottomNavItem.favorites;
@@ -281,6 +302,8 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   void _openSearch() {
     _bumpSurface();
     _returnToSearchHubOnSearchBack = false;
+    _returnToBudgetTripOnBack = false;
+    _budgetTripDetailWasOpen = false;
     unawaited(RotalinkSystemUi.applyEdgeToEdge());
     setState(() {
       _selected = RotalinkBottomNavItem.search;
@@ -339,6 +362,8 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
 
   void _openRoutePlan() {
     _returnToSearchHubOnSearchBack = false;
+    _returnToBudgetTripOnBack = false;
+    _budgetTripDetailWasOpen = false;
     final epoch = _bumpSurface();
     unawaited(RotalinkSystemUi.applyEdgeToEdge());
     setState(() => _selected = RotalinkBottomNavItem.route);
@@ -365,6 +390,8 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
 
   void _openShellDiscoverRoute(String routeName) {
     _returnToSearchHubOnSearchBack = false;
+    _returnToBudgetTripOnBack = false;
+    _budgetTripDetailWasOpen = false;
     final epoch = _bumpSurface();
     unawaited(RotalinkSystemUi.applyEdgeToEdge());
     setState(() => _selected = RotalinkBottomNavItem.discover);
@@ -520,6 +547,7 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
           if (_returnToBudgetTripOnBack &&
               !(_navBridge.hasActiveOverlay?.call() ?? false)) {
             _returnToBudgetTripOnBack = false;
+            _budgetTripDetailWasOpen = false;
             setState(() {
               _selected = RotalinkBottomNavItem.home;
             });
@@ -692,6 +720,7 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
             onOpenFacility: (facility) {
               _returnToSearchHubOnSearchBack = false;
               _returnToBudgetTripOnBack = true;
+              _budgetTripDetailWasOpen = false;
               unawaited(
                 _openMapSurface(() async {
                   await _navBridge.openFacility?.call(context, facility);
