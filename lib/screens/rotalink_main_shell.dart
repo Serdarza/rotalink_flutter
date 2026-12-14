@@ -28,6 +28,7 @@ import '../widgets/feedback_report_button.dart';
 import 'nearby_guesthouses_screen.dart';
 import 'location_discovery_screen.dart';
 import 'about_screen.dart';
+import 'budget_trip_wizard_screen.dart';
 import 'discover_screen.dart';
 import 'favorites_hub_screen.dart';
 import 'deferred_main_map.dart';
@@ -672,6 +673,26 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const KisKesfetScreen(),
+        );
+      case RotalinkShellRoutes.budgetTrip:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => BudgetTripWizardScreen(
+            repository: widget.repository,
+            onOpenFacility: (facility) => unawaited(
+              _openMapSurface(() async {
+                await _navBridge.openFacility?.call(context, facility);
+              }, selected: RotalinkBottomNavItem.search),
+            ),
+            onOpenPro: () =>
+                unawaited(_bodyNav?.pushNamed(RotalinkShellRoutes.pro)),
+            onOpenGuide: (guide) => unawaited(
+              _bodyNav?.pushNamed(
+                RotalinkShellRoutes.guideDetail,
+                arguments: guide,
+              ),
+            ),
+          ),
         );
       case RotalinkShellRoutes.guides:
         return MaterialPageRoute<void>(

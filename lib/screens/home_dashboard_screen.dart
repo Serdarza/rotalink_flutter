@@ -22,6 +22,7 @@ import '../widgets/rotalink_app_header.dart';
 import '../widgets/map_weather_chip.dart';
 import '../widgets/nationwide_price_sheet.dart';
 import '../widgets/weather_bottom_sheet.dart';
+import '../widgets/budget_trip_home_card.dart';
 import '../widgets/home_guides_strip.dart';
 import '../widgets/home_photo_discover_card.dart';
 import '../widgets/winter_discover_home_card.dart';
@@ -160,6 +161,12 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                         ),
                         const SizedBox(height: 16),
                         _MapDiscoverCard(onTap: widget.onOpenMap),
+                        const SizedBox(height: 12),
+                        BudgetTripHomeCard(
+                          onTap: () => widget.onOpenNamedRoute(
+                            RotalinkShellRoutes.budgetTrip,
+                          ),
+                        ),
                         const SizedBox(height: 12),
                         WinterDiscoverHomeCard(
                           onTap: () => widget.onOpenNamedRoute(

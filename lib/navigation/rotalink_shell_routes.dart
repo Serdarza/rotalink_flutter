@@ -10,6 +10,7 @@ abstract final class RotalinkShellRoutes {
   static const String nearby = '/nearby-guesthouses';
   static const String locationDiscovery = '/location-discovery';
   static const String winterDiscover = '/kis-kesfet';
+  static const String budgetTrip = '/budget-trip';
   static const String guides = '/guides';
   static const String guideDetail = '/guide-detail';
   static const String suggestion = '/suggestion';
