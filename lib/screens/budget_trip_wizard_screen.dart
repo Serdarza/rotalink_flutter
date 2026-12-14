@@ -35,6 +35,7 @@ class BudgetTripWizardScreen extends StatefulWidget {
     required this.repository,
     required this.onOpenFacility,
     required this.onOpenPro,
+    this.onBack,
     this.onOpenGuide,
     this.overrideProForTest,
   });
@@ -42,6 +43,7 @@ class BudgetTripWizardScreen extends StatefulWidget {
   final FirebaseRotaRepository repository;
   final ValueChanged<Misafirhane> onOpenFacility;
   final VoidCallback onOpenPro;
+  final VoidCallback? onBack;
   final ValueChanged<GuideItem>? onOpenGuide;
   final bool? overrideProForTest;
 
@@ -202,6 +204,13 @@ class _BudgetTripWizardScreenState extends State<BudgetTripWizardScreen> {
       child: Scaffold(
         backgroundColor: AraUi.pageOf(context),
         appBar: AppBar(
+          leading: widget.onBack != null
+              ? IconButton(
+                  icon: const Icon(Icons.arrow_back_rounded),
+                  tooltip: 'Geri',
+                  onPressed: widget.onBack,
+                )
+              : null,
           title: const Text('Bütçeme Göre Tatil Çiz'),
           backgroundColor: AppColors.surfaceOf(context),
           foregroundColor: AppColors.textStrongOf(context),

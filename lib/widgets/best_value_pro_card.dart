@@ -138,7 +138,9 @@ class _BestValueProCardState extends State<BestValueProCard> {
                 pick.facility.ilce,
               ].where((s) => s.trim().isNotEmpty).join(' / '),
               style: const TextStyle(color: Colors.white, fontSize: 13),
-            ),
+            )
+          else
+            const _Blurred(text: 'Kamu Misafirhanesi', fontSize: 13),
           Text(
             [
               if (showName && pick.facility.tip.trim().isNotEmpty)
@@ -155,19 +157,17 @@ class _BestValueProCardState extends State<BestValueProCard> {
       final amount = Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          unlocked
-              ? FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    formatTl(pick.price),
-                    style: const TextStyle(
-                      color: _gold,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                )
-              : const _Blurred(text: '0.000 TL', fontSize: 22, color: _gold),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              formatTl(pick.price),
+              style: const TextStyle(
+                color: _gold,
+                fontSize: 22,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ),
           const Text(
             FacilityPricing.bestValueUnit,
             style: TextStyle(color: Colors.white, fontSize: 11),
@@ -181,10 +181,10 @@ class _BestValueProCardState extends State<BestValueProCard> {
           label: unlocked
               ? '${pick.facility.isim}, ${formatTl(pick.price)}'
               : canSpendFree
-              ? '$title. ${FacilityPricing.freeRightsButton(freeRemaining)}'
+              ? '$title, ${formatTl(pick.price)}. ${FacilityPricing.freeRightsButton(freeRemaining)}'
               : showName
-              ? '${pick.facility.isim}. ${FacilityPricing.bestValueOpenWithRight}'
-              : '$title. ${FacilityPricing.freeRightsButton(0)}',
+              ? '${pick.facility.isim}, ${formatTl(pick.price)}. ${FacilityPricing.bestValueOpenWithRight}'
+              : '$title, ${formatTl(pick.price)}. ${FacilityPricing.freeRightsButton(0)}',
           child: Material(
             clipBehavior: Clip.antiAlias,
             color: _tealDark,
@@ -333,15 +333,10 @@ class _ProBadge extends StatelessWidget {
 
 /// Gerçek veriyi değil sabit yer tutucu metni bulanıklaştırır (ekran görüntüsünden okunamaz).
 class _Blurred extends StatelessWidget {
-  const _Blurred({
-    required this.text,
-    required this.fontSize,
-    this.color = Colors.white,
-  });
+  const _Blurred({required this.text, required this.fontSize});
 
   final String text;
   final double fontSize;
-  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -351,7 +346,7 @@ class _Blurred extends StatelessWidget {
         text,
         maxLines: 1,
         style: TextStyle(
-          color: color,
+          color: Colors.white,
           fontSize: fontSize,
           fontWeight: FontWeight.w800,
         ),

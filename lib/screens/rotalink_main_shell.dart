@@ -22,6 +22,7 @@ import '../services/campaign_push_service.dart';
 import '../services/facility_follow_notifier.dart';
 import '../theme/system_ui.dart';
 import '../widgets/app_rating_dialog.dart';
+import '../widgets/konum_facility_page.dart';
 import '../widgets/pro_support_banner.dart';
 import '../widgets/rotalink_glass_bottom_nav.dart';
 import '../widgets/feedback_report_button.dart';
@@ -63,8 +64,6 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   bool _showFavoritesHub = false;
   FavoritesHubTab _favoritesInitialTab = FavoritesHubTab.favorites;
   bool _returnToSearchHubOnSearchBack = false;
-  bool _returnToBudgetTripOnBack = false;
-  bool _budgetTripDetailWasOpen = false;
   int _surfaceEpoch = 0;
 
   Timer? _proSupportTimer;
@@ -77,23 +76,7 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   void initState() {
     super.initState();
     _navBridge.onDetailVisibilityChanged = () {
-      if (!mounted) return;
-      final detailOpen = _navBridge.isFacilityDetailOpen?.call() ?? false;
-      if (_returnToBudgetTripOnBack) {
-        if (detailOpen) {
-          _budgetTripDetailWasOpen = true;
-        } else if (_budgetTripDetailWasOpen) {
-          _returnToBudgetTripOnBack = false;
-          _budgetTripDetailWasOpen = false;
-          _navBridge.resetToHome?.call();
-          setState(() {
-            _selected = RotalinkBottomNavItem.home;
-          });
-          unawaited(_openDashboardRoute(RotalinkShellRoutes.budgetTrip));
-          return;
-        }
-      }
-      setState(() {});
+      if (mounted) setState(() {});
     };
     _navBridge.onExternalSurfaceChanged = (visible) {
       if (!mounted || _selected != RotalinkBottomNavItem.home) return;
@@ -241,8 +224,6 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   void _goHome() {
     _bumpSurface();
     _returnToSearchHubOnSearchBack = false;
-    _returnToBudgetTripOnBack = false;
-    _budgetTripDetailWasOpen = false;
     unawaited(RotalinkSystemUi.applyEdgeToEdge());
     setState(() {
       _selected = RotalinkBottomNavItem.home;
@@ -267,8 +248,6 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   void _openFavoritesWithTab(FavoritesHubTab tab) {
     _bumpSurface();
     _returnToSearchHubOnSearchBack = false;
-    _returnToBudgetTripOnBack = false;
-    _budgetTripDetailWasOpen = false;
     unawaited(RotalinkSystemUi.applyEdgeToEdge());
     setState(() {
       _selected = RotalinkBottomNavItem.favorites;
@@ -302,8 +281,6 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
   void _openSearch() {
     _bumpSurface();
     _returnToSearchHubOnSearchBack = false;
-    _returnToBudgetTripOnBack = false;
-    _budgetTripDetailWasOpen = false;
     unawaited(RotalinkSystemUi.applyEdgeToEdge());
     setState(() {
       _selected = RotalinkBottomNavItem.search;
@@ -362,8 +339,6 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
 
   void _openRoutePlan() {
     _returnToSearchHubOnSearchBack = false;
-    _returnToBudgetTripOnBack = false;
-    _budgetTripDetailWasOpen = false;
     final epoch = _bumpSurface();
     unawaited(RotalinkSystemUi.applyEdgeToEdge());
     setState(() => _selected = RotalinkBottomNavItem.route);
@@ -390,8 +365,6 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
 
   void _openShellDiscoverRoute(String routeName) {
     _returnToSearchHubOnSearchBack = false;
-    _returnToBudgetTripOnBack = false;
-    _budgetTripDetailWasOpen = false;
     final epoch = _bumpSurface();
     unawaited(RotalinkSystemUi.applyEdgeToEdge());
     setState(() => _selected = RotalinkBottomNavItem.discover);
@@ -512,6 +485,16 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
       // Arama/favori/rota harita üstündedir — Yorum/karşılaştır kapanınca
       // listeyi bozma.
       final leavingDiscover = _selected == RotalinkBottomNavItem.discover;
+      final leavingBudgetRoot =
+          _selected == RotalinkBottomNavItem.home &&
+          _currentRouteName(nav) == RotalinkShellRoutes.budgetTrip;
+      if (leavingBudgetRoot) {
+        setState(() {
+          _showDashboard = true;
+          _showSearchHub = false;
+          _showFavoritesHub = false;
+        });
+      }
       nav.pop();
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -544,16 +527,6 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
         if (handler != null) {
           await handler();
           if (!mounted) return;
-          if (_returnToBudgetTripOnBack &&
-              !(_navBridge.hasActiveOverlay?.call() ?? false)) {
-            _returnToBudgetTripOnBack = false;
-            _budgetTripDetailWasOpen = false;
-            setState(() {
-              _selected = RotalinkBottomNavItem.home;
-            });
-            unawaited(_openDashboardRoute(RotalinkShellRoutes.budgetTrip));
-            return;
-          }
           if (_returnToSearchHubOnSearchBack &&
               !(_navBridge.hasActiveOverlay?.call() ?? false)) {
             _returnToSearchHubOnSearchBack = false;
@@ -717,16 +690,23 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
           settings: settings,
           builder: (_) => BudgetTripWizardScreen(
             repository: widget.repository,
-            onOpenFacility: (facility) {
-              _returnToSearchHubOnSearchBack = false;
-              _returnToBudgetTripOnBack = true;
-              _budgetTripDetailWasOpen = false;
-              unawaited(
-                _openMapSurface(() async {
-                  await _navBridge.openFacility?.call(context, facility);
-                }, selected: RotalinkBottomNavItem.search),
-              );
+            onBack: () {
+              setState(() {
+                _selected = RotalinkBottomNavItem.home;
+                _showDashboard = true;
+                _showSearchHub = false;
+                _showFavoritesHub = false;
+              });
+              _bodyNav?.pop();
             },
+            onOpenFacility: (facility) => unawaited(
+              _bodyNav?.push(
+                MaterialPageRoute<void>(
+                  settings: const RouteSettings(name: 'konum-facility'),
+                  builder: (_) => KonumFacilityPage(facility: facility),
+                ),
+              ),
+            ),
             onOpenPro: () =>
                 unawaited(_bodyNav?.pushNamed(RotalinkShellRoutes.pro)),
             onOpenGuide: (guide) => unawaited(

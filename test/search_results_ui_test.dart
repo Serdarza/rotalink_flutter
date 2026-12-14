@@ -516,7 +516,7 @@ void main() {
     controller.dispose();
   });
 
-  testWidgets('PRO kilidinde gerçek ad ve fiyat widget/semantiğe sızmaz', (
+  testWidgets('PRO kilidinde gerçek ad gizli kalır, en uygun fiyat görünür', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -538,7 +538,7 @@ void main() {
       expect(find.text('Tesisi İncele'), findsOneWidget);
     } else {
       expect(find.text(fixture.isim), findsNothing);
-      expect(find.textContaining('1.234'), findsNothing);
+      expect(find.textContaining('1.234'), findsOneWidget);
     }
   });
 
