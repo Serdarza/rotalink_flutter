@@ -1324,7 +1324,7 @@ class _HeroFreePackageCard extends StatelessWidget {
                     child: Row(
                       children: [
                         const Icon(
-                          Icons.savings_rounded,
+                          Icons.account_balance_wallet_rounded,
                           size: 18,
                           color: Color(0xFF86EFAC),
                         ),
@@ -1727,7 +1727,7 @@ class _ProLockedPackagesCard extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(
-                    Icons.savings_rounded,
+                    Icons.account_balance_wallet_rounded,
                     size: 18,
                     color: isDark
                         ? const Color(0xFF86EFAC)

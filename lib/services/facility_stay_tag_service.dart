@@ -62,7 +62,7 @@ class StayTagOption {
     StayTagOption(
       id: 'fp',
       label: 'Fiyat/Performans',
-      icon: Icons.savings_outlined,
+      icon: Icons.account_balance_wallet_outlined,
     ),
   ];
 
