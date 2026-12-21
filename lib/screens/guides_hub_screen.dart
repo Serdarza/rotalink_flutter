@@ -15,14 +15,18 @@ import 'guide_detail_screen.dart' show GuideDetailScreen;
 class GuidesHubScreen extends StatefulWidget {
   const GuidesHubScreen({
     super.key,
-    required this.repository,
-    required this.onOpenProvince,
-    required this.onOpenSuggestion,
+    this.repository,
+    this.onOpenProvince,
+    this.onOpenSuggestion,
+    this.onSelectGuide,
+    this.embeddedInHub = false,
   });
 
-  final FirebaseRotaRepository repository;
-  final ValueChanged<String> onOpenProvince;
-  final VoidCallback onOpenSuggestion;
+  final FirebaseRotaRepository? repository;
+  final ValueChanged<String>? onOpenProvince;
+  final VoidCallback? onOpenSuggestion;
+  final ValueChanged<GuideItem>? onSelectGuide;
+  final bool embeddedInHub;
 
   @override
   State<GuidesHubScreen> createState() => _GuidesHubScreenState();
@@ -70,12 +74,18 @@ class _GuidesHubScreenState extends State<GuidesHubScreen> {
   }
 
   void _openDetail(GuideItem guide) {
+    if (widget.onSelectGuide != null) {
+      widget.onSelectGuide!(guide);
+      return;
+    }
+    final repo = widget.repository;
+    if (repo == null) return;
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => GuideDetailScreen(
           guide: guide,
-          repository: widget.repository,
-          onOpenProvince: widget.onOpenProvince,
+          repository: repo,
+          onOpenProvince: widget.onOpenProvince ?? (_) {},
         ),
       ),
     );
@@ -89,6 +99,78 @@ class _GuidesHubScreenState extends State<GuidesHubScreen> {
       GuideEngagementStore.instance.likedIds,
     ]);
 
+    final content = ListenableBuilder(
+      listenable: listenable,
+      builder: (context, _) {
+        final allGuides = GuideRepository.instance.activeGuides();
+        final provinces = _distinctProvinces(allGuides);
+        final selectedIlValid =
+            _selectedIl != null && provinces.contains(_selectedIl);
+        final activeIl = selectedIlValid ? _selectedIl : null;
+        final items = _filtered(allGuides);
+
+        return RefreshIndicator(
+          color: AppColors.primary,
+          onRefresh: () => GuideRepository.instance.refresh(),
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+            children: [
+              _FilterBar(
+                selectedCategory: _selectedCategory,
+                onlySaved: _onlySaved,
+                provinces: provinces,
+                selectedIl: activeIl,
+                onCategoryChanged: (cat) => setState(() {
+                  _selectedCategory = cat;
+                  _onlySaved = false;
+                }),
+                onSavedToggled: () => setState(() {
+                  _onlySaved = !_onlySaved;
+                  if (_onlySaved) _selectedCategory = null;
+                }),
+                onProvinceChanged: (il) => setState(() => _selectedIl = il),
+              ),
+              const SizedBox(height: 14),
+              if (items.isEmpty)
+                _EmptyState(
+                  hasFilter:
+                      _selectedCategory != null ||
+                      _onlySaved ||
+                      activeIl != null,
+                  onReset: () => setState(() {
+                    _selectedCategory = null;
+                    _onlySaved = false;
+                    _selectedIl = null;
+                  }),
+                )
+              else
+                for (final guide in items) ...[
+                  _HubGuideCard(
+                    guide: guide,
+                    saved: GuideEngagementStore.instance.isSaved(guide.id),
+                    liked: GuideEngagementStore.instance.isLiked(guide.id),
+                    onTap: () => _openDetail(guide),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+              if (widget.onOpenSuggestion != null) ...[
+                const SizedBox(height: 6),
+                _CommunitySuggestCard(onTap: widget.onOpenSuggestion!),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+
+    if (widget.embeddedInHub) {
+      return ColoredBox(
+        color: AraUi.pageOf(context),
+        child: content,
+      );
+    }
+
     return Scaffold(
       backgroundColor: AraUi.pageOf(context),
       appBar: AppBar(
@@ -97,67 +179,7 @@ class _GuidesHubScreenState extends State<GuidesHubScreen> {
         foregroundColor: AppColors.textStrongOf(context),
         elevation: 0,
       ),
-      body: ListenableBuilder(
-        listenable: listenable,
-        builder: (context, _) {
-          final allGuides = GuideRepository.instance.activeGuides();
-          final provinces = _distinctProvinces(allGuides);
-          final selectedIlValid =
-              _selectedIl != null && provinces.contains(_selectedIl);
-          final activeIl = selectedIlValid ? _selectedIl : null;
-          final items = _filtered(allGuides);
-
-          return RefreshIndicator(
-            color: AppColors.primary,
-            onRefresh: () => GuideRepository.instance.refresh(),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
-              children: [
-                _FilterBar(
-                  selectedCategory: _selectedCategory,
-                  onlySaved: _onlySaved,
-                  provinces: provinces,
-                  selectedIl: activeIl,
-                  onCategoryChanged: (cat) => setState(() {
-                    _selectedCategory = cat;
-                    _onlySaved = false;
-                  }),
-                  onSavedToggled: () => setState(() {
-                    _onlySaved = !_onlySaved;
-                    if (_onlySaved) _selectedCategory = null;
-                  }),
-                  onProvinceChanged: (il) => setState(() => _selectedIl = il),
-                ),
-                const SizedBox(height: 14),
-                if (items.isEmpty)
-                  _EmptyState(
-                    hasFilter:
-                        _selectedCategory != null ||
-                        _onlySaved ||
-                        activeIl != null,
-                    onReset: () => setState(() {
-                      _selectedCategory = null;
-                      _onlySaved = false;
-                      _selectedIl = null;
-                    }),
-                  )
-                else
-                  for (final guide in items) ...[
-                    _HubGuideCard(
-                      guide: guide,
-                      saved: GuideEngagementStore.instance.isSaved(guide.id),
-                      liked: GuideEngagementStore.instance.isLiked(guide.id),
-                      onTap: () => _openDetail(guide),
-                    ),
-                    const SizedBox(height: 12),
-                  ],
-                const SizedBox(height: 6),
-                _CommunitySuggestCard(onTap: widget.onOpenSuggestion),
-              ],
-            ),
-          );
-        },
-      ),
+      body: content,
     );
   }
 }

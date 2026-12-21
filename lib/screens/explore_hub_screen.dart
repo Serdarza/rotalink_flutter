@@ -14,36 +14,47 @@ import '../utils/search_normalize.dart';
 import '../widgets/partner_apply_sheet.dart';
 import '../widgets/partner_deal_card.dart';
 import '../widgets/partner_vitrin_carousel.dart';
+import 'discover_screen.dart';
+import 'guides_hub_screen.dart';
 import 'partner_deal_detail_screen.dart';
 
-/// Keşfet ana hub'ı:
-/// - **İş Birlikleri** (varsayılan): Kayan Kapak Vitrin, il/kategori filtresi,
-///   anlaşmalı işletme fırsatları ve "İşletmeniz Burada Yer Alsın" başvurusu.
-/// - **Kampanyalar**: Tek dokunuşla 155+ kurum kampanyası ekranını açar.
-/// - **Rehberler**: Ücretsiz imkânlar, rotalar ve Son Eklenenler listesi.
+enum ExploreSubTab { partners, campaigns, guides }
+
+/// Keşfet birleşik 3 sekmeli ana hub'ı:
+/// - **Fırsatlar**: Kayan Kapak Vitrin, il/kategori filtresi, anlaşmalı fırsatlar.
+/// - **Kampanyalar**: Aynı üst sekme altında tek dokunuşla tüm kurum kampanyaları.
+/// - **Rehberler**: Aynı üst sekme altında tek dokunuşla tüm ücretsiz rehberler.
 class ExploreHubScreen extends StatefulWidget {
   const ExploreHubScreen({
     super.key,
-    required this.onOpenCampaigns,
-    required this.onOpenGuides,
+    this.onOpenCampaigns,
+    this.onOpenGuides,
     required this.onOpenGuide,
+    this.onOpenSuggestion,
+    this.campaignRepository,
+    this.initialTab = ExploreSubTab.partners,
   });
 
-  final VoidCallback onOpenCampaigns;
-  final VoidCallback onOpenGuides;
+  final VoidCallback? onOpenCampaigns;
+  final VoidCallback? onOpenGuides;
   final ValueChanged<GuideItem> onOpenGuide;
+  final VoidCallback? onOpenSuggestion;
+  final CampaignRepository? campaignRepository;
+  final ExploreSubTab initialTab;
+
+  /// [RotalinkMainShell] geri tuşu basıldığında alt sekmelerden önce Fırsatlar'a döner.
+  static bool Function()? tryConsumeBack;
 
   @override
   State<ExploreHubScreen> createState() => _ExploreHubScreenState();
 }
 
-enum _ExploreSubTab { partners, guides }
-
 class _ExploreHubScreenState extends State<ExploreHubScreen> {
+  late final CampaignRepository _campaignRepo;
   late final Stream<List<Campaign>> _campaignsStream;
   final TextEditingController _searchCtrl = TextEditingController();
 
-  _ExploreSubTab _activeTab = _ExploreSubTab.partners;
+  late ExploreSubTab _activeTab;
   String _selectedCity = '';
   PartnerCategory? _selectedCategory;
   String _query = '';
@@ -51,15 +62,27 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
   @override
   void initState() {
     super.initState();
-    _campaignsStream = CampaignRepository.instance.watchCampaignsOrdered();
+    _activeTab = widget.initialTab;
+    _campaignRepo = widget.campaignRepository ?? CampaignRepository.instance;
+    _campaignsStream = _campaignRepo.watchCampaignsOrdered();
     GuideRepository.instance.ensureLocalDataReady();
     PartnerDealRepository.instance.ensureLocalDataReady();
+    ExploreHubScreen.tryConsumeBack = _handleBack;
   }
 
   @override
   void dispose() {
+    if (ExploreHubScreen.tryConsumeBack == _handleBack) {
+      ExploreHubScreen.tryConsumeBack = null;
+    }
     _searchCtrl.dispose();
     super.dispose();
+  }
+
+  bool _handleBack() {
+    if (!mounted || _activeTab == ExploreSubTab.partners) return false;
+    setState(() => _activeTab = ExploreSubTab.partners);
+    return true;
   }
 
   void _openPartnerDeal(PartnerDeal deal) {
@@ -153,11 +176,8 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
     }
   }
 
-  Future<void> _onRefresh() async {
-    await Future.wait([
-      PartnerDealRepository.instance.refresh(),
-      GuideRepository.instance.refresh(),
-    ]);
+  Future<void> _onRefreshPartners() async {
+    await PartnerDealRepository.instance.refresh();
   }
 
   @override
@@ -167,18 +187,24 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
 
     final listenable = Listenable.merge([
       PartnerDealRepository.instance.revision,
+      PartnerDealRepository.instance.initialLoading,
       GuideRepository.instance.revision,
     ]);
 
-    return Scaffold(
-      backgroundColor: pageBg,
-      body: SafeArea(
-        bottom: false,
-        child: RefreshIndicator(
-          onRefresh: _onRefresh,
+    return PopScope(
+      canPop: _activeTab == ExploreSubTab.partners,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _activeTab != ExploreSubTab.partners) {
+          setState(() => _activeTab = ExploreSubTab.partners);
+        }
+      },
+      child: Scaffold(
+        backgroundColor: pageBg,
+        body: SafeArea(
+          bottom: false,
           child: StreamBuilder<List<Campaign>>(
             stream: _campaignsStream,
-            initialData: CampaignRepository.instance.currentCampaigns,
+            initialData: _campaignRepo.currentCampaigns,
             builder: (context, campSnap) {
               final campaignCount = (campSnap.data ?? const [])
                   .where((c) => !c.isRotalinkPromotion)
@@ -189,52 +215,82 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
                   final guides = GuideRepository.instance.activeGuides();
                   final partnerDeals =
                       PartnerDealRepository.instance.activeDeals();
+                  final isInitialLoading =
+                      PartnerDealRepository.instance.initialLoading.value;
                   final cities = _distinctCities(partnerDeals);
                   if (_selectedCity.isNotEmpty &&
                       !cities.contains(_selectedCity)) {
                     _selectedCity = '';
                   }
 
-                  return ListView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        'Keşfet',
-                        style: TextStyle(
-                          color: strong,
-                          fontSize: 25,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.4,
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Keşfet',
+                              style: TextStyle(
+                                color: strong,
+                                fontSize: 25,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -0.4,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            _ExploreSegmentedTabs(
+                              activeTab: _activeTab,
+                              partnerCount: partnerDeals.length,
+                              campaignCount: campaignCount,
+                              guideCount: guides.length,
+                              onSelectTab: (t) =>
+                                  setState(() => _activeTab = t),
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 12),
-
-                      // Üst 3'lü Renkli Sekme Çubuğu
-                      _ExploreSegmentedTabs(
-                        activeTab: _activeTab,
-                        partnerCount: partnerDeals.length,
-                        campaignCount: campaignCount,
-                        guideCount: guides.length,
-                        onSelectPartners: () =>
-                            setState(() => _activeTab = _ExploreSubTab.partners),
-                        onTapCampaigns: widget.onOpenCampaigns,
-                        onSelectGuides: () =>
-                            setState(() => _activeTab = _ExploreSubTab.guides),
-                      ),
-                      const SizedBox(height: 14),
-
-                      if (_activeTab == _ExploreSubTab.partners)
-                        ..._buildPartnersSection(
-                          context,
-                          allDeals: partnerDeals,
-                          cities: cities,
-                        )
-                      else
-                        ..._buildGuidesSection(
-                          context,
-                          guides: guides,
+                      if (isInitialLoading &&
+                          _activeTab == ExploreSubTab.partners)
+                        const LinearProgressIndicator(minHeight: 2),
+                      Expanded(
+                        child: IndexedStack(
+                          index: _activeTab.index,
+                          children: [
+                            RefreshIndicator(
+                              color: AppColors.primary,
+                              onRefresh: _onRefreshPartners,
+                              child: ListView(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                padding: const EdgeInsets.fromLTRB(
+                                  16,
+                                  4,
+                                  16,
+                                  28,
+                                ),
+                                children: _buildPartnersSection(
+                                  context,
+                                  allDeals: partnerDeals,
+                                  cities: cities,
+                                ),
+                              ),
+                            ),
+                            DiscoverScreen(
+                              repository: _campaignRepo,
+                              embeddedInShell: true,
+                              showBackButton: false,
+                              hideTopTitle: true,
+                            ),
+                            GuidesHubScreen(
+                              embeddedInHub: true,
+                              onSelectGuide: widget.onOpenGuide,
+                              onOpenSuggestion: widget.onOpenSuggestion,
+                            ),
+                          ],
                         ),
+                      ),
                     ],
                   );
                 },
@@ -257,150 +313,160 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
     final border = AraUi.cardBorderOf(context);
 
     final filtered = _applyFilters(allDeals);
-    final vitrinDeals = filtered.where((d) => d.vitrinMi).toList(growable: false);
-    final standardDeals = filtered;
+    final vitrinDeals =
+        filtered.where((d) => d.vitrinMi).toList(growable: false);
+    final nonVitrinDeals =
+        filtered.where((d) => !d.vitrinMi).toList(growable: false);
+    // Az sayıda ilan varken vitrindeki aynı kartın hemen 1 cm altında tekrar
+    // etmesini önler; listede başka fırsatlar da varsa "İlk 3 Sabit" (`listeSabitMi`)
+    // olan vitrin ilanları listenin en üstünde sabit görünür.
+    final listDeals = filtered
+        .where(
+          (d) => !d.vitrinMi || (d.listeSabitMi && nonVitrinDeals.isNotEmpty),
+        )
+        .toList(growable: false);
 
     return [
       if (allDeals.isNotEmpty) ...[
-        // İl seçici + arama + Haritada Gör
         Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          InkWell(
-            onTap: cities.isEmpty ? null : () => _pickCity(cities),
-            borderRadius: BorderRadius.circular(12),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
-              decoration: BoxDecoration(
-                color: surface,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: border),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.location_on_rounded,
-                    size: 16,
-                    color: AppColors.primary,
-                  ),
-                  const SizedBox(width: 5),
-                  Flexible(
-                    child: Text(
-                      _selectedCity.isEmpty ? 'Tüm İller' : _selectedCity,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: strong,
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
+          spacing: 8,
+          runSpacing: 8,
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            InkWell(
+              onTap: cities.isEmpty ? null : () => _pickCity(cities),
+              borderRadius: BorderRadius.circular(12),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 11,
+                  vertical: 9,
+                ),
+                decoration: BoxDecoration(
+                  color: surface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: border),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.location_on_rounded,
+                      size: 16,
+                      color: AppColors.primary,
+                    ),
+                    const SizedBox(width: 5),
+                    Flexible(
+                      child: Text(
+                        _selectedCity.isEmpty ? 'Tüm İller' : _selectedCity,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: strong,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
-                  ),
-                  if (cities.isNotEmpty) ...[
-                    const SizedBox(width: 2),
-                    Icon(
-                      Icons.keyboard_arrow_down_rounded,
-                      size: 17,
-                      color: muted,
-                    ),
+                    if (cities.isNotEmpty) ...[
+                      const SizedBox(width: 2),
+                      Icon(
+                        Icons.keyboard_arrow_down_rounded,
+                        size: 17,
+                        color: muted,
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
-          ),
-          if (filtered.isNotEmpty)
-            OutlinedButton.icon(
-              onPressed: () => showPartnerDealsMapSheet(
-                context,
-                deals: filtered,
-                onOpenDeal: _openPartnerDeal,
-              ),
-              style: OutlinedButton.styleFrom(
-                backgroundColor: surface,
-                side: BorderSide(color: border),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 7,
+            if (filtered.isNotEmpty)
+              OutlinedButton.icon(
+                onPressed: () => showPartnerDealsMapSheet(
+                  context,
+                  deals: filtered,
+                  onOpenDeal: _openPartnerDeal,
                 ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: surface,
+                  side: BorderSide(color: border),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 7,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
-              ),
-              icon: const Icon(Icons.map_outlined, size: 16),
-              label: const Text(
-                'Haritada Gör',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
-              ),
-            ),
-        ],
-      ),
-      const SizedBox(height: 10),
-
-      TextField(
-        controller: _searchCtrl,
-        onChanged: (v) => setState(() => _query = v),
-        decoration: InputDecoration(
-          hintText: 'Tesis, otel, termal, kayak veya restoran ara…',
-          prefixIcon: const Icon(Icons.search_rounded, size: 20),
-          suffixIcon: _query.isEmpty
-              ? null
-              : IconButton(
-                  tooltip: 'Temizle',
-                  onPressed: () {
-                    _searchCtrl.clear();
-                    setState(() => _query = '');
-                  },
-                  icon: const Icon(Icons.close_rounded, size: 18),
-                ),
-          filled: true,
-          fillColor: surface,
-          isDense: true,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 11,
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(color: border),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(color: border),
-          ),
-        ),
-      ),
-      const SizedBox(height: 10),
-
-      // Kategori çipleri
-      SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: [
-            _PartnerCatChip(
-              label: 'Tümü',
-              icon: Icons.local_fire_department_rounded,
-              selected: _selectedCategory == null,
-              onTap: () => setState(() => _selectedCategory = null),
-            ),
-            for (final c in PartnerCategory.values) ...[
-              const SizedBox(width: 7),
-              _PartnerCatChip(
-                label: c.shortLabel,
-                icon: c.icon,
-                selected: _selectedCategory == c,
-                onTap: () => setState(
-                  () => _selectedCategory = _selectedCategory == c ? null : c,
+                icon: const Icon(Icons.map_outlined, size: 16),
+                label: const Text(
+                  'Haritada Gör',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
               ),
-            ],
           ],
         ),
-      ),
-      const SizedBox(height: 14),
+        const SizedBox(height: 10),
+        TextField(
+          controller: _searchCtrl,
+          onChanged: (v) => setState(() => _query = v),
+          decoration: InputDecoration(
+            hintText: 'Tesis, otel, termal, kayak veya restoran ara…',
+            prefixIcon: const Icon(Icons.search_rounded, size: 20),
+            suffixIcon: _query.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: 'Temizle',
+                    onPressed: () {
+                      _searchCtrl.clear();
+                      setState(() => _query = '');
+                    },
+                    icon: const Icon(Icons.close_rounded, size: 18),
+                  ),
+            filled: true,
+            fillColor: surface,
+            isDense: true,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 11,
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide: BorderSide(color: border),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide: BorderSide(color: border),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              _PartnerCatChip(
+                label: 'Tümü',
+                icon: Icons.local_fire_department_rounded,
+                selected: _selectedCategory == null,
+                onTap: () => setState(() => _selectedCategory = null),
+              ),
+              for (final c in PartnerCategory.values) ...[
+                const SizedBox(width: 7),
+                _PartnerCatChip(
+                  label: c.shortLabel,
+                  icon: c.icon,
+                  selected: _selectedCategory == c,
+                  onTap: () => setState(
+                    () =>
+                        _selectedCategory = _selectedCategory == c ? null : c,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
       ],
 
       // Her zaman görünen Sarı Vitrin Başvuru + Vitrin Fırsatları Carousel
@@ -433,11 +499,12 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
       PartnerVitrinCarousel(
         deals: vitrinDeals,
         onOpenDeal: _openPartnerDeal,
-        onApplyTap: () => showPartnerApplySheet(context),
+        onApplyTap: () =>
+            showPartnerApplySheet(context, initialCity: _selectedCity),
       ),
       const SizedBox(height: 16),
 
-      if (standardDeals.isNotEmpty) ...[
+      if (listDeals.isNotEmpty) ...[
         Row(
           children: [
             Expanded(
@@ -454,7 +521,7 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
             ),
             const SizedBox(width: 8),
             Text(
-              '${standardDeals.length} fırsat',
+              '${listDeals.length} fırsat',
               style: TextStyle(
                 color: muted,
                 fontSize: 12,
@@ -464,14 +531,14 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
           ],
         ),
         const SizedBox(height: 9),
-        for (final deal in standardDeals) ...[
+        for (final deal in listDeals) ...[
           PartnerDealCard(
             deal: deal,
             onOpen: () => _openPartnerDeal(deal),
           ),
           const SizedBox(height: 10),
         ],
-      ] else if (allDeals.isNotEmpty) ...[
+      ] else if (allDeals.isNotEmpty && filtered.isEmpty) ...[
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -507,54 +574,6 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
       ],
     ];
   }
-
-  List<Widget> _buildGuidesSection(
-    BuildContext context, {
-    required List<GuideItem> guides,
-  }) {
-    final muted = AraUi.mutedTextOf(context);
-    final recent = guides.take(4).toList(growable: false);
-
-    return [
-      _BigExploreCard(
-        gradientColors: const [Color(0xFF047857), Color(0xFF0E7490)],
-        icon: Icons.menu_book_rounded,
-        title: 'Rehberler & Ücretsiz İmkânlar',
-        subtitle:
-            'Belediye ücretsiz hizmetleri, müze & tren tüyoları, mevsimlik gezi rehberleri.',
-        badges: const [
-          _HeroPill(
-            text: 'Ücretsiz',
-            bg: Colors.white,
-            fg: Color(0xFF047857),
-          ),
-        ],
-        footerLeft: '${guides.length} aktif rehber & imkân',
-        footerAction: 'Rehberleri Aç →',
-        onTap: widget.onOpenGuides,
-      ),
-      if (recent.isNotEmpty) ...[
-        const SizedBox(height: 20),
-        Text(
-          'SON EKLENENLER',
-          style: TextStyle(
-            color: muted,
-            fontSize: 11.5,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.7,
-          ),
-        ),
-        const SizedBox(height: 8),
-        for (final guide in recent) ...[
-          _RecentGuideTile(
-            guide: guide,
-            onTap: () => widget.onOpenGuide(guide),
-          ),
-          const SizedBox(height: 8),
-        ],
-      ],
-    ];
-  }
 }
 
 class _ExploreSegmentedTabs extends StatelessWidget {
@@ -563,18 +582,14 @@ class _ExploreSegmentedTabs extends StatelessWidget {
     required this.partnerCount,
     required this.campaignCount,
     required this.guideCount,
-    required this.onSelectPartners,
-    required this.onTapCampaigns,
-    required this.onSelectGuides,
+    required this.onSelectTab,
   });
 
-  final _ExploreSubTab activeTab;
+  final ExploreSubTab activeTab;
   final int partnerCount;
   final int campaignCount;
   final int guideCount;
-  final VoidCallback onSelectPartners;
-  final VoidCallback onTapCampaigns;
-  final VoidCallback onSelectGuides;
+  final ValueChanged<ExploreSubTab> onSelectTab;
 
   @override
   Widget build(BuildContext context) {
@@ -585,8 +600,8 @@ class _ExploreSegmentedTabs extends StatelessWidget {
             label: 'Fırsatlar',
             count: partnerCount,
             fillColor: const Color(0xFF0E7490),
-            selected: activeTab == _ExploreSubTab.partners,
-            onTap: onSelectPartners,
+            selected: activeTab == ExploreSubTab.partners,
+            onTap: () => onSelectTab(ExploreSubTab.partners),
           ),
         ),
         const SizedBox(width: 7),
@@ -595,8 +610,8 @@ class _ExploreSegmentedTabs extends StatelessWidget {
             label: 'Kampanyalar',
             count: campaignCount,
             fillColor: const Color(0xFFEA580C),
-            selected: false,
-            onTap: onTapCampaigns,
+            selected: activeTab == ExploreSubTab.campaigns,
+            onTap: () => onSelectTab(ExploreSubTab.campaigns),
           ),
         ),
         const SizedBox(width: 7),
@@ -605,8 +620,8 @@ class _ExploreSegmentedTabs extends StatelessWidget {
             label: 'Rehberler',
             count: guideCount,
             fillColor: const Color(0xFF047857),
-            selected: activeTab == _ExploreSubTab.guides,
-            onTap: onSelectGuides,
+            selected: activeTab == ExploreSubTab.guides,
+            onTap: () => onSelectTab(ExploreSubTab.guides),
           ),
         ),
       ],
@@ -631,7 +646,7 @@ class _SegmentPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bg = selected ? fillColor : fillColor.withValues(alpha: 0.84);
+    final bg = selected ? fillColor : fillColor.withValues(alpha: 0.72);
 
     return Container(
       decoration: BoxDecoration(
@@ -639,8 +654,8 @@ class _SegmentPill extends StatelessWidget {
         boxShadow: selected
             ? [
                 BoxShadow(
-                  color: fillColor.withValues(alpha: 0.28),
-                  blurRadius: 8,
+                  color: fillColor.withValues(alpha: 0.32),
+                  blurRadius: 10,
                   offset: const Offset(0, 3),
                 ),
               ]
@@ -654,40 +669,57 @@ class _SegmentPill extends StatelessWidget {
           borderRadius: BorderRadius.circular(13),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    label,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  const SizedBox(width: 5),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.24),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Text(
-                      '$count',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w900,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        label,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
-                    ),
+                      const SizedBox(width: 5),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(
+                            alpha: selected ? 0.28 : 0.2,
+                          ),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          '$count',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 4),
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  width: selected ? 20 : 0,
+                  height: 2.5,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -744,234 +776,6 @@ class _PartnerCatChip extends StatelessWidget {
                       : AraUi.inactiveForegroundOf(context),
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BigExploreCard extends StatelessWidget {
-  const _BigExploreCard({
-    required this.gradientColors,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.badges,
-    required this.footerLeft,
-    required this.footerAction,
-    required this.onTap,
-  });
-
-  final List<Color> gradientColors;
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final List<Widget> badges;
-  final String footerLeft;
-  final String footerAction;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(20),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: gradientColors,
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Icon(icon, color: Colors.white, size: 24),
-                  ),
-                  const Spacer(),
-                  ...badges,
-                ],
-              ),
-              const SizedBox(height: 14),
-              Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 19,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.2,
-                ),
-              ),
-              const SizedBox(height: 5),
-              Text(
-                subtitle,
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.92),
-                  fontSize: 13,
-                  height: 1.4,
-                ),
-              ),
-              const SizedBox(height: 14),
-              Container(
-                padding: const EdgeInsets.only(top: 10),
-                decoration: BoxDecoration(
-                  border: Border(
-                    top: BorderSide(color: Colors.white.withValues(alpha: 0.22)),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        footerLeft,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      footerAction,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _HeroPill extends StatelessWidget {
-  const _HeroPill({
-    required this.text,
-    required this.bg,
-    required this.fg,
-  });
-
-  final String text;
-  final Color bg;
-  final Color fg;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          color: fg,
-          fontSize: 11.5,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-    );
-  }
-}
-
-class _RecentGuideTile extends StatelessWidget {
-  const _RecentGuideTile({required this.guide, required this.onTap});
-
-  final GuideItem guide;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final cat = guide.kategori;
-    final surface = AppColors.surfaceOf(context);
-    final border = AraUi.cardBorderOf(context);
-    final strong = AppColors.textStrongOf(context);
-    final muted = AraUi.mutedTextOf(context);
-    final subtitle = guide.bagliIller.isNotEmpty
-        ? '${guide.effectiveBadge} · ${guide.bagliIller.take(3).join(', ')}'
-        : guide.effectiveBadge;
-
-    return Material(
-      color: surface,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: border),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: cat.accentColor.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(cat.icon, color: cat.accentColor, size: 20),
-              ),
-              const SizedBox(width: 11),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      guide.baslik,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: strong,
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: muted, fontSize: 12),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              const Text(
-                'Aç →',
-                style: TextStyle(
-                  color: AppColors.primary,
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w800,
                 ),
               ),
             ],

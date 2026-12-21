@@ -323,7 +323,7 @@ void main() {
       expect(find.text('Faydalı ✓'), findsOneWidget);
     });
 
-    testWidgets('ExploreHubScreen 3 sekme, Kampanyalar ve Rehberler secimi yaptirir', (
+    testWidgets('ExploreHubScreen 3 sekmeyi ayni ust baslik altinda tek tikla degistirir', (
       tester,
     ) async {
       tester.view.devicePixelRatio = 1;
@@ -332,16 +332,14 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
 
       GuideRepository.instance.loadFromRawJsonForTest(sampleJson);
-      var openedCampaigns = 0;
-      var openedGuides = 0;
       GuideItem? openedGuide;
+      var openedSuggestion = 0;
 
       await tester.pumpWidget(
         MaterialApp(
           home: ExploreHubScreen(
-            onOpenCampaigns: () => openedCampaigns++,
-            onOpenGuides: () => openedGuides++,
             onOpenGuide: (g) => openedGuide = g,
+            onOpenSuggestion: () => openedSuggestion++,
           ),
         ),
       );
@@ -351,22 +349,27 @@ void main() {
       expect(find.text('Kampanyalar'), findsOneWidget);
       expect(find.text('Rehberler'), findsOneWidget);
 
+      // Kampanyalar sekmesi aynı ekranda kalır, üstteki 3 sekme kaybolmaz
       await tester.tap(find.text('Kampanyalar'));
-      expect(openedCampaigns, 1);
+      await tester.pump();
+      expect(find.text('Fırsatlar'), findsOneWidget);
+      expect(find.text('Kampanyalar'), findsOneWidget);
+      expect(find.text('Rehberler'), findsOneWidget);
 
+      // Geri tüketimi önce Fırsatlar sekmesine döndürür
+      expect(ExploreHubScreen.tryConsumeBack?.call(), isTrue);
+      await tester.pump();
+      expect(ExploreHubScreen.tryConsumeBack?.call(), isFalse);
+
+      // Rehberler sekmesi ara kart göstermeden doğrudan rehber listesini açar
       await tester.tap(find.text('Rehberler'));
-      await tester.pumpAndSettle();
+      await tester.pump();
 
-      expect(find.text('Rehberler & Ücretsiz İmkânlar'), findsOneWidget);
-      expect(find.text('SON EKLENENLER'), findsOneWidget);
       expect(find.text('Doğu Ekspresi Rehberi'), findsOneWidget);
-
-      await tester.tap(find.text('Rehberler & Ücretsiz İmkânlar'));
-      expect(openedGuides, 1);
-
       await tester.ensureVisible(find.text('Doğu Ekspresi Rehberi'));
       await tester.tap(find.text('Doğu Ekspresi Rehberi'));
       expect(openedGuide?.id, 'dogu');
+      expect(openedSuggestion, 0);
     });
   });
 }

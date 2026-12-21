@@ -477,6 +477,11 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
       if (onMap && LocationDiscoveryScreen.tryConsumeBack?.call() == true) {
         return;
       }
+      final onExploreHub =
+          _currentRouteName(nav) == RotalinkShellRoutes.exploreHub;
+      if (onExploreHub && ExploreHubScreen.tryConsumeBack?.call() == true) {
+        return;
+      }
       if (onMap && _selected == RotalinkBottomNavItem.route) {
         _goHome();
         return;
@@ -645,6 +650,8 @@ class _RotalinkMainShellState extends State<RotalinkMainShell> {
                 arguments: guide,
               ),
             ),
+            onOpenSuggestion: () =>
+                unawaited(_bodyNav?.pushNamed(RotalinkShellRoutes.suggestion)),
           ),
         );
       case RotalinkShellRoutes.about:

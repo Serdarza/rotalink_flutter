@@ -39,8 +39,21 @@ class PartnerApplicationResult {
   final String? error;
 }
 
-/// `isbirlikleri.json` yerel JSON önbelleği + ETag uyumlu GitHub senkronu +
-/// Cloudflare R2 görsel ön yükleme ve başvuru gönderim deposu.
+/// İşletmelere performans raporu sunmak için izlenen dönüşüm aksiyonları.
+enum PartnerConversionEvent {
+  view('view'),
+  whatsapp('whatsapp'),
+  phone('phone'),
+  map('map'),
+  codeCopy('code_copy'),
+  web('web');
+
+  const PartnerConversionEvent(this.key);
+  final String key;
+}
+
+/// `isbirlikleri.json` yerel JSON önbelleği + soğuk açılış ETag senkronu +
+/// Cloudflare R2 görsel ön yükleme + dönüşüm sayacı ve başvuru deposu.
 class PartnerDealRepository {
   PartnerDealRepository._();
 
@@ -52,17 +65,23 @@ class PartnerDealRepository {
   static final Uri applicationPostUri = Uri.parse(
     'https://admin.rotalink.tr/api/public/partner-application',
   );
+  static final Uri metricEventPostUri = Uri.parse(
+    'https://admin.rotalink.tr/api/public/partner-event',
+  );
 
   static const _prefsJsonKey = 'rotalink_partner_deals_json_v1';
   static const _prefsEtagKey = 'rotalink_partner_deals_etag_v1';
   static const _prefsLastCheckKey = 'rotalink_partner_deals_last_check_v1';
-  static const _checkCooldown = Duration(hours: 6);
+  static const _checkCooldown = Duration(minutes: 15);
   static const _networkTimeout = Duration(seconds: 12);
 
   List<PartnerDeal> _items = const [];
   final ValueNotifier<int> revision = ValueNotifier<int>(0);
   final ValueNotifier<bool> syncing = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> initialLoading = ValueNotifier<bool>(false);
 
+  final Set<String> _sessionRecordedViews = <String>{};
+  bool _coldStartChecked = false;
   Future<void>? _readyInFlight;
   Future<void>? _syncInFlight;
   http.Client? _httpClientOverride;
@@ -84,6 +103,8 @@ class PartnerDealRepository {
 
   @visibleForTesting
   void loadFromRawJsonForTest(String raw) {
+    _coldStartChecked = true;
+    initialLoading.value = false;
     _applyDecoded(jsonDecode(raw));
   }
 
@@ -91,6 +112,9 @@ class PartnerDealRepository {
   void clearForTest() {
     _items = const [];
     _httpClientOverride = null;
+    _sessionRecordedViews.clear();
+    _coldStartChecked = false;
+    initialLoading.value = false;
     revision.value += 1;
   }
 
@@ -100,17 +124,22 @@ class PartnerDealRepository {
   }
 
   Future<void> _ensureLocalDataReady() async {
+    var loadedFromCache = false;
     try {
       final prefs = await SharedPreferences.getInstance();
       final cachedRaw = prefs.getString(_prefsJsonKey);
       if (cachedRaw != null && cachedRaw.trim().isNotEmpty) {
         _applyDecoded(jsonDecode(cachedRaw));
+        loadedFromCache = _items.isNotEmpty;
       }
     } catch (e, st) {
       _log('Yerel iş birliği önbelleği okunamadı: $e', st);
     }
 
     if (!await _isOnline()) return;
+    if (!loadedFromCache) {
+      initialLoading.value = true;
+    }
     unawaited(_maybeSyncIfRemoteChanged());
   }
 
@@ -123,11 +152,16 @@ class PartnerDealRepository {
   }
 
   Future<void> _syncBody({bool force = false}) async {
-    if (!await _isOnline()) return;
+    if (!await _isOnline()) {
+      initialLoading.value = false;
+      return;
+    }
     syncing.value = true;
     try {
       final prefs = await SharedPreferences.getInstance();
-      if (!force) {
+      // Uygulama soğuk açılışında her zaman hafif (~200 B) ETag HEAD kontrolü
+      // yapılır; böylece yeni eklenen vitrin fırsatı 6 saat beklemeden anında gelir.
+      if (!force && _coldStartChecked) {
         final lastMs = prefs.getInt(_prefsLastCheckKey) ?? 0;
         if (lastMs > 0) {
           final elapsed = DateTime.now().millisecondsSinceEpoch - lastMs;
@@ -136,6 +170,7 @@ class PartnerDealRepository {
           }
         }
       }
+      _coldStartChecked = true;
       await prefs.setInt(
         _prefsLastCheckKey,
         DateTime.now().millisecondsSinceEpoch,
@@ -149,7 +184,7 @@ class PartnerDealRepository {
         try {
           final headRes = await client
               .head(remoteJsonUri)
-              .timeout(const Duration(seconds: 8));
+              .timeout(const Duration(seconds: 6));
           if (headRes.statusCode >= 200 && headRes.statusCode < 400) {
             remoteEtag =
                 headRes.headers['etag'] ?? headRes.headers['last-modified'];
@@ -195,6 +230,7 @@ class PartnerDealRepository {
       _log('İş birliği senkronu başarısız: $e', st);
     } finally {
       syncing.value = false;
+      initialLoading.value = false;
     }
   }
 
@@ -213,6 +249,40 @@ class PartnerDealRepository {
       } catch (_) {
         // Görsel ön belleğe alma sessizce atlanır; ekranda tekrar denenir.
       }
+    }
+  }
+
+  /// Kullanıcı aksiyonunu (`view`, `whatsapp`, `phone`, `map`, `code_copy`, `web`)
+  /// arka planda `admin.rotalink.tr`'ye bildirir; UI'ı bekletmez.
+  Future<void> recordConversionEvent(
+    String dealId,
+    PartnerConversionEvent event,
+  ) async {
+    final cleanId = dealId.trim();
+    if (cleanId.isEmpty) return;
+    if (event == PartnerConversionEvent.view &&
+        !_sessionRecordedViews.add(cleanId)) {
+      return;
+    }
+    if (!await _isOnline()) return;
+
+    final client = _httpClientOverride ?? http.Client();
+    final closeClient = _httpClientOverride == null;
+    try {
+      await client
+          .post(
+            metricEventPostUri,
+            headers: const {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'dealId': cleanId,
+              'event': event.key,
+            }),
+          )
+          .timeout(const Duration(seconds: 6));
+    } catch (_) {
+      // Metrik hatası kullanıcı deneyimini etkilemez.
+    } finally {
+      if (closeClient) client.close();
     }
   }
 

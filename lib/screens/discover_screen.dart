@@ -22,6 +22,7 @@ class DiscoverScreen extends StatefulWidget {
     CampaignRepository? repository,
     this.embeddedInShell = false,
     this.showBackButton = true,
+    this.hideTopTitle = false,
   }) : repository = repository ?? CampaignRepository();
 
   final CampaignRepository repository;
@@ -31,6 +32,9 @@ class DiscoverScreen extends StatefulWidget {
 
   /// Alt menü sekmesinden açıldığında geri oku gizlenir.
   final bool showBackButton;
+
+  /// [ExploreHubScreen] içinde gömülüyken üstteki ikinci "Keşfet" başlığını gizler.
+  final bool hideTopTitle;
 
   @override
   State<DiscoverScreen> createState() => _DiscoverScreenState();
@@ -220,6 +224,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 _DiscoverHeader(
                   searchController: _search,
                   showBackButton: widget.showBackButton,
+                  hideTopTitle: widget.hideTopTitle,
                   onBack: () => Navigator.of(context).pop(),
                 ),
                 AnimatedBuilder(
@@ -458,14 +463,29 @@ class _DiscoverHeader extends StatelessWidget {
     required this.searchController,
     required this.onBack,
     this.showBackButton = true,
+    this.hideTopTitle = false,
   });
 
   final TextEditingController searchController;
   final VoidCallback onBack;
   final bool showBackButton;
+  final bool hideTopTitle;
 
   @override
   Widget build(BuildContext context) {
+    if (hideTopTitle) {
+      return Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: AppColors.surfaceOf(context),
+          border: Border(
+            bottom: BorderSide(color: AppColors.borderOf(context)),
+          ),
+        ),
+        padding: const EdgeInsets.fromLTRB(0, 6, 0, 12),
+        child: _DiscoverSearchField(controller: searchController),
+      );
+    }
     final top = MediaQuery.paddingOf(context).top;
     return Material(
       elevation: 0,

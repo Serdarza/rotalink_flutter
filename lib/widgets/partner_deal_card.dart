@@ -1,6 +1,9 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/partner_deal_repository.dart';
 import '../models/partner_deal.dart';
 import '../services/view_counter_service.dart';
 import '../theme/app_colors.dart';
@@ -274,7 +277,15 @@ class PartnerDealCard extends StatelessWidget {
                       label: 'WhatsApp',
                       bg: const Color(0xFF16A34A),
                       fg: Colors.white,
-                      onTap: () => _launchExternal(context, deal.whatsappUri),
+                      onTap: () {
+                        unawaited(
+                          PartnerDealRepository.instance.recordConversionEvent(
+                            deal.id,
+                            PartnerConversionEvent.whatsapp,
+                          ),
+                        );
+                        _launchExternal(context, deal.whatsappUri);
+                      },
                     ),
                   if (deal.phoneTelUri != null)
                     _CardMiniAction(
@@ -283,7 +294,15 @@ class PartnerDealCard extends StatelessWidget {
                       bg: AraUi.secondaryActionFillOf(context),
                       fg: strong,
                       borderColor: AraUi.secondaryActionBorderOf(context),
-                      onTap: () => _launchExternal(context, deal.phoneTelUri),
+                      onTap: () {
+                        unawaited(
+                          PartnerDealRepository.instance.recordConversionEvent(
+                            deal.id,
+                            PartnerConversionEvent.phone,
+                          ),
+                        );
+                        _launchExternal(context, deal.phoneTelUri);
+                      },
                     ),
                   _CardMiniAction(
                     icon: Icons.directions_rounded,
@@ -291,12 +310,20 @@ class PartnerDealCard extends StatelessWidget {
                     bg: AraUi.secondaryActionFillOf(context),
                     fg: strong,
                     borderColor: AraUi.secondaryActionBorderOf(context),
-                    onTap: () => openInNativeMaps(
-                      context,
-                      query: '${deal.isletmeAdi}, ${deal.locationLabel}',
-                      latitude: deal.enlem,
-                      longitude: deal.boylam,
-                    ),
+                    onTap: () {
+                      unawaited(
+                        PartnerDealRepository.instance.recordConversionEvent(
+                          deal.id,
+                          PartnerConversionEvent.map,
+                        ),
+                      );
+                      openInNativeMaps(
+                        context,
+                        query: '${deal.isletmeAdi}, ${deal.locationLabel}',
+                        latitude: deal.enlem,
+                        longitude: deal.boylam,
+                      );
+                    },
                   ),
                   if (deal.indirimKodu.isNotEmpty)
                     _CardMiniAction(

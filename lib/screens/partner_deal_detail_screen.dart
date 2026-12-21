@@ -1,8 +1,11 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/partner_deal_repository.dart';
 import '../models/partner_deal.dart';
 import '../services/view_counter_service.dart';
 import '../theme/app_colors.dart';
@@ -27,6 +30,17 @@ class PartnerDealDetailScreen extends StatefulWidget {
 class _PartnerDealDetailScreenState extends State<PartnerDealDetailScreen> {
   final PageController _galleryCtrl = PageController();
   int _photoIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(
+      PartnerDealRepository.instance.recordConversionEvent(
+        widget.deal.id,
+        PartnerConversionEvent.view,
+      ),
+    );
+  }
 
   @override
   void dispose() {
@@ -55,6 +69,12 @@ class _PartnerDealDetailScreenState extends State<PartnerDealDetailScreen> {
   Future<void> _copyCode() async {
     final code = widget.deal.indirimKodu;
     if (code.isEmpty) return;
+    unawaited(
+      PartnerDealRepository.instance.recordConversionEvent(
+        widget.deal.id,
+        PartnerConversionEvent.codeCopy,
+      ),
+    );
     await Clipboard.setData(ClipboardData(text: code));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -465,10 +485,18 @@ class _PartnerDealDetailScreenState extends State<PartnerDealDetailScreen> {
                     label: 'WhatsApp ile Yaz',
                     bg: const Color(0xFF16A34A),
                     fg: Colors.white,
-                    onTap: () => _launchExternal(
-                      deal.whatsappUri,
-                      'WhatsApp açılamadı',
-                    ),
+                    onTap: () {
+                      unawaited(
+                        PartnerDealRepository.instance.recordConversionEvent(
+                          deal.id,
+                          PartnerConversionEvent.whatsapp,
+                        ),
+                      );
+                      _launchExternal(
+                        deal.whatsappUri,
+                        'WhatsApp açılamadı',
+                      );
+                    },
                   ),
                 if (deal.phoneTelUri != null)
                   PartnerDetailActionButton(
@@ -476,10 +504,18 @@ class _PartnerDealDetailScreenState extends State<PartnerDealDetailScreen> {
                     label: 'Telefonla Ara',
                     bg: AppColors.primary,
                     fg: Colors.white,
-                    onTap: () => _launchExternal(
-                      deal.phoneTelUri,
-                      'Arama başlatılamadı',
-                    ),
+                    onTap: () {
+                      unawaited(
+                        PartnerDealRepository.instance.recordConversionEvent(
+                          deal.id,
+                          PartnerConversionEvent.phone,
+                        ),
+                      );
+                      _launchExternal(
+                        deal.phoneTelUri,
+                        'Arama başlatılamadı',
+                      );
+                    },
                   ),
                 PartnerDetailActionButton(
                   icon: Icons.directions_rounded,
@@ -487,12 +523,20 @@ class _PartnerDealDetailScreenState extends State<PartnerDealDetailScreen> {
                   bg: surface,
                   fg: strong,
                   borderColor: border,
-                  onTap: () => openInNativeMaps(
-                    context,
-                    query: '${deal.isletmeAdi}, ${deal.locationLabel}',
-                    latitude: deal.enlem,
-                    longitude: deal.boylam,
-                  ),
+                  onTap: () {
+                    unawaited(
+                      PartnerDealRepository.instance.recordConversionEvent(
+                        deal.id,
+                        PartnerConversionEvent.map,
+                      ),
+                    );
+                    openInNativeMaps(
+                      context,
+                      query: '${deal.isletmeAdi}, ${deal.locationLabel}',
+                      latitude: deal.enlem,
+                      longitude: deal.boylam,
+                    );
+                  },
                 ),
                 if (deal.safeWebUri != null)
                   PartnerDetailActionButton(
@@ -501,10 +545,18 @@ class _PartnerDealDetailScreenState extends State<PartnerDealDetailScreen> {
                     bg: surface,
                     fg: strong,
                     borderColor: border,
-                    onTap: () => _launchExternal(
-                      deal.safeWebUri,
-                      'Web sitesi açılamadı',
-                    ),
+                    onTap: () {
+                      unawaited(
+                        PartnerDealRepository.instance.recordConversionEvent(
+                          deal.id,
+                          PartnerConversionEvent.web,
+                        ),
+                      );
+                      _launchExternal(
+                        deal.safeWebUri,
+                        'Web sitesi açılamadı',
+                      );
+                    },
                   ),
               ],
             ),

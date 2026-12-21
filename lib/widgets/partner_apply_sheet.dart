@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 
+import '../constants/tr_il_ilce.dart';
 import '../data/partner_deal_repository.dart';
 import '../models/partner_deal.dart';
 import '../theme/app_colors.dart';
 import '../theme/ara_ui.dart';
+import '../utils/search_normalize.dart';
 
-/// "İşletmeniz Burada Yer Alsın! → Hemen Başvur" modal bottom sheet formu.
+/// "Kampanyanız Burada Yer Alsın! → Hemen Başvur" modal bottom sheet formu.
 /// Doğrudan `https://admin.rotalink.tr/api/public/partner-application` uç
 /// noktasına gönderir ve admin panelinde "Firma Başvuruları" sekmesine düşer.
-Future<void> showPartnerApplySheet(BuildContext context) {
+Future<void> showPartnerApplySheet(
+  BuildContext context, {
+  String initialCity = '',
+}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -18,41 +23,104 @@ Future<void> showPartnerApplySheet(BuildContext context) {
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
-    builder: (ctx) => const PartnerApplySheet(),
+    builder: (ctx) => PartnerApplySheet(initialCity: initialCity),
   );
 }
 
 class PartnerApplySheet extends StatefulWidget {
-  const PartnerApplySheet({super.key});
+  const PartnerApplySheet({super.key, this.initialCity = ''});
+
+  final String initialCity;
 
   @override
   State<PartnerApplySheet> createState() => _PartnerApplySheetState();
 }
 
 class _PartnerApplySheetState extends State<PartnerApplySheet> {
+  static final List<String> _allProvinces = kTrIlIlceleri.keys.toList(
+    growable: false,
+  );
+
   final _formKey = GlobalKey<FormState>();
   final _businessCtrl = TextEditingController();
-  final _ilCtrl = TextEditingController();
-  final _ilceCtrl = TextEditingController();
+  final _ilDisplayCtrl = TextEditingController();
+  final _ilceDisplayCtrl = TextEditingController();
   final _offerCtrl = TextEditingController();
   final _contactCtrl = TextEditingController();
   final _phoneCtrl = TextEditingController();
   final _notesCtrl = TextEditingController();
+
+  String _selectedIl = '';
+  String _selectedIlce = '';
   PartnerCategory _category = PartnerCategory.konaklama;
   bool _submitting = false;
   bool _submitted = false;
   String? _error;
 
   @override
+  void initState() {
+    super.initState();
+    final initCity = widget.initialCity.trim();
+    if (initCity.isNotEmpty && kTrIlIlceleri.containsKey(initCity)) {
+      _selectedIl = initCity;
+      _ilDisplayCtrl.text = initCity;
+    }
+  }
+
+  @override
   void dispose() {
     _businessCtrl.dispose();
-    _ilCtrl.dispose();
-    _ilceCtrl.dispose();
+    _ilDisplayCtrl.dispose();
+    _ilceDisplayCtrl.dispose();
     _offerCtrl.dispose();
     _contactCtrl.dispose();
     _phoneCtrl.dispose();
     _notesCtrl.dispose();
     super.dispose();
+  }
+
+  Future<void> _openProvincePicker() async {
+    FocusScope.of(context).unfocus();
+    final picked = await _showSearchablePickerSheet(
+      context: context,
+      title: 'İl Seçin (81 İl)',
+      searchHint: 'İl ara (ör. İstanbul, Kayseri, Muğla)…',
+      options: _allProvinces,
+      currentValue: _selectedIl,
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _selectedIl = picked;
+      _ilDisplayCtrl.text = picked;
+      final validDistricts = kTrIlIlceleri[picked] ?? const <String>[];
+      if (!validDistricts.contains(_selectedIlce)) {
+        _selectedIlce = '';
+        _ilceDisplayCtrl.clear();
+      }
+    });
+  }
+
+  Future<void> _openDistrictPicker() async {
+    if (_selectedIl.isEmpty) {
+      await _openProvincePicker();
+      if (_selectedIl.isEmpty || !mounted) return;
+    }
+    FocusScope.of(context).unfocus();
+    final districts = kTrIlIlceleri[_selectedIl] ?? const <String>[];
+    if (districts.isEmpty) return;
+    final picked = await _showSearchablePickerSheet(
+      context: context,
+      title: '$_selectedIl İlçe Seçin',
+      searchHint: 'İlçe ara…',
+      options: districts,
+      currentValue: _selectedIlce,
+      clearLabel: 'Belirtmek İstemiyorum',
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _selectedIlce = picked;
+      _ilceDisplayCtrl.text = picked;
+    });
   }
 
   Future<void> _submit() async {
@@ -63,8 +131,8 @@ class _PartnerApplySheetState extends State<PartnerApplySheet> {
     });
     final res = await PartnerDealRepository.instance.submitApplication(
       businessName: _businessCtrl.text,
-      il: _ilCtrl.text,
-      ilce: _ilceCtrl.text,
+      il: _selectedIl,
+      ilce: _selectedIlce,
       category: _category,
       offerSummary: _offerCtrl.text,
       contactName: _contactCtrl.text,
@@ -190,30 +258,38 @@ class _PartnerApplySheetState extends State<PartnerApplySheet> {
               ),
               const SizedBox(height: 10),
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: TextFormField(
-                      controller: _ilCtrl,
-                      textInputAction: TextInputAction.next,
+                      key: const ValueKey('partner_apply_il_field'),
+                      controller: _ilDisplayCtrl,
+                      readOnly: true,
+                      onTap: _openProvincePicker,
                       decoration: const InputDecoration(
-                        labelText: 'İl *',
-                        hintText: 'ör. Kayseri',
+                        labelText: 'İl Seçin *',
+                        hintText: '81 ilden seçin',
+                        suffixIcon: Icon(Icons.arrow_drop_down_rounded),
                         border: OutlineInputBorder(),
                       ),
-                      validator: (v) => (v == null || v.trim().length < 2)
-                          ? 'İl gerekli'
-                          : null,
+                      validator: (_) =>
+                          _selectedIl.isEmpty ? 'İl seçin' : null,
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: TextFormField(
-                      controller: _ilceCtrl,
-                      textInputAction: TextInputAction.next,
-                      decoration: const InputDecoration(
+                      key: const ValueKey('partner_apply_ilce_field'),
+                      controller: _ilceDisplayCtrl,
+                      readOnly: true,
+                      onTap: _openDistrictPicker,
+                      decoration: InputDecoration(
                         labelText: 'İlçe',
-                        hintText: 'ör. Melikgazi',
-                        border: OutlineInputBorder(),
+                        hintText: _selectedIl.isEmpty
+                            ? 'Önce il seçin'
+                            : 'İlçe seçin',
+                        suffixIcon: const Icon(Icons.arrow_drop_down_rounded),
+                        border: const OutlineInputBorder(),
                       ),
                     ),
                   ),
@@ -253,6 +329,7 @@ class _PartnerApplySheetState extends State<PartnerApplySheet> {
               ),
               const SizedBox(height: 10),
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: TextFormField(
@@ -328,6 +405,152 @@ class _PartnerApplySheetState extends State<PartnerApplySheet> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+Future<String?> _showSearchablePickerSheet({
+  required BuildContext context,
+  required String title,
+  required String searchHint,
+  required List<String> options,
+  required String currentValue,
+  String? clearLabel,
+}) {
+  return showModalBottomSheet<String>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    backgroundColor: AppColors.surfaceOf(context),
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+    ),
+    builder: (ctx) => _SearchablePickerSheetBody(
+      title: title,
+      searchHint: searchHint,
+      options: options,
+      currentValue: currentValue,
+      clearLabel: clearLabel,
+    ),
+  );
+}
+
+class _SearchablePickerSheetBody extends StatefulWidget {
+  const _SearchablePickerSheetBody({
+    required this.title,
+    required this.searchHint,
+    required this.options,
+    required this.currentValue,
+    this.clearLabel,
+  });
+
+  final String title;
+  final String searchHint;
+  final List<String> options;
+  final String currentValue;
+  final String? clearLabel;
+
+  @override
+  State<_SearchablePickerSheetBody> createState() =>
+      _SearchablePickerSheetBodyState();
+}
+
+class _SearchablePickerSheetBodyState
+    extends State<_SearchablePickerSheetBody> {
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final strong = AppColors.textStrongOf(context);
+    final border = AraUi.cardBorderOf(context);
+    final nq = normalizeForSearch(_query);
+    final filtered = nq.isEmpty
+        ? widget.options
+        : widget.options
+            .where((o) => normalizeForSearch(o).contains(nq))
+            .toList(growable: false);
+
+    return DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.68,
+      minChildSize: 0.4,
+      maxChildSize: 0.9,
+      builder: (_, scrollCtrl) => Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 2, 18, 10),
+              child: Text(
+                widget.title,
+                style: TextStyle(
+                  color: strong,
+                  fontSize: 17.5,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: TextField(
+                autofocus: false,
+                onChanged: (v) => setState(() => _query = v),
+                decoration: InputDecoration(
+                  hintText: widget.searchHint,
+                  prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                  isDense: true,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(13),
+                    borderSide: BorderSide(color: border),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: ListView.builder(
+                controller: scrollCtrl,
+                itemCount:
+                    filtered.length + (widget.clearLabel != null ? 1 : 0),
+                itemBuilder: (_, index) {
+                  if (widget.clearLabel != null && index == 0) {
+                    return ListTile(
+                      leading: const Icon(Icons.clear_rounded),
+                      title: Text(widget.clearLabel!),
+                      selected: widget.currentValue.isEmpty,
+                      onTap: () => Navigator.of(context).pop(''),
+                    );
+                  }
+                  final item =
+                      filtered[index - (widget.clearLabel != null ? 1 : 0)];
+                  final selected = item == widget.currentValue;
+                  return ListTile(
+                    leading: Icon(
+                      selected
+                          ? Icons.radio_button_checked_rounded
+                          : Icons.location_on_outlined,
+                      color: selected ? AppColors.primary : null,
+                    ),
+                    title: Text(
+                      item,
+                      style: TextStyle(
+                        fontWeight:
+                            selected ? FontWeight.w800 : FontWeight.w500,
+                      ),
+                    ),
+                    selected: selected,
+                    onTap: () => Navigator.of(context).pop(item),
+                  );
+                },
+              ),
+            ),
+          ],
         ),
       ),
     );

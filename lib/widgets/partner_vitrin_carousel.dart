@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/partner_deal_repository.dart';
 import '../models/partner_deal.dart';
 import '../services/view_counter_service.dart';
 import '../utils/maps_launch.dart';
@@ -141,16 +142,43 @@ class _PartnerVitrinCarouselState extends State<PartnerVitrinCarousel> {
                         onOpen: () => widget.onOpenDeal(d),
                         onWhatsapp: d.whatsappUri == null
                             ? null
-                            : () => _launchExternal(d.whatsappUri),
+                            : () {
+                                unawaited(
+                                  PartnerDealRepository.instance
+                                      .recordConversionEvent(
+                                        d.id,
+                                        PartnerConversionEvent.whatsapp,
+                                      ),
+                                );
+                                _launchExternal(d.whatsappUri);
+                              },
                         onCall: d.phoneTelUri == null
                             ? null
-                            : () => _launchExternal(d.phoneTelUri),
-                        onDirections: () => openInNativeMaps(
-                          context,
-                          query: '${d.isletmeAdi}, ${d.locationLabel}',
-                          latitude: d.enlem,
-                          longitude: d.boylam,
-                        ),
+                            : () {
+                                unawaited(
+                                  PartnerDealRepository.instance
+                                      .recordConversionEvent(
+                                        d.id,
+                                        PartnerConversionEvent.phone,
+                                      ),
+                                );
+                                _launchExternal(d.phoneTelUri);
+                              },
+                        onDirections: () {
+                          unawaited(
+                            PartnerDealRepository.instance
+                                .recordConversionEvent(
+                                  d.id,
+                                  PartnerConversionEvent.map,
+                                ),
+                          );
+                          openInNativeMaps(
+                            context,
+                            query: '${d.isletmeAdi}, ${d.locationLabel}',
+                            latitude: d.enlem,
+                            longitude: d.boylam,
+                          );
+                        },
                       );
                     },
                   ),

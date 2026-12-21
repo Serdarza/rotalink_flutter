@@ -68,6 +68,27 @@ const _samplePartnersJson = '''
       "guncellemeTarihi": "2026-12-20"
     },
     {
+      "id": "talas-yoresel-konak",
+      "isletmeAdi": "Talas Yöresel Konak Restoran",
+      "il": "Kayseri",
+      "ilce": "Talas",
+      "kategori": "restoran",
+      "indirimBaslik": "Serpme Kahvaltıda %10 İndirim",
+      "aciklama": "Rotalink üyelerine serpme kahvaltıda indirim.",
+      "indirimKodu": "TALAS10",
+      "sartlar": [],
+      "gorseller": [],
+      "vitrinMi": false,
+      "oncelik": 5,
+      "whatsapp": "05321234567",
+      "telefon": "",
+      "webUrl": "",
+      "aktif": true,
+      "yayinBaslangic": "2026-12-01",
+      "yayinBitis": "2027-03-31",
+      "guncellemeTarihi": "2026-12-19"
+    },
+    {
       "id": "suresi-biten",
       "isletmeAdi": "Eski Kamp Alanı",
       "il": "Bolu",
@@ -108,7 +129,7 @@ void main() {
       );
 
       final all = PartnerDealRepository.instance.allDeals;
-      expect(all.length, 3);
+      expect(all.length, 4);
       expect(all.first.id, 'kayseri-erciyes-mountain');
       expect(all.first.listeSabitMi, isTrue);
       expect(all.first.yildizliMi, isTrue);
@@ -118,7 +139,11 @@ void main() {
       final activeDec = PartnerDealRepository.instance.activeDeals(
         now: DateTime(2026, 12, 21),
       );
-      expect(activeDec.map((d) => d.id), ['kayseri-erciyes-mountain', 'kozakli-termal']);
+      expect(activeDec.map((d) => d.id), [
+        'kayseri-erciyes-mountain',
+        'kozakli-termal',
+        'talas-yoresel-konak',
+      ]);
 
       final afterExpiry = PartnerDealRepository.instance.activeDeals(
         now: DateTime(2027, 4, 2),
@@ -127,6 +152,7 @@ void main() {
     });
 
     test('syncs remote JSON with ETag cache and submits partner application', () async {
+      final recordedEvents = <String>[];
       final client = MockClient((req) async {
         if (req.url == PartnerDealRepository.remoteJsonUri) {
           if (req.method == 'HEAD') {
@@ -137,6 +163,12 @@ void main() {
             200,
             headers: {'etag': '"v-partners-1"'},
           );
+        }
+        if (req.url == PartnerDealRepository.metricEventPostUri &&
+            req.method == 'POST') {
+          final body = jsonDecode(req.body) as Map<String, dynamic>;
+          recordedEvents.add('${body['dealId']}:${body['event']}');
+          return http.Response(jsonEncode({'ok': true}), 200);
         }
         if (req.url == PartnerDealRepository.applicationPostUri &&
             req.method == 'POST') {
@@ -153,7 +185,25 @@ void main() {
 
       PartnerDealRepository.instance.setHttpClientForTest(client);
       await PartnerDealRepository.instance.refresh();
-      expect(PartnerDealRepository.instance.allDeals.length, 3);
+      expect(PartnerDealRepository.instance.allDeals.length, 4);
+
+      // view oturum içinde tekilleştirilir, whatsapp her tıklamada sayılır
+      await PartnerDealRepository.instance.recordConversionEvent(
+        'kayseri-erciyes-mountain',
+        PartnerConversionEvent.view,
+      );
+      await PartnerDealRepository.instance.recordConversionEvent(
+        'kayseri-erciyes-mountain',
+        PartnerConversionEvent.view,
+      );
+      await PartnerDealRepository.instance.recordConversionEvent(
+        'kayseri-erciyes-mountain',
+        PartnerConversionEvent.whatsapp,
+      );
+      expect(recordedEvents, [
+        'kayseri-erciyes-mountain:view',
+        'kayseri-erciyes-mountain:whatsapp',
+      ]);
 
       final res = await PartnerDealRepository.instance.submitApplication(
         businessName: 'Abant Doğa Otel',
@@ -251,6 +301,56 @@ void main() {
       expect(find.text('Kampanyanız Burada Yer Alsın!'), findsOneWidget);
     });
 
+    testWidgets(
+      'ExploreHubScreen does not duplicate single vitrin deal below carousel',
+      (tester) async {
+        PartnerDealRepository.instance.loadFromRawJsonForTest('''
+{
+  "guncelleme": "2026-12-21",
+  "isbirlikleri": [
+    {
+      "id": "tek-vitrin-iglo",
+      "isletmeAdi": "SGK Üsküdar Sosyal Tesisi – Boğaz'a Sıfır İglo",
+      "il": "İstanbul",
+      "ilce": "Üsküdar",
+      "kategori": "restoran",
+      "indirimBaslik": "Kamu %33 İndirim",
+      "aciklama": "Isıtmalı cam iglo.",
+      "indirimKodu": "",
+      "sartlar": [],
+      "gorseller": [],
+      "vitrinMi": true,
+      "listeSabitMi": true,
+      "yildizliMi": true,
+      "rozetMetni": "Vitrin Yıldızı",
+      "oncelik": 1,
+      "whatsapp": "05017943600",
+      "telefon": "",
+      "webUrl": "",
+      "aktif": true,
+      "yayinBaslangic": "2026-12-01",
+      "yayinBitis": "",
+      "guncellemeTarihi": "2026-12-21"
+    }
+  ]
+}
+''');
+
+        await tester.pumpWidget(
+          MaterialApp(
+            home: ExploreHubScreen(onOpenGuide: (_) {}),
+          ),
+        );
+        await tester.pump();
+
+        expect(
+          find.text("SGK Üsküdar Sosyal Tesisi – Boğaz'a Sıfır İglo"),
+          findsOneWidget,
+        );
+        expect(find.text('Anlaşmalı İşletme Fırsatları'), findsNothing);
+      },
+    );
+
     testWidgets('PartnerDealDetailScreen renders code copy & terms cleanly', (
       tester,
     ) async {
@@ -287,11 +387,16 @@ void main() {
       expect(find.text('Hafta içi tüm odalarda geçerlidir'), findsOneWidget);
     });
 
-    testWidgets('PartnerApplySheet validates and submits application', (
+    testWidgets('PartnerApplySheet validates and submits with 81-province picker', (
       tester,
     ) async {
+      Map<String, dynamic>? submittedPayload;
       final client = MockClient((req) async {
-        return http.Response(jsonEncode({'ok': true, 'id': 'ok-1'}), 201);
+        if (req.url == PartnerDealRepository.applicationPostUri) {
+          submittedPayload = jsonDecode(req.body) as Map<String, dynamic>;
+          return http.Response(jsonEncode({'ok': true, 'id': 'ok-1'}), 201);
+        }
+        return http.Response('{}', 200);
       });
       PartnerDealRepository.instance.setHttpClientForTest(client);
 
@@ -302,15 +407,38 @@ void main() {
       await tester.tap(find.text('Başvuruyu Gönder'));
       await tester.pump();
       expect(find.text('İşletme adını yazın'), findsOneWidget);
+      expect(find.text('İl seçin'), findsOneWidget);
 
       await tester.enterText(
         find.widgetWithText(TextFormField, 'İşletme Adı *'),
         'Talas Konak',
       );
+
+      // 81 İl seçicisini aç ve arama ile Kayseri seç
+      await tester.tap(find.byKey(const ValueKey('partner_apply_il_field')));
+      await tester.pumpAndSettle();
       await tester.enterText(
-        find.widgetWithText(TextFormField, 'İl *'),
-        'Kayseri',
+        find.widgetWithText(
+          TextField,
+          'İl ara (ör. İstanbul, Kayseri, Muğla)…',
+        ),
+        'kays',
       );
+      await tester.pump();
+      await tester.tap(find.text('Kayseri'));
+      await tester.pumpAndSettle();
+
+      // İlçe seçicisini aç ve Talas seç
+      await tester.tap(find.byKey(const ValueKey('partner_apply_ilce_field')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.widgetWithText(TextField, 'İlçe ara…'),
+        'talas',
+      );
+      await tester.pump();
+      await tester.tap(find.text('Talas'));
+      await tester.pumpAndSettle();
+
       await tester.enterText(
         find.widgetWithText(TextFormField, 'Sunulan İndirim / Fırsat *'),
         '%15 kahvaltı indirimi',
@@ -325,6 +453,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Başvurunuz Alındı'), findsOneWidget);
+      expect(submittedPayload?['il'], 'Kayseri');
+      expect(submittedPayload?['ilce'], 'Talas');
     });
 
     testWidgets('ExploreHubScreen 320px dark mode renders without overflow', (
