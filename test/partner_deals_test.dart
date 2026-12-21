@@ -233,6 +233,24 @@ void main() {
       expect(applied, 1);
     });
 
+    testWidgets('ExploreHubScreen hides city filter when no active deals exist', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ExploreHubScreen(
+            onOpenCampaigns: () {},
+            onOpenGuides: () {},
+            onOpenGuide: (_) {},
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.text('Tüm İller'), findsNothing);
+      expect(find.text('Kampanyanız Burada Yer Alsın!'), findsOneWidget);
+    });
+
     testWidgets('PartnerDealDetailScreen renders code copy & terms cleanly', (
       tester,
     ) async {

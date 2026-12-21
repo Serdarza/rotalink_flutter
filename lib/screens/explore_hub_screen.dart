@@ -261,8 +261,9 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
     final standardDeals = filtered;
 
     return [
-      // İl seçici + arama + Haritada Gör
-      Wrap(
+      if (allDeals.isNotEmpty) ...[
+        // İl seçici + arama + Haritada Gör
+        Wrap(
         spacing: 8,
         runSpacing: 8,
         alignment: WrapAlignment.spaceBetween,
@@ -400,6 +401,7 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
         ),
       ),
       const SizedBox(height: 14),
+      ],
 
       // Her zaman görünen Sarı Vitrin Başvuru + Vitrin Fırsatları Carousel
       Row(
