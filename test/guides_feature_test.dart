@@ -323,7 +323,7 @@ void main() {
       expect(find.text('Faydalı ✓'), findsOneWidget);
     });
 
-    testWidgets('ExploreHubScreen 2 buyuk kart ve Son Eklenenler ile secim yaptirir', (
+    testWidgets('ExploreHubScreen 3 sekme, Kampanyalar ve Rehberler secimi yaptirir', (
       tester,
     ) async {
       tester.view.devicePixelRatio = 1;
@@ -347,13 +347,19 @@ void main() {
       );
       await tester.pump();
 
+      expect(find.text('Fırsatlar'), findsOneWidget);
       expect(find.text('Kampanyalar'), findsOneWidget);
-      expect(find.text('Rehberler & Ücretsiz İmkânlar'), findsOneWidget);
-      expect(find.text('SON EKLENENLER'), findsOneWidget);
-      expect(find.text('Doğu Ekspresi Rehberi'), findsOneWidget);
+      expect(find.text('Rehberler'), findsOneWidget);
 
       await tester.tap(find.text('Kampanyalar'));
       expect(openedCampaigns, 1);
+
+      await tester.tap(find.text('Rehberler'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Rehberler & Ücretsiz İmkânlar'), findsOneWidget);
+      expect(find.text('SON EKLENENLER'), findsOneWidget);
+      expect(find.text('Doğu Ekspresi Rehberi'), findsOneWidget);
 
       await tester.tap(find.text('Rehberler & Ücretsiz İmkânlar'));
       expect(openedGuides, 1);

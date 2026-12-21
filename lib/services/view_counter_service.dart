@@ -13,6 +13,7 @@ enum ViewCategory {
   sosyal,
   kampanya,
   rehber,
+  isbirligi,
 }
 
 /// Tüm kategoriler için ortak görüntülenme sayacı.

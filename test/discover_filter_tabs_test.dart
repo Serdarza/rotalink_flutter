@@ -8,8 +8,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:rotalink_flutter/data/campaign_repository.dart';
 import 'package:rotalink_flutter/models/campaign_insights.dart';
 import 'package:rotalink_flutter/screens/discover_screen.dart';
-import 'package:rotalink_flutter/screens/campaign_detail_screen.dart';
-import 'package:rotalink_flutter/widgets/campaign_promotion_card.dart';
 
 void main() {
   testWidgets(
@@ -124,14 +122,8 @@ void main() {
             .childCount!;
       }
 
-      expect(listCount(), 10);
-      expect(find.byType(CampaignPromotionCard), findsOneWidget);
-      expect(
-        tester.getTopLeft(find.text(promotionTitle)).dy,
-        lessThan(
-          tester.getTopLeft(find.text(title(CampaignAudience.teacher))).dy,
-        ),
-      );
+      expect(listCount(), 9);
+      expect(find.text(promotionTitle), findsNothing);
       for (final audience in CampaignAudience.values) {
         final shared = {
           CampaignAudience.police,
@@ -143,7 +135,7 @@ void main() {
             : (shared ? 3 : 2);
         final target = chip(audience.label, expected);
         await selectChip(target, 200);
-        expect(find.byType(CampaignPromotionCard), findsNothing);
+        expect(find.text(promotionTitle), findsNothing);
         expect(listCount(), expected, reason: audience.label);
         expect(find.text(title(audience)), findsOneWidget);
         expect(
@@ -165,22 +157,13 @@ void main() {
       await tester.pump(const Duration(milliseconds: 550));
       await tester.pumpAndSettle();
       expect(listCount(), 3);
-      await selectChip(chip('Tümü', 10), -200);
-      expect(listCount(), 10);
-      expect(find.byType(CampaignPromotionCard), findsOneWidget);
+      await selectChip(chip('Tümü', 9), -200);
+      expect(listCount(), 9);
+      expect(find.text(promotionTitle), findsNothing);
       await tester.enterText(find.byType(TextField), 'bulunmayan arama');
       await tester.pump(const Duration(milliseconds: 550));
       await tester.pumpAndSettle();
-      expect(listCount(), 1);
-      expect(find.byType(CampaignPromotionCard), findsOneWidget);
-      await tester.tap(find.text(promotionTitle));
-      await tester.pumpAndSettle();
-      final detail = tester.widget<CampaignDetailScreen>(
-        find.byType(CampaignDetailScreen),
-      );
-      expect(detail.campaign.linkUrl, promotionLink);
-      expect(find.text('E-posta ile iletişime geç'), findsOneWidget);
-      expect(find.textContaining('Bu bağlantı üçüncü taraf'), findsNothing);
+      expect(find.text('Aramana uygun kampanya bulunamadı.'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
     },
