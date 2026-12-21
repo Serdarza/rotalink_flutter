@@ -80,6 +80,12 @@ class Campaign {
     return Campaign.fromMap(json, id: resolvedId);
   }
 
+  /// Fırsatlar vitrinine taşındığı için Kampanyalar sekmesinde (eski önbellek dahil) gösterilmeyen kayıtlar.
+  static const Set<String> _movedToPartnerShowcaseIds = {
+    'manual-sgk-uskudar-iglo',
+    'manual-ibb-sahil-sosyal-tesis-cay',
+  };
+
   /// GitHub `kampanya.json` kök nesnesinden sıralı kampanya listesi.
   static List<Campaign> parseListFromRoot(dynamic root) {
     if (root is! Map) return const [];
@@ -93,6 +99,7 @@ class Campaign {
       final map = item.map((k, v) => MapEntry(k.toString(), v));
       final campaign = Campaign.fromJson(map, index: i);
       if (campaign.title.trim().isEmpty) continue;
+      if (_movedToPartnerShowcaseIds.contains(campaign.id)) continue;
       out.add(campaign);
     }
 

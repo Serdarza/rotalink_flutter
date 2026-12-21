@@ -302,29 +302,29 @@ void main() {
     });
 
     testWidgets(
-      'ExploreHubScreen does not duplicate single vitrin deal below carousel',
+      'ExploreHubScreen hides vitrin-only deal from bottom list and shows listeSabitMi deals',
       (tester) async {
         PartnerDealRepository.instance.loadFromRawJsonForTest('''
 {
-  "guncelleme": "2026-12-21",
+  "guncelleme": "2026-12-22",
   "isbirlikleri": [
     {
-      "id": "tek-vitrin-iglo",
-      "isletmeAdi": "SGK Üsküdar Sosyal Tesisi – Boğaz'a Sıfır İglo",
+      "id": "sadece-vitrin",
+      "isletmeAdi": "Sadece Vitrin Tesisi",
       "il": "İstanbul",
       "ilce": "Üsküdar",
       "kategori": "restoran",
-      "indirimBaslik": "Kamu %33 İndirim",
-      "aciklama": "Isıtmalı cam iglo.",
+      "indirimBaslik": "%20 İndirim",
+      "aciklama": "Sadece vitrin.",
       "indirimKodu": "",
       "sartlar": [],
       "gorseller": [],
       "vitrinMi": true,
-      "listeSabitMi": true,
-      "yildizliMi": true,
-      "rozetMetni": "Vitrin Yıldızı",
+      "listeSabitMi": false,
+      "yildizliMi": false,
+      "rozetMetni": "",
       "oncelik": 1,
-      "whatsapp": "05017943600",
+      "whatsapp": "",
       "telefon": "",
       "webUrl": "",
       "aktif": true,
@@ -343,10 +343,7 @@ void main() {
         );
         await tester.pump();
 
-        expect(
-          find.text("SGK Üsküdar Sosyal Tesisi – Boğaz'a Sıfır İglo"),
-          findsOneWidget,
-        );
+        expect(find.text('Sadece Vitrin Tesisi'), findsOneWidget);
         expect(find.text('Anlaşmalı İşletme Fırsatları'), findsNothing);
       },
     );

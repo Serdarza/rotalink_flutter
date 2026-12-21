@@ -315,15 +315,11 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
     final filtered = _applyFilters(allDeals);
     final vitrinDeals =
         filtered.where((d) => d.vitrinMi).toList(growable: false);
-    final nonVitrinDeals =
-        filtered.where((d) => !d.vitrinMi).toList(growable: false);
-    // Az sayıda ilan varken vitrindeki aynı kartın hemen 1 cm altında tekrar
-    // etmesini önler; listede başka fırsatlar da varsa "İlk 3 Sabit" (`listeSabitMi`)
-    // olan vitrin ilanları listenin en üstünde sabit görünür.
+    // Yalnızca vitrin için işaretlenenler (`vitrinMi: true, listeSabitMi: false`)
+    // sadece üstteki vitrinde döner; hem vitrin hem alt liste seçilenler
+    // (`listeSabitMi: true`) ve normal fırsatlar aşağıdaki listede yer alır.
     final listDeals = filtered
-        .where(
-          (d) => !d.vitrinMi || (d.listeSabitMi && nonVitrinDeals.isNotEmpty),
-        )
+        .where((d) => !d.vitrinMi || d.listeSabitMi)
         .toList(growable: false);
 
     return [

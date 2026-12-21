@@ -19,6 +19,7 @@ class CampaignRepository {
   factory CampaignRepository() => instance;
 
   List<Campaign>? _memoryCampaigns;
+  bool _coldStartChecked = false;
   Future<List<Campaign>>? _resolveInFlight;
   Future<void>? _syncInFlight;
   final StreamController<List<Campaign>> _updates =
@@ -94,7 +95,10 @@ class CampaignRepository {
 
   Future<void> _syncBody({required bool force}) async {
     if (!await NetworkService.instance.isConnected()) return;
-    if (!force && !await KampanyaSyncPrefs.isCheckDue()) return;
+    if (!force && _coldStartChecked && !await KampanyaSyncPrefs.isCheckDue()) {
+      return;
+    }
+    _coldStartChecked = true;
 
     await KampanyaSyncPrefs.markVersionCheckCompleted();
 
