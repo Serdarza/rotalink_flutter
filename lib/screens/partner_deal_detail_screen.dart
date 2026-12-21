@@ -196,11 +196,6 @@ class _PartnerDealDetailScreenState extends State<PartnerDealDetailScreen> {
                               bg: const Color(0xFFD97706),
                               fg: Colors.white,
                             ),
-                          PartnerHeroTag(
-                            text: 'Doğrulanmış Ortak',
-                            bg: Colors.black.withValues(alpha: 0.56),
-                            fg: Colors.white,
-                          ),
                           if (deal.sonGunLabel != null)
                             PartnerHeroTag(
                               text: 'Son Gün: ${deal.sonGunLabel}',

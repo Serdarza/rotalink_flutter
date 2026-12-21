@@ -375,6 +375,7 @@ void main() {
       await tester.pump();
 
       expect(find.text('ROTAERC15'), findsOneWidget);
+      expect(find.text('Doğrulanmış Ortak'), findsNothing);
       await tester.tap(find.text('Kopyala'));
       await tester.pump();
       expect(copiedClipboard, 'ROTAERC15');
