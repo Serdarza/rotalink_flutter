@@ -63,7 +63,7 @@
         "il": "Bolu",
         "isim": "Bolu Abant İzzet Baysal Uygulama Oteli Bolu",
         "rezervasyonUrl": "",
-        "eposta": "sosyaltesis@ibu.edu.tr"
+        "eposta": "132370@meb.k12.tr"
     },
     {
         "il": "Sivas",
@@ -124,13 +124,13 @@
         "il": "Ankara",
         "isim": "Ankara Gölbaşı Hakimevi",
         "rezervasyonUrl": "",
-        "eposta": "iletisim@golbasihakimevi.com"
+        "eposta": "info@atgv.org.tr"
     },
     {
         "il": "İzmir",
         "isim": "İzmir TAKAV Sosyal Tesisleri",
-        "rezervasyonUrl": "",
-        "eposta": "info@takav.org.tr"
+        "rezervasyonUrl": "https://takavportal.org.tr/OnlineRezervasyon/OnlineRezervasyon",
+        "eposta": "takavdestek@gmail.com"
     },
     {
         "il": "Çanakkale",
@@ -165,8 +165,8 @@
     {
         "il": "İstanbul",
         "isim": "İstanbul Tapu Kadastro Vakfı Misafirhanesi",
-        "rezervasyonUrl": "",
-        "eposta": "info@takav.org.tr"
+        "rezervasyonUrl": "https://takavportal.org.tr/OnlineRezervasyon/OnlineRezervasyon",
+        "eposta": "takavdestek@gmail.com"
     },
     {
         "il": "Ordu",
@@ -322,7 +322,7 @@
         "il": "Kayseri",
         "isim": "Kayseri Pınarbaşı Öğretmenevi İnönü",
         "rezervasyonUrl": "",
-        "eposta": "pnbogrtevi@gmail.com"
+        "eposta": "971258@meb.k12.tr"
     },
     {
         "il": "Ankara",
@@ -358,7 +358,8 @@
         "il": "İstanbul",
         "isim": "Selahaddin Eyyubi Mesleki ve Teknik Anadolu Lisesi ve Uygulama Oteli",
         "rezervasyonUrl": "",
-        "eposta": "s.eyyubioteli@hotmail.com"
+        "eposta": "759844@meb.k12.tr",
+        "whatsapp": "0545 144 66 75"
     },
     {
         "il": "İzmir",
@@ -376,7 +377,7 @@
         "il": "Mersin",
         "isim": "Mersin Karayolları Merkez Bölge Misafirhanesi",
         "rezervasyonUrl": "",
-        "eposta": "bol05@kgm.gov.tr"
+        "eposta": "info@kgm.gov.tr"
     },
     {
         "il": "Yalova",
@@ -388,7 +389,7 @@
         "il": "Erzurum",
         "isim": "Erzurum İl Sağlık Müdürlüğü Hekimevi",
         "rezervasyonUrl": "",
-        "eposta": "hekimevi@saglik.gov.tr"
+        "eposta": "erzurum@saglik.gov.tr"
     },
     {
         "il": "Kahramanmaraş",
@@ -436,7 +437,8 @@
         "il": "Diyarbakır",
         "isim": "Diyarbakır Öğretmenevi ASO",
         "rezervasyonUrl": "https://www.diyarbakirogretmenevi.com.tr",
-        "eposta": "info@diyarbakirogretmenevi.com.tr"
+        "eposta": "762725@meb.k12.tr",
+        "whatsapp": "0539 510 04 90"
     },
     {
         "il": "Eskişehir",
@@ -660,7 +662,7 @@
         "il": "Hatay",
         "isim": "Hatay Karayolları Misafirhanesi",
         "rezervasyonUrl": "",
-        "eposta": "bol05@kgm.gov.tr"
+        "eposta": "info@kgm.gov.tr"
     },
     {
         "il": "Ankara",
@@ -1405,7 +1407,7 @@
     {
         "il": "Ankara",
         "isim": "Takav Sosyal Tesisleri",
-        "rezervasyonUrl": "",
+        "rezervasyonUrl": "https://takavportal.org.tr/OnlineRezervasyon/OnlineRezervasyon",
         "eposta": "takavdestek@gmail.com"
     },
     {
@@ -1511,12 +1513,6 @@
         "isim": "DHMİ Florya Atatürk Havalimanı Misafirhanesi",
         "rezervasyonUrl": "",
         "eposta": "infoataturk@dhmi.gov.tr"
-    },
-    {
-        "il": "Sakarya",
-        "isim": "Sakarya Üniversitesi Kırkpınar Turizm Meslek Yüksekokulu Uygulama Oteli",
-        "rezervasyonUrl": "",
-        "eposta": "sostesis@sakarya.edu.tr"
     },
     {
         "il": "Diyarbakır",
@@ -2528,7 +2524,7 @@
         "il": "Samsun",
         "isim": "Samsun Çay-Kur Bölge Md.lüğü Misafirhanesi",
         "rezervasyonUrl": "",
-        "eposta": "caykur@caykur.gov.tr"
+        "eposta": "bilgiedinmebirimi@caykur.gov.tr"
     },
     {
         "il": "Mersin",
@@ -2793,7 +2789,7 @@
     {
         "il": "Adana",
         "isim": "Adana Tapu Kadastro Müdürlüğü Misafirhanesi – TAKAV Sosyal Tesisleri",
-        "rezervasyonUrl": "",
+        "rezervasyonUrl": "https://takavportal.org.tr/OnlineRezervasyon/OnlineRezervasyon",
         "eposta": "adanatakav@hotmail.com"
     },
     {
@@ -3412,7 +3408,7 @@
         "il": "Mersin",
         "isim": "Mersin Karayolları Narlıkuyu Dinlenme Tesisleri",
         "rezervasyonUrl": "",
-        "eposta": "bol05@kgm.gov.tr"
+        "eposta": "info@kgm.gov.tr"
     },
     {
         "il": "Bursa",
@@ -3798,7 +3794,8 @@
         "il": "Artvin",
         "isim": "Artvin Orman Bölge Müdürlüğü Misafirhanesi",
         "rezervasyonUrl": "",
-        "eposta": "artvinobm@ogm.gov.tr"
+        "eposta": "",
+        "whatsapp": "0532 372 73 88"
     },
     {
         "il": "Balıkesir",
@@ -3954,7 +3951,7 @@
         "il": "Rize",
         "isim": "Rize Çaykur Sosyal Tesisleri",
         "rezervasyonUrl": "",
-        "eposta": "caykur@caykur.gov.tr"
+        "eposta": "bilgiedinmebirimi@caykur.gov.tr"
     },
     {
         "il": "Kars",
@@ -4510,8 +4507,8 @@
         "eposta": "bahcesarayaso11@hotmail.com"
     },
     {
-        "il": "Aydın",
-        "isim": "Selçuk Şehit Er Mehmet Yüce İMKB Mesleki ve Teknik Anadolu Lisesi Uygulama Oteli",
+        "il": "İzmir",
+        "isim": "İzmir Selçuk Uygulama Oteli",
         "rezervasyonUrl": "",
         "eposta": "965263@meb.k12.tr"
     },
@@ -4905,8 +4902,8 @@
     {
         "il": "Bursa",
         "isim": "Bursa Tapu Kadastro Vakfı Misafirhanesi",
-        "rezervasyonUrl": "",
-        "eposta": "info@takav.org.tr"
+        "rezervasyonUrl": "https://takavportal.org.tr/OnlineRezervasyon/OnlineRezervasyon",
+        "eposta": "takavdestek@gmail.com"
     },
     {
         "il": "Gaziantep",
@@ -4992,12 +4989,6 @@
         "isim": "Siirt İl Sağlık Müdürlüğü Misafirhanesi",
         "rezervasyonUrl": "",
         "eposta": "siirt@saglik.gov.tr"
-    },
-    {
-        "il": "Düzce",
-        "isim": "Şehit Yüzbaşı Özgür Özekin Mesleki ve Teknik Anadolu Lisesi Uygulama Oteli",
-        "rezervasyonUrl": "",
-        "eposta": "186874@meb.k12.tr"
     },
     {
         "il": "Ankara",
@@ -5086,8 +5077,8 @@
     {
         "il": "Bolu",
         "isim": "Bolu Abant İzzet Baysal Üniversistesi Sosyal Tesisleri",
-        "rezervasyonUrl": "",
-        "eposta": "sosyaltesis@ibu.edu.tr"
+        "rezervasyonUrl": "https://sosyaltesis.ibu.edu.tr",
+        "eposta": "bilgi@ibu.edu.tr"
     },
     {
         "il": "Samsun",
