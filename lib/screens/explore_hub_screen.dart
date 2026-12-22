@@ -315,12 +315,7 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
     final filtered = _applyFilters(allDeals);
     final vitrinDeals =
         filtered.where((d) => d.vitrinMi).toList(growable: false);
-    // Yalnızca vitrin için işaretlenenler (`vitrinMi: true, listeSabitMi: false`)
-    // sadece üstteki vitrinde döner; hem vitrin hem alt liste seçilenler
-    // (`listeSabitMi: true`) ve normal fırsatlar aşağıdaki listede yer alır.
-    final listDeals = filtered
-        .where((d) => !d.vitrinMi || d.listeSabitMi)
-        .toList(growable: false);
+    final listDeals = filtered;
 
     return [
       if (allDeals.isNotEmpty) ...[

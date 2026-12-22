@@ -302,8 +302,13 @@ void main() {
     });
 
     testWidgets(
-      'ExploreHubScreen hides vitrin-only deal from bottom list and shows listeSabitMi deals',
+      'ExploreHubScreen shows vitrin deals in bottom list as well so list stays populated',
       (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(412, 915);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        addTearDown(tester.view.resetPhysicalSize);
+
         PartnerDealRepository.instance.loadFromRawJsonForTest('''
 {
   "guncelleme": "2026-12-22",
@@ -343,8 +348,8 @@ void main() {
         );
         await tester.pump();
 
-        expect(find.text('Sadece Vitrin Tesisi'), findsOneWidget);
-        expect(find.text('Anlaşmalı İşletme Fırsatları'), findsNothing);
+        expect(find.text('Anlaşmalı İşletme Fırsatları'), findsOneWidget);
+        expect(find.text('Sadece Vitrin Tesisi'), findsNWidgets(2));
       },
     );
 
