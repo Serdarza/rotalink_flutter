@@ -6051,5 +6051,11 @@
         "rezervasyonUrl": "https://zonguldak.mebogretmenevi.com/booking/",
         "eposta": "",
         "whatsapp": "0543 257 79 11"
+    },
+    {
+        "il": "Ankara",
+        "isim": "Hazine ve Maliye Bakanlığı Personel Genel Müdürlüğü Misafirhanesi (PERGEN Misafirhanesi)",
+        "rezervasyonUrl": "",
+        "eposta": "ameku@hmb.gov.tr"
     }
 ]
